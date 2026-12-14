@@ -7,9 +7,20 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       color: [
-        "page", "surface", "line", "line-strong", "ink", "muted",
-        "primary", "primary-hover", "primary-tint", "primary-tint-2",
-        "primary-border", "badge", "adminbar", "focus",
+        "page",
+        "surface",
+        "line",
+        "line-strong",
+        "ink",
+        "muted",
+        "primary",
+        "primary-hover",
+        "primary-tint",
+        "primary-tint-2",
+        "primary-border",
+        "badge",
+        "adminbar",
+        "focus",
       ],
     },
   },

@@ -10,8 +10,5 @@ export function usernameToEmail(username: string) {
 }
 
 export function publicStorageUrl(bucket: string, path: string) {
-  return `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path
-    .split("/")
-    .map(encodeURIComponent)
-    .join("/")}`;
+  return `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }

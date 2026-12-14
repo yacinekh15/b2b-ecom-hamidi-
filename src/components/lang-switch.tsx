@@ -17,7 +17,6 @@ export function LangSwitch({ className }: { className?: string }) {
     <button
       type="button"
       lang={next}
-      aria-label={t("switchLabel")}
       disabled={pending}
       onClick={() =>
         start(async () => {

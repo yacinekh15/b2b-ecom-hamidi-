@@ -8,7 +8,15 @@ import { Brand } from "./brand";
 
 function CartIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
       <path d="M3 4h2l2.4 11h11.2L21 8H6.2" />
       <circle cx="9" cy="20" r="1.5" />
       <circle cx="18" cy="20" r="1.5" />
@@ -50,9 +58,20 @@ export async function SiteHeader({ viewer, settings }: { viewer: Viewer | null; 
                 <CartIcon />
                 {t("myCart")}
               </Link>
-              <Link href="/mes-commandes" className="flex min-h-[52px] items-center px-4 font-semibold text-ink no-underline hover:text-primary">
+              <Link
+                href="/mes-commandes"
+                className="flex min-h-[52px] items-center px-4 font-semibold text-ink no-underline hover:text-primary"
+              >
                 {t("myOrders")}
               </Link>
+              <form action="/deconnexion" method="post">
+                <button
+                  type="submit"
+                  className="min-h-11 px-3 font-semibold text-gray-700 underline underline-offset-2 hover:text-ink"
+                >
+                  {t("logout")}
+                </button>
+              </form>
             </>
           ) : (
             <Link href="/connexion" className={buttonClasses("primary", "lg", "text-white hover:text-white")}>

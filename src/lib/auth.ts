@@ -34,7 +34,9 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
   const [{ data: profile }, { data: perms }] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, username, role, full_name, company_name, phone, address, preferred_lang, is_active, must_change_password")
+      .select(
+        "id, username, role, full_name, company_name, phone, address, preferred_lang, is_active, must_change_password",
+      )
       .eq("id", id)
       .maybeSingle(),
     supabase.rpc("my_permissions"),
@@ -52,7 +54,7 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
     preferredLang: profile.preferred_lang === "ar" ? "ar" : "fr",
     isActive: profile.is_active,
     mustChangePassword: profile.must_change_password,
-    permissions: ((perms ?? []) as string[]) as Permission[],
+    permissions: (perms ?? []) as string[] as Permission[],
     isStaff: profile.role !== "client",
     isSuperAdmin: profile.role === "super_admin",
   };
@@ -103,4 +105,18 @@ export async function checkPermission(
     return { ok: false, error: "forbidden" };
   }
   return { ok: true, viewer };
+}
+
+/** Narrow, serializable view of the user for client components. */
+export function toClientViewer(viewer: Viewer | null) {
+  if (!viewer) return null;
+  return {
+    id: viewer.id,
+    username: viewer.username,
+    role: viewer.role,
+    displayName: viewer.companyName ?? viewer.fullName ?? viewer.username,
+    permissions: viewer.permissions,
+    isStaff: viewer.isStaff,
+    isSuperAdmin: viewer.isSuperAdmin,
+  };
 }

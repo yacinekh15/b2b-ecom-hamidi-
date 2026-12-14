@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",
@@ -14,6 +16,7 @@
     "@supabase/supabase-js": "^2.120.0",
     "browser-image-compression": "^2.0.2",
     "clsx": "^2.1.1",
+    "cookie": "^2.0.2",
     "next": "16.5.1",
     "next-intl": "^4.17.2",
     "papaparse": "^5.7.1",
@@ -32,6 +35,8 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "supabase": "^3.6.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"

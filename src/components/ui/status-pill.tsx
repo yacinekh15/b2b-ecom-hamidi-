@@ -15,7 +15,9 @@ export const statusColors: Record<OrderStatus, string> = {
 export function StatusPill({ status, className }: { status: OrderStatus; className?: string }) {
   const t = useTranslations("status");
   return (
-    <span className={cn("inline-block rounded-xl px-2.5 py-0.5 text-[14px] font-bold", statusColors[status], className)}>
+    <span
+      className={cn("inline-block rounded-xl px-2.5 py-0.5 text-[14px] font-bold", statusColors[status], className)}
+    >
       {t(status)}
     </span>
   );

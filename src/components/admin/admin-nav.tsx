@@ -50,7 +50,9 @@ export function AdminNav({ items }: { items: AdminNavItem[] }) {
       {main.map(link)}
       {sup.length ? (
         <>
-          <div className="mt-2 border-t border-gray-200 px-3.5 pt-2.5 pb-0.5 text-[14px] text-muted">{t("superOnly")}</div>
+          <div className="mt-2 border-t border-gray-200 px-3.5 pt-2.5 pb-0.5 text-[14px] text-muted">
+            {t("superOnly")}
+          </div>
           {sup.map((i) =>
             i.allowed ? (
               link(i)

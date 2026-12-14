@@ -75,7 +75,7 @@ pnpm install
 ```bash
 pnpm exec supabase start
 ```
-This applies all migrations to a local database. `pnpm exec supabase status -o env` prints the local URL and keys; put `API_URL` and `ANON_KEY` into `.env.local` (see `.env.example`) with `NEXT_PUBLIC_USER_EMAIL_DOMAIN=users.boutique.local`, and create `supabase/functions/.env` containing `USER_EMAIL_DOMAIN=users.boutique.local` for the local Edge Function.
+This applies all migrations to a local database. `pnpm exec supabase status -o env` prints the local URL and keys; put `API_URL` and `ANON_KEY` into `.env.local` (see `.env.example`) with `NEXT_PUBLIC_USER_EMAIL_DOMAIN=users.boutique.local` (the local Edge Function gets the same value from `edge_runtime.secrets` in `supabase/config.jsonc`).
 
 ```bash
 pnpm dev
@@ -87,12 +87,32 @@ Regenerate local types:
 pnpm exec supabase gen types typescript --local > src/lib/database.types.ts
 ```
 
+## Tests
+
+End-to-end tests (Playwright) run against the local Supabase and a dev server on port 3000 (started automatically if none is running):
+
+```bash
+pnpm exec playwright test --trace off
+```
+
+They log in as the super admin from setup step 5 (`E2E_ADMIN_USERNAME` / `E2E_ADMIN_PASSWORD`, default `admin` / `AdminTest2026!` for local only) and create their own accounts through the `admin-users` Edge Function. All tests come from one IP, so run the dev server with `LOGIN_RATE_LIMIT_PER_IP=1000` when you start it yourself.
+
+## Configuration
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_USER_EMAIL_DOMAIN` | Next.js | See setup step 4 |
+| `LOGIN_RATE_LIMIT_PER_IP` | Next.js (optional) | Login attempts per IP per 15 minutes (default 10). Each username is also limited to 6. |
+| `USER_EMAIL_DOMAIN` | Edge Function secret | See setup step 3 |
+
 ## Decisions and notes
 
 - **Cache Components is off** (`cacheComponents: false` in `next.config.ts`). Nearly every page depends on the session or the language cookie (prices, permissions, `<html dir>`), so the classic dynamic rendering model is simpler and safer here.
 - **`proxy.ts` instead of `middleware.ts`**: Next.js 16 renamed the convention. The proxy only refreshes the session and checks "logged in"; role, permission, inactive-account and first-login checks run on the server in every layout, page and server action (`src/lib/auth.ts`), never only in the UI.
 - **Language** is not in the URL: the same French routes serve both languages; the choice is kept in the `NEXT_LOCALE` cookie and saved to `profiles.preferred_lang` for logged-in users.
 - **UI components** (`src/components/ui`) follow shadcn/ui's API style but are written in the repo and styled to the design tokens.
+- **Auth:** login is a server action (`src/app/(auth)/connexion/actions.ts`) so it can be rate-limited; every failure shows the same "Identifiant ou mot de passe incorrect". The limiter is in memory per server instance; for stronger protection add a Vercel Firewall rate-limit rule on `POST /connexion`. "Rester connecté" unchecked turns the auth cookies into browser-session cookies.
+- **Inactive accounts:** the Edge Function bans them in Auth (refresh fails) and sets `is_active = false`; every page load re-reads the profile, so an open session is signed out on the next request with a clear message.
 - Money is formatted `1 380,00 DA` (Arabic: `1 380,00 دج`, Western digits); numbers are wrapped in an LTR-isolated span inside Arabic text.
 
 ## Out of scope for now (TODO)

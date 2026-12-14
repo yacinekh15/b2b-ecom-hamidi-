@@ -460,9 +460,10 @@
     // The Deno major version to use.
     "deno_version": 2,
 
-    // "secrets": {
-    //   "secret_key": "env(SECRET_VALUE)"
-    // },
+    // Local value only; in production use: supabase secrets set USER_EMAIL_DOMAIN=...
+    "secrets": {
+      "USER_EMAIL_DOMAIN": "users.boutique.local"
+    },
   },
 
   "analytics": {

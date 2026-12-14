@@ -1,0 +1,5 @@
+design-reference
+supabase/migrations
+src/lib/database.types.ts
+pnpm-lock.yaml
+PROMPT.md

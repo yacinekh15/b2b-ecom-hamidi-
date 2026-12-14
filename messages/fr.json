@@ -13,8 +13,7 @@
     "errorGeneric": "Une erreur est survenue. Réessayez ou appelez-nous."
   },
   "lang": {
-    "switchTo": "العربية",
-    "switchLabel": "Afficher le site en arabe"
+    "switchTo": "العربية"
   },
   "header": {
     "search": "Rechercher",
@@ -29,11 +28,11 @@
     "newInfo": "{count, plural, one {# nouvelle information} other {# nouvelles informations}}"
   },
   "visitor": {
-    "banner": "Les prix de gros sont réservés à nos clients professionnels. Pas encore de compte ? Appelez-nous au <strong>{phone}</strong>.",
-    "bannerNoPhone": "Les prix de gros sont réservés à nos clients professionnels. Pas encore de compte ? Appelez-nous."
+    "banner": "Les prix de gros sont réservés à nos clients professionnels. Pas encore de compte ? Appelez-nous au <strong>{phone}</strong>.",
+    "bannerNoPhone": "Les prix de gros sont réservés à nos clients professionnels. Pas encore de compte ? Appelez-nous."
   },
   "footer": {
-    "help": "Besoin d'aide ? Appelez le <strong>{phone}</strong>"
+    "help": "Besoin d'aide ? Appelez le <strong>{phone}</strong>"
   },
   "roles": {
     "super_admin": "Super admin",
@@ -50,7 +49,7 @@
   },
   "admin": {
     "title": "Administration",
-    "notifications": "Notifications : {count, plural, =0 {aucune nouvelle} one {# nouvelle} other {# nouvelles}}",
+    "notifications": "Notifications : {count, plural, =0 {aucune nouvelle} one {# nouvelle} other {# nouvelles}}",
     "nav": {
       "label": "Administration",
       "dashboard": "Tableau de bord",
@@ -66,5 +65,47 @@
   },
   "placeholder": {
     "soon": "Cet écran arrive dans une prochaine étape."
+  },
+  "login": {
+    "title": "Espace client",
+    "intro": "Entrez l'identifiant et le mot de passe que nous vous avons remis.",
+    "username": "Nom d'utilisateur",
+    "usernamePlaceholder": "ex. : epicerie.amine",
+    "password": "Mot de passe",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "remember": "Rester connecté sur cet appareil",
+    "submit": "Se connecter",
+    "help": "Mot de passe oublié ou pas encore de compte ? Appelez-nous au <strong>{phone}</strong>.",
+    "helpNoPhone": "Mot de passe oublié ou pas encore de compte ? Appelez-nous.",
+    "browse": "Voir le catalogue sans me connecter",
+    "errors": {
+      "invalid": "Identifiant ou mot de passe incorrect.",
+      "required": "Entrez votre nom d'utilisateur et votre mot de passe.",
+      "inactive": "Ce compte est désactivé. Appelez-nous pour le réactiver.",
+      "rate": "Trop d'essais. Réessayez dans {minutes, plural, one {# minute} other {# minutes}}."
+    },
+    "inactiveNotice": "Votre compte a été désactivé et vous avez été déconnecté. Appelez-nous pour le réactiver."
+  },
+  "firstLogin": {
+    "welcome": "Bienvenue, {name}",
+    "intro": "Pour protéger votre compte, choisissez maintenant votre propre mot de passe. Le mot de passe provisoire ne fonctionnera plus.",
+    "new": "Nouveau mot de passe",
+    "repeat": "Retapez le mot de passe",
+    "rules": "Règles",
+    "ruleLength": "Au moins 8 caractères",
+    "ruleDigit": "Au moins un chiffre",
+    "ruleSame": "Les deux mots de passe sont identiques",
+    "ok": "respectée",
+    "missing": "pas encore respectée",
+    "submit": "Enregistrer et continuer",
+    "note": "Notez-le dans un endroit sûr. En cas d'oubli, appelez-nous au <strong>{phone}</strong>.",
+    "noteNoPhone": "Notez-le dans un endroit sûr. En cas d'oubli, appelez-nous.",
+    "errors": {
+      "rules": "Le mot de passe ne respecte pas les règles ci-dessus.",
+      "same": "Choisissez un mot de passe différent du mot de passe provisoire.",
+      "weak": "Ce mot de passe est trop simple. Choisissez-en un autre.",
+      "session": "Votre session a expiré. Reconnectez-vous."
+    }
   }
 }
