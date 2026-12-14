@@ -40,6 +40,9 @@ ${files.map((f) => `  (${q(f.split("_")[0])}, ${q(f.replace(/^\d+_|\.sql$/g, "")
 on conflict (version) do nothing;
 
 commit;
+
+-- Tell the API to see the new tables right away
+notify pgrst, 'reload schema';
 `;
 
 fs.mkdirSync(path.join(process.cwd(), "supabase/setup"), { recursive: true });

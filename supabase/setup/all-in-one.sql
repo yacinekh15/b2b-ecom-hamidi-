@@ -1816,3 +1816,6 @@ insert into supabase_migrations.schema_migrations (version, name) values
 on conflict (version) do nothing;
 
 commit;
+
+-- Tell the API to see the new tables right away
+notify pgrst, 'reload schema';
