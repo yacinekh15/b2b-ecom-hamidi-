@@ -8,6 +8,7 @@ import {
   loginUI,
   makePng,
   supabaseRest,
+  SUPABASE_URL,
   tokenFor,
   uniqueName,
 } from "./helpers";
@@ -329,6 +330,38 @@ test.describe("Paramètres et tableau de bord", () => {
     }
     await tile.click();
     await expect(admin).toHaveURL(/\/admin\/commandes/);
+  });
+
+  test("a worker without « Voir les prix » gets the dashboard without any amount", async ({ browser }) => {
+    const w = await createAccount("worker");
+    const page = await (await browser.newContext()).newPage();
+    await loginAndSetPassword(page, w.username, w.password);
+    const res = await supabaseRest("user_permission_overrides", {
+      method: "POST",
+      body: { user_id: w.id, permission_key: "prices.view", allowed: false },
+    });
+    expect(res.status, await res.text()).toBeLessThan(300);
+
+    // The database itself sends no amount
+    const token = await tokenFor(w.username, "Nouveau2026");
+    const rpc = await fetch(`${SUPABASE_URL}/rest/v1/rpc/dashboard_stats`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        "Content-Type": "application/json",
+      },
+      body: "{}",
+    });
+    const stats = await rpc.json();
+    expect(stats.week_total).toBeNull();
+    for (const p of stats.top_products) expect(p.amount).toBeNull();
+
+    await page.goto("/admin/tableau-de-bord");
+    await expect(page.getByRole("heading", { name: "Tableau de bord" })).toBeVisible();
+    await expect(page.getByText("commandé cette semaine")).toHaveCount(0);
+    expect(await page.content()).not.toMatch(/\d,\d\d(\s|&nbsp;|\u00a0)DA/);
+    await page.context().close();
   });
 
   test("a worker without « Voir le tableau de bord » is refused", async ({ browser }) => {

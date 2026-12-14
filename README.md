@@ -19,7 +19,7 @@ designs are in [`design-reference/`](design-reference).
 
 | Path                                          | What                                                                                                                                                                        |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `supabase/migrations/0001…0010_*.sql`         | Database (tables, RLS, triggers, RPCs). `0001`–`0007` came with the brief and are **never edited**; `0008`–`0010` were added here. Changes go in a new file (`0011_*.sql`). |
+| `supabase/migrations/0001…0010_*.sql`         | Database (tables, RLS, triggers, RPCs). `0001`–`0007` came with the brief and are **never edited**; `0008`–`0011` were added here. Changes go in a new file (`0012_*.sql`). |
 | `supabase/functions/admin-users/`             | Edge Function for account management (uses the service_role key, server side only)                                                                                          |
 | `src/proxy.ts`                                | Next.js proxy (formerly "middleware"): refreshes the Supabase session, protects `/commande`, `/mes-commandes`, `/admin/**`, `/premiere-connexion`                           |
 | `src/lib/supabase/`                           | Supabase clients: `client.ts` (browser), `server.ts` (server), `proxy.ts` (session refresh)                                                                                 |
@@ -35,7 +35,7 @@ designs are in [`design-reference/`](design-reference).
 ## Setup (production)
 
 1. **Create the Supabase project.** In **Authentication → Sign In / Providers**, turn **off** "Allow new users to sign up".
-2. **Apply the migrations** `0001` → `0010` in order:
+2. **Apply the migrations** `0001` → `0011` in order:
    ```bash
    pnpm exec supabase link --project-ref YOUR_PROJECT_REF
    ```
@@ -178,7 +178,7 @@ They log in as the super admin from setup step 5 (`E2E_ADMIN_USERNAME` / `E2E_AD
 - **Client prices** (`prices.clients`): the discount goes through `set_client_discount` (0–100 %), special prices are rows of `client_prices` (one per format); the normal price is shown struck through, and the history of special prices comes from `price_history`. The catalog and `place_order` apply special price first, then the discount.
 - **Permissions** (`/admin/permissions`, super admin): one switch per meaningful role × permission cell, saved at once to `role_permissions` ("—" where a permission makes no sense for the role, "Toujours" for the super admin). "Exceptions pour un employé" writes `user_permission_overrides` (Autorisé / Refusé), and "Comme le rôle" deletes the row. Changes apply on the users' next page load.
 - **Paramètres** (`/admin/parametres`, `settings.manage`): minimum order, company details, legal mentions and receipt footer (one update of `app_settings`). The logo (PNG/JPEG, max 1 MB, shrunk in the browser if bigger) is uploaded to the public `branding` bucket with the user's session, then the server action checks the file's real type and size, records `logo_path` and deletes the previous file. It appears in the shop and admin headers and on the PDF. "Voir un exemple de bon de commande" (`/admin/parametres/exemple-bon`) renders the PDF with the current settings and sample lines.
-- **Tableau de bord** (`/admin/tableau-de-bord`, `reports.view`): one call to `dashboard_stats()` (migration `0010_dashboard_stats.sql`): orders to confirm, orders and amount over the last 7 days, active clients, top 5 products over 30 days, and up to 10 active clients without an order for 30 days with an "Appeler" (`tel:`) button. Cancelled orders are excluded. Amounts are hidden from staff without `prices.view`.
+- **Tableau de bord** (`/admin/tableau-de-bord`, `reports.view`): one call to `dashboard_stats()` (migration `0010_dashboard_stats.sql`): orders to confirm, orders and amount over the last 7 days, active clients, top 5 products over 30 days, and up to 10 active clients without an order for 30 days with an "Appeler" (`tel:`) button. Cancelled orders are excluded. Staff without `prices.view` get no amount at all: migration `0011_dashboard_prices.sql` makes the function return them as null.
 - **"Les plus commandés"** sorts by the client's own past orders (most units first); "Déjà commandés" shows only products the client has ordered.
 - **Search** uses the `search_products` RPC (accents and case ignored, typo-tolerant). When the best match is a near spelling, the suggestions say "Vous vouliez dire « … » ?".
 - **Phones and accessibility**: every screen works at 360 px wide (wide tables scroll inside a focusable region); real buttons, links and labels; 3 px amber focus outline; icon-only buttons have an `aria-label` that starts with the visible word; contrast ≥ 4.5:1. `a11y.spec.ts` keeps it that way.
