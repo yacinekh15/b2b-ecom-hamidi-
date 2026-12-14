@@ -43,9 +43,19 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         <div className="admin-root min-h-dvh">
           <header className="bg-adminbar text-white">
             <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-              <div className="text-[20px] font-bold">
-                {settings.companyName ?? tc("brandFallback")}{" "}
-                <span className="font-normal text-gray-300">· {t("title")}</span>
+              <div className="flex items-center gap-3 text-[20px] font-bold">
+                {settings.logoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- logo from Supabase Storage
+                  <img
+                    src={settings.logoUrl}
+                    alt=""
+                    className="h-10 w-auto max-w-32 rounded bg-white object-contain p-1"
+                  />
+                ) : null}
+                <span>
+                  {settings.companyName ?? tc("brandFallback")}{" "}
+                  <span className="font-normal text-gray-300">· {t("title")}</span>
+                </span>
               </div>
               <div className="flex flex-wrap items-center gap-3.5">
                 <NotificationBell />

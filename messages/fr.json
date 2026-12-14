@@ -670,5 +670,258 @@
       "unmatched": "{count, plural, one {Fichier non reconnu (aucun produit avec cette référence) :} other {Fichiers non reconnus (aucun produit avec ces références) :}}",
       "failed": "{count, plural, one {Échec de l'envoi :} other {Échec de l'envoi :}}"
     }
+  },
+  "adminUsers": {
+    "title": "Clients et employés",
+    "tabsLabel": "Type de compte",
+    "tabs": {
+      "clients": "Clients ({n})",
+      "employes": "Employés ({n})"
+    },
+    "superOnly": "super admin",
+    "search": "Rechercher",
+    "searchPlaceholder": "Nom, identifiant ou téléphone…",
+    "status": "Statut",
+    "statusAll": "Tous les statuts",
+    "statusActive": "Actifs",
+    "statusInactive": "Désactivés",
+    "emptyFiltered": "Aucun compte ne correspond à cette recherche.",
+    "emptyClients": "Aucun client pour l'instant. Créez le premier avec « + Nouveau client ».",
+    "emptyWorkers": "Aucun employé pour l'instant.",
+    "cols": {
+      "client": "Client",
+      "worker": "Employé",
+      "phone": "Téléphone",
+      "lastOrder": "Dernière commande",
+      "discount": "Remise",
+      "status": "Statut"
+    },
+    "noOrder": "Jamais commandé",
+    "active": "Actif",
+    "inactive": "Désactivé",
+    "manage": {
+      "title": "Gérer : {name}",
+      "active": "Compte actif",
+      "inactive": "Compte désactivé",
+      "username": "Identifiant :",
+      "firstLoginPending": "n'a pas encore choisi son mot de passe",
+      "resetDone": "Nouveau mot de passe pour « {name} »",
+      "contactTitle": "Coordonnées",
+      "company": "Nom du commerce",
+      "contact": "Personne à contacter",
+      "fullName": "Nom et prénom",
+      "phone": "Téléphone",
+      "call": "Appeler",
+      "address": "Adresse de livraison",
+      "reset": "Réinitialiser le mot de passe",
+      "resetTitle": "Donner un nouveau mot de passe à « {name} » ?",
+      "resetDesc": "L'ancien mot de passe ne marchera plus. Un mot de passe provisoire sera affiché une seule fois.",
+      "resetYes": "Oui, réinitialiser",
+      "no": "Non, revenir",
+      "deactivate": "Désactiver le compte",
+      "deactivateTitle": "Désactiver le compte de « {name} » ?",
+      "deactivateDesc": "Il ne pourra plus se connecter et sera déconnecté tout de suite. Ses commandes restent visibles. Vous pourrez le réactiver.",
+      "deactivateYes": "Oui, désactiver",
+      "deactivated": "Compte désactivé.",
+      "reactivate": "Réactiver le compte",
+      "reactivateTitle": "Réactiver le compte de « {name} » ?",
+      "reactivateDesc": "Il pourra de nouveau se connecter avec son mot de passe.",
+      "reactivateYes": "Oui, réactiver",
+      "reactivated": "Compte réactivé.",
+      "readOnly": "Vous pouvez consulter ce compte, mais pas le modifier.",
+      "pricesTitle": "Prix pour ce client",
+      "discount": "Remise sur tout le catalogue",
+      "specialHint": "Prix spéciaux (remplacent la remise pour ces formats) :",
+      "normal": "normal :",
+      "new": "nouveau",
+      "specialAria": "Prix spécial : {name}",
+      "removeAria": "Retirer le prix spécial : {name}",
+      "remove": "Retirer",
+      "noSpecial": "Aucun prix spécial.",
+      "addSpecial": "+ Ajouter un prix spécial",
+      "addSearch": "Rechercher un produit",
+      "close": "Fermer",
+      "noResult": "Aucun produit trouvé.",
+      "historyTitle": "Historique des prix spéciaux",
+      "historyAdded": "ajouté",
+      "historyRemoved": "retiré",
+      "saved": "Modifications enregistrées.",
+      "save": "Enregistrer"
+    },
+    "manageLabel": "Gérer {name}",
+    "errors": {
+      "session": "Votre session a expiré. Reconnectez-vous puis recommencez.",
+      "notAllowed": "Vous n'avez pas le droit de faire cette action.",
+      "usernameTaken": "Ce nom d'utilisateur existe déjà. Choisissez-en un autre.",
+      "usernameInvalid": "Nom d'utilisateur : 3 à 32 caractères, lettres minuscules sans accent, chiffres, point, tiret (ex. : epicerie.amine).",
+      "self": "Vous ne pouvez pas désactiver votre propre compte.",
+      "generic": "L'opération n'a pas pu se faire. Réessayez.",
+      "nameRequired": "Indiquez au moins un nom.",
+      "discountInvalid": "La remise doit être un nombre entre 0 et 100.",
+      "priceInvalid": "Un prix spécial n'est pas valide (ex. : 1380 ou 1380,50)."
+    },
+    "credentials": {
+      "username": "Nom d'utilisateur",
+      "password": "Mot de passe provisoire",
+      "copy": "Copier les identifiants",
+      "whatsapp": "Envoyer par WhatsApp",
+      "copied": "Identifiants copiés.",
+      "copyFailed": "La copie n'a pas marché : notez-les à la main.",
+      "once": "Ce mot de passe ne sera plus affiché. Le client choisira le sien à sa première connexion.",
+      "message": "Bonjour,\nVoici vos identifiants pour commander sur {site}\nNom d'utilisateur : {username}\nMot de passe provisoire : {password}\nVous choisirez votre propre mot de passe à la première connexion."
+    },
+    "new": {
+      "client": "+ Nouveau client",
+      "worker": "+ Nouvel employé",
+      "created": "Compte créé pour « {name} »",
+      "clientTitle": "Nouveau client",
+      "workerTitle": "Nouvel employé",
+      "company": "Nom du commerce",
+      "contact": "Personne à contacter",
+      "fullName": "Nom et prénom",
+      "phone": "Téléphone",
+      "username": "Nom d'utilisateur",
+      "usernameHint": "Pour se connecter. Proposé à partir du nom ; vous pouvez le changer.",
+      "address": "Adresse de livraison",
+      "submit": "Créer le compte",
+      "cancel": "Annuler"
+    },
+    "manageButton": "Gérer"
+  },
+  "adminPermissions": {
+    "title": "Permissions",
+    "intro": "Choisissez ce que chaque rôle peut faire. Les changements s'appliquent immédiatement. Le super admin a toujours tous les droits.",
+    "cols": {
+      "permission": "Permission",
+      "client": "Clients",
+      "worker": "Employés",
+      "super": "Super admin"
+    },
+    "yes": "Oui",
+    "no": "Non",
+    "always": "Toujours",
+    "notApplicable": "Ne s'applique pas",
+    "switchLabel": "{permission} — {role}",
+    "overridesTitle": "Exceptions pour un employé",
+    "overridesHelp": "Donnez ou retirez un droit à un seul employé, sans changer les autres.",
+    "worker": "Employé",
+    "pickWorker": "Choisir un employé…",
+    "noWorkers": "Aucun employé pour l'instant.",
+    "inactive": "désactivé",
+    "roleSays": "Rôle Employé : {value}",
+    "asRole": "Comme le rôle ({value})",
+    "allow": "Autorisé",
+    "deny": "Refusé",
+    "overrideLabel": "Exception : {permission}",
+    "savedShort": "Enregistré.",
+    "errors": {
+      "notAllowed": "Réservé au super admin.",
+      "generic": "Le changement n'a pas pu être enregistré. Réessayez."
+    },
+    "labels": {
+      "prices_view": {
+        "label": "Voir les prix",
+        "help": "Sans ce droit, aucun prix n'est affiché ni envoyé."
+      },
+      "orders_create": {
+        "label": "Passer des commandes",
+        "help": "Le client peut envoyer une commande."
+      },
+      "orders_edit_own_pending": {
+        "label": "Modifier ou annuler ses commandes en attente",
+        "help": "Tant que l'équipe ne l'a pas confirmée."
+      },
+      "orders_manage": {
+        "label": "Gérer toutes les commandes",
+        "help": "Changer l'étape, modifier, annuler, commande par téléphone."
+      },
+      "products_manage": {
+        "label": "Gérer les produits",
+        "help": "Produits, formats, prix de gros, photos et import CSV."
+      },
+      "users_view": {
+        "label": "Voir la liste des clients",
+        "help": "Consulter les comptes et leurs coordonnées."
+      },
+      "users_create_client": {
+        "label": "Gérer les comptes clients",
+        "help": "Créer, réinitialiser le mot de passe, désactiver."
+      },
+      "prices_clients": {
+        "label": "Remises et prix spéciaux des clients",
+        "help": "Changer la remise et les prix spéciaux d'un client."
+      },
+      "reports_view": {
+        "label": "Voir le tableau de bord",
+        "help": "Chiffres de la semaine et produits les plus commandés."
+      },
+      "settings_manage": {
+        "label": "Modifier les paramètres",
+        "help": "Commande minimum, logo et informations du bon de commande."
+      }
+    }
+  },
+  "adminSettings": {
+    "title": "Paramètres de la boutique",
+    "subtitle": "Commande minimum et informations imprimées sur le bon de commande.",
+    "minTitle": "Commande minimum",
+    "minLabel": "Montant minimum par commande",
+    "currency": "DA",
+    "minHelp": "Mettez 0 pour ne pas avoir de minimum. Les employés peuvent toujours passer une commande plus petite pour un client.",
+    "receiptTitle": "Informations imprimées sur le bon de commande",
+    "logo": "Logo",
+    "logoAlt": "Logo actuel",
+    "logoPlaceholder": "Votre logo",
+    "logoHelp": "Affiché en haut du site et imprimé sur chaque bon de commande. PNG ou JPG, idéalement sur fond transparent, 1 Mo maximum.",
+    "logoChoose": "Choisir une image",
+    "logoReplace": "Changer le logo",
+    "logoRemove": "Retirer le logo",
+    "logoRemoveTitle": "Retirer le logo ?",
+    "logoRemoveText": "Le site et les bons de commande afficheront seulement le nom de l'entreprise.",
+    "logoRemoveConfirm": "Oui, retirer le logo",
+    "logoSaved": "Logo enregistré. Il est déjà visible sur le site.",
+    "logoRemoved": "Logo retiré.",
+    "companyName": "Nom de l'entreprise",
+    "companyPhone": "Téléphone",
+    "companyAddress": "Adresse",
+    "companyLegal": "Mentions légales",
+    "companyLegalHelp": "RC, NIF, NIS, AI… à vérifier avec votre comptable.",
+    "companyLegalPlaceholder": "RC : …   NIF : …   NIS : …   AI : …",
+    "receiptFooter": "Texte en bas du bon",
+    "sampleHint": "Enregistrez d'abord vos changements pour les voir sur l'exemple.",
+    "sample": "Voir un exemple de bon de commande →",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "saved": "Paramètres enregistrés.",
+    "errors": {
+      "notAllowed": "Vous n'avez pas le droit de modifier les paramètres.",
+      "generic": "Les paramètres n'ont pas pu être enregistrés. Réessayez.",
+      "amountInvalid": "Écrivez un montant en chiffres, par exemple 5000.",
+      "tooLong": "Un des textes est trop long.",
+      "logoType": "Choisissez une image PNG ou JPG.",
+      "logoTooBig": "Cette image est trop lourde (1 Mo maximum).",
+      "logoUpload": "Le logo n'a pas pu être envoyé. Vérifiez la connexion et réessayez."
+    }
+  },
+  "adminDashboard": {
+    "title": "Tableau de bord",
+    "subtitle": "Chiffres des 7 derniers jours (commandes annulées exclues).",
+    "error": "Les chiffres n'ont pas pu être chargés. Actualisez la page.",
+    "pending": "{count, plural, =0 {nouvelle commande à confirmer} one {nouvelle commande à confirmer →} other {nouvelles commandes à confirmer →}}",
+    "weekOrders": "{count, plural, one {commande cette semaine} other {commandes cette semaine}}",
+    "weekTotal": "commandé cette semaine",
+    "activeClients": "{count, plural, one {client actif} other {clients actifs}}",
+    "topTitle": "Produits les plus commandés",
+    "days30": "30 jours",
+    "topEmpty": "Aucune commande sur les 30 derniers jours.",
+    "units": "{count, plural, one {# unité} other {# unités}}",
+    "idleTitle": "Clients sans commande depuis 30 jours",
+    "idleHelp": "Un appel suffit souvent pour relancer un client.",
+    "idleEmpty": "Tous les clients ont commandé ces 30 derniers jours.",
+    "lastOrder": "Dernière commande : {date}",
+    "neverOrdered": "Aucune commande pour l'instant",
+    "call": "Appeler",
+    "callName": "Appeler {name}",
+    "noPhone": "Pas de téléphone"
   }
 }

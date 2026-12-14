@@ -27,6 +27,61 @@ async function loadLogo(url: string | null): Promise<Buffer | null> {
   }
 }
 
+type ReceiptT = Awaited<ReturnType<typeof getTranslations<"receipt">>>;
+
+/** Labels of the bon de commande (French), shared by real orders and the sample. */
+function receiptLabels(
+  t: ReceiptT,
+  number: string,
+  createdAt: string | Date,
+  deliveryDate: string | null,
+): ReceiptData["labels"] {
+  const pageTemplate = t.raw("page") as string;
+  return {
+    title: t("title"),
+    number: t("number", { number }),
+    date: t("date", {
+      date: formatDate(createdAt, "fr", { day: "2-digit", month: "2-digit", year: "numeric" }),
+    }),
+    phone: (phone) => t("phone", { phone }),
+    client: t("client"),
+    contact: (name) => t("contact", { name }),
+    clientPhone: (phone) => t("clientPhone", { phone }),
+    username: (username) => t("username", { username }),
+    delivery: t("delivery"),
+    deliveryDay: deliveryDate ? formatDeliveryDay(deliveryDate, "fr", true) : t("asap"),
+    product: t("product"),
+    ref: (sku) => t("ref", { sku }),
+    qty: t("qty"),
+    units: t("units"),
+    unitPrice: t("unitPrice"),
+    lineTotal: t("lineTotal"),
+    total: t("total"),
+    payment: t("payment"),
+    // filled in by react-pdf during layout, outside the request: no t() call there
+    page: (page, pages) =>
+      pageTemplate.replace("{number}", number).replace("{page}", String(page)).replace("{pages}", String(pages)),
+  };
+}
+
+async function companyAndLogo(): Promise<Pick<ReceiptData, "company" | "logo">> {
+  const settings = await getSettings();
+  return {
+    company: {
+      name: settings.companyName ?? "",
+      address: settings.companyAddress,
+      phone: settings.companyPhone,
+      legal: settings.companyLegal,
+      footer: settings.receiptFooter,
+    },
+    logo: await loadLogo(settings.logoUrl),
+  };
+}
+
+function render(data: ReceiptData) {
+  return renderToBuffer(createElement(ReceiptDocument, { d: data }) as Parameters<typeof renderToBuffer>[0]);
+}
+
 /**
  * Builds the bon de commande PDF of an order, or null when the viewer may
  * not see it (own order for a client; any order with orders.manage).
@@ -39,50 +94,14 @@ export async function renderOrderReceipt(viewer: Viewer, orderId: number) {
   if (order.clientId !== viewer.id && !isManager) return null;
 
   const supabase = await createClient();
-  const [settings, { data: client }, t] = await Promise.all([
-    getSettings(),
+  const [{ data: client }, t] = await Promise.all([
     supabase.from("profiles").select("username, company_name, full_name, phone").eq("id", order.clientId).maybeSingle(),
     getTranslations({ locale: "fr", namespace: "receipt" }),
   ]);
 
-  const pageTemplate = t.raw("page") as string;
   const data: ReceiptData = {
-    labels: {
-      title: t("title"),
-      number: t("number", { number: order.number }),
-      date: t("date", {
-        date: formatDate(order.createdAt, "fr", { day: "2-digit", month: "2-digit", year: "numeric" }),
-      }),
-      phone: (phone) => t("phone", { phone }),
-      client: t("client"),
-      contact: (name) => t("contact", { name }),
-      clientPhone: (phone) => t("clientPhone", { phone }),
-      username: (username) => t("username", { username }),
-      delivery: t("delivery"),
-      deliveryDay: order.deliveryDate ? formatDeliveryDay(order.deliveryDate, "fr", true) : t("asap"),
-      product: t("product"),
-      ref: (sku) => t("ref", { sku }),
-      qty: t("qty"),
-      units: t("units"),
-      unitPrice: t("unitPrice"),
-      lineTotal: t("lineTotal"),
-      total: t("total"),
-      payment: t("payment"),
-      // filled in by react-pdf during layout, outside the request: no t() call there
-      page: (page, pages) =>
-        pageTemplate
-          .replace("{number}", order.number)
-          .replace("{page}", String(page))
-          .replace("{pages}", String(pages)),
-    },
-    company: {
-      name: settings.companyName ?? "",
-      address: settings.companyAddress,
-      phone: settings.companyPhone,
-      legal: settings.companyLegal,
-      footer: settings.receiptFooter,
-    },
-    logo: await loadLogo(settings.logoUrl),
+    labels: receiptLabels(t, order.number, order.createdAt, order.deliveryDate),
+    ...(await companyAndLogo()),
     client: {
       company: client?.company_name || client?.full_name || client?.username || "",
       contact: client?.company_name ? client.full_name : null,
@@ -102,8 +121,46 @@ export async function renderOrderReceipt(viewer: Viewer, orderId: number) {
     showPrices: isManager || can(viewer, "prices.view"),
   };
 
-  const buffer = await renderToBuffer(
-    createElement(ReceiptDocument, { d: data }) as Parameters<typeof renderToBuffer>[0],
-  );
-  return { buffer, number: order.number };
+  return { buffer: await render(data), number: order.number };
+}
+
+/** "Voir un exemple de bon de commande" (settings): current company details and logo, sample lines. */
+export async function renderSampleReceipt() {
+  const t = await getTranslations({ locale: "fr", namespace: "receipt" });
+  const lines = [
+    {
+      name: "Huile de tournesol 5 L",
+      sku: "HT-05L",
+      qty: 2,
+      units: unitsText("bidon", 8, "fr"),
+      unitPrice: 4850,
+      lineTotal: 9700,
+    },
+    {
+      name: "Eau minérale 1,5 L",
+      sku: "EM-15L",
+      qty: 10,
+      units: unitsText("bouteille", 60, "fr"),
+      unitPrice: 210,
+      lineTotal: 2100,
+    },
+    {
+      name: "Javel 1 L",
+      sku: "JV-01L",
+      qty: 3,
+      units: unitsText("bouteille", 3, "fr"),
+      unitPrice: 120,
+      lineTotal: 360,
+    },
+  ];
+  const data: ReceiptData = {
+    labels: receiptLabels(t, "CMD-000000", new Date(), null),
+    ...(await companyAndLogo()),
+    client: { company: "Épicerie Exemple", contact: "Mohamed", phone: "0550 00 00 00", username: "epicerie.exemple" },
+    deliveryAddress: "12 rue de l'Exemple, Alger",
+    lines,
+    total: lines.reduce((a, l) => a + l.lineTotal, 0),
+    showPrices: true,
+  };
+  return render(data);
 }
