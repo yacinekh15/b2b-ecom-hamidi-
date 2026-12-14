@@ -9,7 +9,8 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "seed:users": "node scripts/seed-users.mts"
+    "seed:users": "node scripts/seed-users.mts",
+    "setup:sql": "node scripts/build-setup-sql.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",
