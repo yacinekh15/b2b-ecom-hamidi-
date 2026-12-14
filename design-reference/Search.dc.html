@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Recherche</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5CAD}a:hover{color:#084A8C}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #F4F5F7; font-family: Inter, 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #111827; font-size: 18px; line-height: 1.5; min-height: 100%">
+<header style="background: #FFFFFF; border-bottom: 1px solid #D1D5DB">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 24px">
+<a href="Main.dc.html" style="font-size: 22px; font-weight: 700; color: #111827; text-decoration: none; line-height: 52px">[VOTRE MARQUE]</a>
+<div style="flex: 1 1 420px; position: relative">
+<form style="display: flex; gap: 8px">
+<label for="sq" style="position: absolute; left: -9999px">Rechercher</label>
+<input id="sq" type="search" value="{{query}}" dir="auto" style="flex: 1; min-width: 0; height: 52px; font: inherit; padding: 0 16px; border: 2px solid #0B5CAD; border-radius: 10px">
+<button type="button" style="height: 52px; padding: 0 20px; font: inherit; font-weight: 600; color: #FFFFFF; background: #0B5CAD; border: 0; border-radius: 10px">Rechercher</button>
+</form>
+<div role="listbox" aria-label="Suggestions" style="margin-top: 6px; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 12px; overflow: hidden">
+<sc-if value="{{hasHint}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 10px 16px; background: #FFFBEB; color: #92400E; font-size: 16px">{{hint}}</div>
+</sc-if>
+<sc-for list="{{results}}" as="r" hint-placeholder-count="3">
+<a href="Product.dc.html" role="option" style="display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-top: 1px solid #E5E7EB; color: #111827; text-decoration: none; background: {{r.bg}}">
+<span style="width: 52px; height: 52px; flex: none; border-radius: 8px; background: #E5E7EB"></span>
+<span style="flex: 1; min-width: 0"><strong style="font-size: 18px">{{r.name}}</strong><br><span style="font-size: 15px; color: #4B5563">Réf. {{r.ref}} · <span dir="rtl" lang="ar">{{r.ar}}</span></span></span>
+<span style="font-weight: 700">{{r.price}}</span>
+</a>
+</sc-for>
+<a href="Main.dc.html" style="display: block; padding: 12px 16px; border-top: 1px solid #E5E7EB; font-weight: 600; text-decoration: none; background: #F9FAFB">Voir tous les résultats dans la liste →</a>
+</div>
+</div>
+</div>
+</header>
+<main style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 40px">
+<div style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+<strong style="font-size: 19px">La recherche comprend :</strong>
+<span>Les fautes de frappe (« jvel » trouve « Javel »), avec ou sans accents.</span>
+<span>Le français et l'arabe, avec ou sans tachkil (« زَيْت » = « زيت »), ة ou ه, أ ou ا.</span>
+<span>Les références, même partielles (« ht-05 »).</span>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"query":{"editor":"enum","options":["jvel","زيت","ht-05","cafe"],"default":"jvel"},"$preview":{"width":1280,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = this.props.query ?? 'jvel';
+    const P = {
+      jv: { name: 'Javel 1 L', ref: 'JV-01L', ar: 'ماء جافيل 1 ل', price: 'dès 120,00 DA' },
+      ht: { name: 'Huile de tournesol 5 L', ref: 'HT-05L', ar: 'زيت عباد الشمس 5 ل', price: 'dès 1 250,00 DA' },
+      ol: { name: 'Huile d’olive 1 L', ref: 'HO-01L', ar: 'زيت الزيتون 1 ل', price: 'dès 1 450,00 DA' },
+      cf: { name: 'Café moulu 250 g', ref: 'CF-250', ar: 'قهوة مطحونة 250 غ', price: 'dès 290,00 DA' },
+      hs: { name: 'Huile de soja 2 L', ref: 'HT-02L', ar: 'زيت الصوجا 2 ل', price: 'dès 520,00 DA' }
+    };
+    const map = {
+      'jvel': { hint: 'Vous vouliez dire « Javel » ? Voici les résultats.', list: ['jv'] },
+      'زيت': { hint: '', list: ['ht', 'ol', 'hs'] },
+      'ht-05': { hint: '', list: ['ht'] },
+      'cafe': { hint: '', list: ['cf'] }
+    };
+    const m = map[q] || map.jvel;
+    return {
+      query: q, hint: m.hint, hasHint: !!m.hint,
+      results: m.list.map((k, i) => Object.assign({ bg: i === 0 ? '#EEF5FD' : '#FFFFFF' }, P[k]))
+    };
+  }
+}
+</script>
+</body>
+</html>

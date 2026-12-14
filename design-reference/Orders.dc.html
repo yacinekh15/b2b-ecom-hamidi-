@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mes commandes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5CAD}a:hover{color:#084A8C}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #111827; font-size: 18px; line-height: 1.5; min-height: 100%">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #D1D5DB">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<a href="Main.dc.html" style="font-size: 22px; font-weight: 700; color: #111827; text-decoration: none">[VOTRE MARQUE]</a>
+<div style="flex: 1 1 200px"></div>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<a href="Main.dc.html" style="height: 52px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; color: #111827; text-decoration: none">Catalogue</a>
+<a href="Cart.dc.html" style="height: 52px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; color: #111827; text-decoration: none; border: 2px solid #D1D5DB; border-radius: 10px">Ma commande</a>
+<a href="Orders.dc.html" aria-current="page" style="height: 52px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; color: #0B5CAD; text-decoration: none; border: 2px solid #0B5CAD; border-radius: 10px; background: #E8F1FB">Mes commandes</a>
+<a href="OrdersAr.dc.html" style="padding: 10px 12px; font-weight: 600; text-decoration: none">العربية</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 1000px; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-direction: column; gap: 20px">
+<div role="status" style="display: flex; gap: 14px; align-items: center; background: #DCFCE7; border: 1px solid #86EFAC; border-radius: 14px; padding: 18px 20px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>
+<div><strong style="color: #14532D; font-size: 20px">Commande n° CMD-000124 envoyée.</strong><br><span style="color: #14532D">Notre équipe va la vérifier. Vous pouvez encore la modifier tant qu'elle est en attente.</span></div>
+</div>
+
+<h1 style="margin: 8px 0 0; font-size: 32px; line-height: 1.2">Mes commandes</h1>
+
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" role="tab" aria-selected="true" style="height: 48px; padding: 0 18px; font: inherit; font-weight: 600; color: #FFFFFF; background: #111827; border: 0; border-radius: 24px">Toutes</button>
+<button type="button" role="tab" style="height: 48px; padding: 0 18px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 24px">En attente</button>
+<button type="button" role="tab" style="height: 48px; padding: 0 18px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 24px">En cours</button>
+<button type="button" role="tab" style="height: 48px; padding: 0 18px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 24px">Livrées</button>
+</div>
+
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="4">
+<article style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<div>
+<div style="font-size: 21px; font-weight: 700">Commande n° {{o.num}}</div>
+<div style="color: #4B5563">{{o.date}} · {{o.count}} produits</div>
+</div>
+<span style="padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 17px; background: {{o.bg}}; color: {{o.fg}}">{{o.status}}</span>
+</div>
+<p style="margin: 0; color: #374151">{{o.help}}</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #E5E7EB; padding-top: 14px">
+<div><span style="color: #4B5563">Total</span> <strong style="font-size: 22px">{{o.total}} DA</strong></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-if value="{{o.editable}}" hint-placeholder-val="{{ false }}">
+<a href="Cart.dc.html" style="height: 48px; padding: 0 18px; display: flex; align-items: center; font-weight: 600; color: #FFFFFF; background: #0B5CAD; border-radius: 10px; text-decoration: none">Modifier</a>
+<button type="button" style="height: 48px; padding: 0 18px; font: inherit; font-weight: 600; color: #B91C1C; background: #FFFFFF; border: 2px solid #FCA5A5; border-radius: 10px">Annuler</button>
+</sc-if>
+<a href="Main.dc.html" style="height: 48px; padding: 0 18px; display: flex; align-items: center; gap: 8px; font-weight: 600; color: #0B5CAD; border: 2px solid #0B5CAD; border-radius: 10px; text-decoration: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>
+Commander à nouveau</a>
+<button type="button" style="height: 48px; padding: 0 18px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 10px; display: flex; align-items: center; gap: 8px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+Bon de commande (PDF)</button>
+<a href="Cart.dc.html" style="height: 48px; padding: 0 18px; display: flex; align-items: center; font-weight: 600; color: #111827; border: 2px solid #D1D5DB; border-radius: 10px; text-decoration: none">Voir le détail</a>
+</div>
+</div>
+</article>
+</sc-for>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1680}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      orders: [
+        { num: 'CMD-000124', date: '14/12/2026', count: 3, total: '13 780,00', status: 'En attente', bg: '#FEF3C7', fg: '#92400E', editable: true,
+          help: 'Pas encore confirmée : vous pouvez la modifier ou l’annuler.' },
+        { num: 'CMD-000118', date: '09/12/2026', count: 7, total: '38 210,00', status: 'En préparation', bg: '#DBEAFE', fg: '#1E3A8A', editable: false,
+          help: 'Confirmée par notre équipe, en cours de préparation.' },
+        { num: 'CMD-000102', date: '28/11/2026', count: 5, total: '22 900,00', status: 'Livrée', bg: '#DCFCE7', fg: '#166534', editable: false,
+          help: 'Livrée le 30/11/2026.' },
+        { num: 'CMD-000097', date: '21/11/2026', count: 2, total: '6 020,00', status: 'Annulée', bg: '#E5E7EB', fg: '#374151', editable: false,
+          help: 'Annulée à votre demande.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

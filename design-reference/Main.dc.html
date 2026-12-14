@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Catalogue – commande rapide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5CAD}a:hover{color:#084A8C}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #111827; font-size: 18px; line-height: 1.5; min-height: 100%">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #D1D5DB">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<a href="Main.dc.html" style="font-size: 22px; font-weight: 700; color: #111827; text-decoration: none">[VOTRE MARQUE]</a>
+<form style="flex: 1 1 360px; display: flex; gap: 8px">
+<label for="q" style="position: absolute; left: -9999px">Rechercher</label>
+<input id="q" type="search" placeholder="Rechercher un produit ou une référence…" style="flex: 1; min-width: 0; height: 52px; font: inherit; padding: 0 16px; border: 2px solid #9CA3AF; border-radius: 10px; background: #FFFFFF; color: #111827">
+<button type="button" style="height: 52px; padding: 0 20px; font: inherit; font-weight: 600; color: #FFFFFF; background: #0B5CAD; border: 0; border-radius: 10px">Rechercher</button>
+</form>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<a href="OrdersAr.dc.html" style="padding: 10px 12px; font-weight: 600; text-decoration: none">العربية</a>
+<sc-if value="{{loggedIn}}" hint-placeholder-val="{{ true }}">
+<a href="Cart.dc.html" style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px; font-weight: 600; color: #111827; text-decoration: none; border: 2px solid #D1D5DB; border-radius: 10px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h11.2L21 8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+Ma commande <span style="min-width: 28px; height: 28px; border-radius: 14px; background: #C2410C; color: #FFFFFF; font-size: 16px; display: inline-flex; align-items: center; justify-content: center">{{count}}</span></a>
+<a href="Orders.dc.html" style="height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-weight: 600; color: #111827; text-decoration: none">Mes commandes <span aria-label="1 nouvelle information" style="min-width: 24px; height: 24px; border-radius: 12px; background: #166534; color: #FFFFFF; font-size: 14px; display: inline-flex; align-items: center; justify-content: center">1</span></a>
+</sc-if>
+<sc-if value="{{loggedOut}}" hint-placeholder-val="{{ false }}">
+<a href="Login.dc.html" style="height: 52px; display: flex; align-items: center; padding: 0 20px; font-weight: 600; color: #FFFFFF; background: #0B5CAD; border-radius: 10px; text-decoration: none">Se connecter</a>
+</sc-if>
+</nav>
+</div>
+</header>
+
+<sc-if value="{{loggedOut}}" hint-placeholder-val="{{ false }}">
+<div style="background: #E8F1FB; border-bottom: 1px solid #B9D3F0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B5CAD" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+<span style="flex: 1 1 400px">Les prix de gros sont réservés à nos clients professionnels. Pas encore de compte ? Appelez-nous au <strong>[VOTRE TÉLÉPHONE]</strong>.</span>
+<a href="Login.dc.html" style="font-weight: 600">Se connecter</a>
+</div>
+</div>
+</sc-if>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2">Commande rapide</h1>
+<p style="margin: 4px 0 0; color: #4B5563">Tapez les quantités dans la liste, puis ajoutez tout en un seul clic.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<label for="sort" style="color: #4B5563">Trier par</label>
+<select id="sort" style="height: 48px; font: inherit; padding: 0 12px; border: 2px solid #9CA3AF; border-radius: 10px; background: #FFFFFF"><option>Nom (A → Z)</option><option>Référence</option><option>Les plus commandés</option></select>
+</div>
+</div>
+
+<div role="tablist" aria-label="Catégories" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="7">
+<button type="button" role="tab" onClick="{{c.pick}}" style="height: 48px; padding: 0 18px; font: inherit; font-weight: 600; border-radius: 24px; background: {{c.bg}}; color: {{c.fg}}; border: 2px solid {{c.bd}}">{{c.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{loggedIn}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0 0 14px; font-size: 16px; color: #4B5563">Astuce : la touche <strong style="color: #111827">Tab</strong> passe directement à la quantité du produit suivant.</p>
+</sc-if>
+
+<div style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 12px 20px; background: #F9FAFB; border-bottom: 1px solid #D1D5DB; font-size: 15px; font-weight: 600; color: #374151">
+<span style="flex: 1 1 320px">Produit</span>
+<span style="width: 140px; text-align: right">Prix de gros</span>
+<span style="width: 168px; text-align: center">Quantité</span>
+<span style="width: 140px; text-align: right">Sous-total</span>
+</div>
+<sc-for list="{{rows}}" as="p" hint-placeholder-count="8">
+<div style="border-bottom: 1px solid #E5E7EB">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding: 12px 20px; background: {{p.bg}}; box-shadow: inset 4px 0 0 {{p.mark}}">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 14px">
+<a href="Product.dc.html" aria-label="Voir la fiche" style="width: 64px; height: 64px; flex: none; border-radius: 8px; background: #E5E7EB; display: flex; align-items: center; justify-content: center; color: #6B7280">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg></a>
+<div style="min-width: 0">
+<a href="Product.dc.html" style="font-size: 19px; font-weight: 700; color: #111827; text-decoration: none; line-height: 1.3">{{p.name}}</a>
+<div style="font-size: 16px; color: #4B5563">Réf. {{p.ref}}</div>
+<sc-if value="{{p.multi}}" hint-placeholder-val="{{ true }}">
+<div role="radiogroup" aria-label="Format de vente" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px">
+<sc-for list="{{p.packList}}" as="k" hint-placeholder-count="2">
+<button type="button" role="radio" aria-checked="{{k.checked}}" onClick="{{k.pick}}" style="height: 40px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 600; border-radius: 8px; background: {{k.bg}}; color: {{k.fg}}; border: 2px solid {{k.bd}}">{{k.btnLabel}}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{p.single}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; background: #FEF3C7; color: #92400E; font-size: 15px; font-weight: 600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg>
+Vendu uniquement par {{p.onlyLabel}}</div>
+</sc-if>
+</div>
+<button type="button" onClick="{{p.toggle}}" aria-expanded="{{p.openText}}" style="margin-left: auto; flex: none; height: 44px; padding: 0 14px; display: flex; align-items: center; gap: 6px; font: inherit; font-size: 16px; font-weight: 600; color: #0B5CAD; background: #FFFFFF; border: 2px solid #B9D3F0; border-radius: 10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+{{p.detailLabel}}</button>
+</div>
+<sc-if value="{{loggedIn}}" hint-placeholder-val="{{ true }}">
+<div style="width: 140px; text-align: right"><strong style="font-size: 19px">{{p.priceText}} DA</strong><div style="font-size: 15px; color: #4B5563">/ {{p.per}}</div><sc-if value="{{p.hasSpecial}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px"><s style="color: #6B7280">{{p.baseText}}</s> <span style="color: #166534; font-weight: 700">Votre prix</span></div></sc-if></div>
+<sc-if value="{{p.available}}" hint-placeholder-val="{{ true }}">
+<div style="width: 168px; display: flex; justify-content: center">
+<div style="display: flex; border: 2px solid {{p.qbd}}; border-radius: 10px; overflow: hidden; background: #FFFFFF">
+<button type="button" tabIndex="-1" aria-label="Diminuer" onClick="{{p.dec}}" style="width: 48px; height: 52px; font-size: 24px; background: #F3F4F6; border: 0; color: #111827">−</button>
+<input aria-label="Quantité {{p.name}}" inputMode="numeric" value="{{p.qtyText}}" onChange="{{p.change}}" onFocus="{{selectAll}}" placeholder="0" style="width: 60px; text-align: center; font: inherit; font-size: 20px; font-weight: 700; border: 0; color: #111827">
+<button type="button" tabIndex="-1" aria-label="Augmenter" onClick="{{p.inc}}" style="width: 48px; height: 52px; font-size: 24px; background: #F3F4F6; border: 0; color: #111827">+</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{p.out}}" hint-placeholder-val="{{ false }}">
+<div style="width: 168px; display: flex; justify-content: center"><span style="height: 52px; padding: 0 14px; display: flex; align-items: center; border-radius: 10px; background: #FEF2F2; color: #991B1B; font-weight: 700; border: 2px solid #FCA5A5">Rupture de stock</span></div>
+</sc-if>
+<div style="width: 140px; text-align: right"><div style="font-size: 19px; font-weight: 700; color: {{p.subColor}}">{{p.subText}}</div><div style="font-size: 15px; color: #4B5563">{{p.eqText}}</div></div>
+</sc-if>
+<sc-if value="{{loggedOut}}" hint-placeholder-val="{{ false }}">
+<a href="Login.dc.html" style="width: 468px; max-width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border: 2px solid #0B5CAD; color: #0B5CAD; font-weight: 600; border-radius: 10px; text-decoration: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+Se connecter pour voir le prix et commander</a>
+</sc-if>
+</div>
+<sc-if value="{{p.open}}" hint-placeholder-val="{{ false }}">
+<div style="background: #F9FAFB; border-top: 1px solid #E5E7EB; padding: 20px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 0 1 340px; display: flex; flex-direction: column; gap: 10px">
+<div style="aspect-ratio: 4 / 3; background: #E5E7EB; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #6B7280">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>
+Photo du produit</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<button type="button" aria-label="Photo 1" style="aspect-ratio: 1; background: #E5E7EB; border: 3px solid #0B5CAD; border-radius: 8px"></button>
+<button type="button" aria-label="Photo 2" style="aspect-ratio: 1; background: #E5E7EB; border: 2px solid #D1D5DB; border-radius: 8px"></button>
+<button type="button" aria-label="Photo 3" style="aspect-ratio: 1; background: #E5E7EB; border: 2px solid #D1D5DB; border-radius: 8px"></button>
+<button type="button" aria-label="Photo 4" style="aspect-ratio: 1; background: #E5E7EB; border: 2px solid #D1D5DB; border-radius: 8px"></button>
+</div>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25">{{p.name}}</h3>
+<p style="margin: 0; color: #374151">[DESCRIPTION DU PRODUIT]</p>
+<dl style="margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 16px">
+<dt style="color: #4B5563">Référence</dt><dd style="margin: 0; font-weight: 600">{{p.ref}}</dd>
+<dt style="color: #4B5563">Catégorie</dt><dd style="margin: 0; font-weight: 600">{{p.catLabel}}</dd>
+</dl>
+<div>
+<div style="font-weight: 700; margin-bottom: 8px">Formats de vente</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{p.packList}}" as="k" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 10px 14px; background: #FFFFFF; border: 2px solid {{k.bd}}; border-radius: 10px">
+<span><strong>{{k.label}}</strong> <span style="color: #4B5563">· contient {{k.contains}}</span></span>
+<strong>{{k.priceShown}}</strong>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{p.single}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 8px 0 0; font-size: 16px; color: #92400E">Ce produit ne se vend pas à l'unité : uniquement par {{p.onlyLabel}} entier.</p>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="Product.dc.html" style="height: 48px; padding: 0 18px; display: flex; align-items: center; font-weight: 600; border: 2px solid #D1D5DB; border-radius: 10px; color: #111827; text-decoration: none; background: #FFFFFF">Voir la fiche complète →</a>
+<button type="button" onClick="{{p.toggle}}" style="height: 48px; padding: 0 18px; font: inherit; font-weight: 600; color: #374151; background: none; border: 0; text-decoration: underline">Fermer</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<nav aria-label="Pages" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 24px 0">
+<a href="Main.dc.html" style="height: 48px; padding: 0 18px; display: flex; align-items: center; border: 2px solid #D1D5DB; border-radius: 10px; background: #FFFFFF; color: #111827; text-decoration: none">← Précédent</a>
+<a href="Main.dc.html" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #0B5CAD; color: #FFFFFF; font-weight: 700; text-decoration: none">1</a>
+<a href="Main.dc.html" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 2px solid #D1D5DB; border-radius: 10px; background: #FFFFFF; color: #111827; text-decoration: none">2</a>
+<a href="Main.dc.html" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 2px solid #D1D5DB; border-radius: 10px; background: #FFFFFF; color: #111827; text-decoration: none">3</a>
+<a href="Main.dc.html" style="height: 48px; padding: 0 18px; display: flex; align-items: center; border: 2px solid #D1D5DB; border-radius: 10px; background: #FFFFFF; color: #111827; text-decoration: none">Suivant →</a>
+</nav>
+
+<sc-if value="{{loggedIn}}" hint-placeholder-val="{{ true }}">
+<div style="position: sticky; bottom: 0; z-index: 2; padding-bottom: 16px">
+<div style="background: #FFFFFF; border: 2px solid #0B5CAD; border-radius: 16px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<div style="flex: 1 1 260px">
+<div style="font-size: 16px; color: #4B5563">{{count}} produits choisis</div>
+<div style="font-size: 26px; font-weight: 700">Total : {{totalText}} DA</div>
+</div>
+<button type="button" onClick="{{clear}}" style="height: 52px; padding: 0 18px; font: inherit; font-weight: 600; color: #374151; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 10px">Tout remettre à 0</button>
+<a href="Cart.dc.html" style="height: 60px; padding: 0 28px; display: flex; align-items: center; gap: 10px; background: #0B5CAD; color: #FFFFFF; font-size: 20px; font-weight: 700; border-radius: 12px; text-decoration: none">Ajouter à ma commande →</a>
+</div>
+</div>
+</sc-if>
+</main>
+
+<footer style="background: #111827; color: #E5E7EB; margin-top: 24px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px">
+<span style="font-weight: 700; color: #FFFFFF">[VOTRE MARQUE]</span>
+<span>Besoin d'aide ? Appelez le <strong style="color: #FFFFFF">[VOTRE TÉLÉPHONE]</strong> · [HORAIRES]</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"loggedIn":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":2540}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { qty: { 'HT-05L': 2, 'SC-01K': 3, 'JV-01L': 6 }, sel: { 'JV-01L': 'u' }, cat: 'all', open: 'JV-01L' };
+  }
+  setQty(ref, v) {
+    const n = Math.max(0, Math.min(9999, parseInt(String(v).replace(/\D/g, ''), 10) || 0));
+    this.setState({ qty: Object.assign({}, this.state.qty, { [ref]: n }) });
+  }
+  renderVals() {
+    const loggedIn = this.props.loggedIn ?? true;
+    const fmt = (n) => { const s = n.toFixed(2).split('.'); return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + s[1]; };
+    const fmtInt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const U = (one, many, price) => ({ id: 'u', label: 'À l’unité', short: one, n: 1, price });
+    const P = (id, label, short, n, price, extra) => Object.assign({ id, label, short, n, price }, extra || {});
+    // Each product: base unit name + its sales formats (one or several)
+    const all = [
+      { ref: 'HT-05L', name: 'Huile de tournesol 5 L', base: ['bidon', 'bidons'], cat: 'epi', usual: true,
+        packs: [U('bidon', 'bidons', 1250), P('c', 'Carton de 4', 'carton', 4, 4850)] },
+      { ref: 'SC-01K', name: 'Sucre blanc 1 kg', base: ['paquet', 'paquets'], cat: 'epi', usual: true,
+        packs: [U('paquet', 'paquets', 115), P('c', 'Sac de 10', 'sac', 10, 1120)] },
+      { ref: 'FR-25K', name: 'Farine 25 kg', base: ['sac', 'sacs'], cat: 'epi', usual: false,
+        packs: [P('c', 'Sac de 25 kg', 'sac', 1, 2300)] },
+      { ref: 'CF-250', name: 'Café moulu 250 g', base: ['paquet', 'paquets'], cat: 'epi', usual: true,
+        packs: [U('paquet', 'paquets', 290), P('c', 'Carton de 20', 'carton', 20, 5600)] },
+      { ref: 'EM-15L', name: 'Eau minérale 1,5 L', base: ['bouteille', 'bouteilles'], cat: 'boi', usual: true,
+        packs: [P('c', 'Pack de 6', 'pack', 6, 210, { special: 195 })] },
+      { ref: 'SV-90G', name: 'Savon de toilette 90 g', base: ['pièce', 'pièces'], cat: 'hyg', usual: false,
+        packs: [U('pièce', 'pièces', 58), P('c', 'Carton de 48', 'carton', 48, 2640)] },
+      { ref: 'JV-01L', name: 'Javel 1 L', base: ['bouteille', 'bouteilles'], cat: 'ent', usual: true,
+        packs: [U('bouteille', 'bouteilles', 120), P('c', 'Carton de 12', 'carton', 12, 1380, { out: true })] },
+      { ref: 'LS-04K', name: 'Lessive poudre 4 kg', base: ['sac', 'sacs'], cat: 'ent', usual: false,
+        packs: [P('c', 'Carton de 3', 'carton', 3, 3150)] },
+      { ref: 'SAC-50', name: 'Sacs plastique 50 × 60', base: ['sac', 'sacs'], cat: 'emb', usual: false,
+        packs: [P('c', 'Lot de 500', 'lot', 500, 1950)] },
+      { ref: 'GB-20C', name: 'Gobelets 20 cl', base: ['gobelet', 'gobelets'], cat: 'emb', usual: false,
+        packs: [P('c', 'Carton de 1 000', 'carton', 1000, 1700)] }
+    ];
+    const cat = this.state.cat;
+    const catNames = { epi: 'Épicerie', boi: 'Boissons', hyg: 'Hygiène', ent: 'Entretien', emb: 'Emballages' };
+    const chipDefs = [['all', 'Tous'], ['usual', 'Déjà commandés'], ['epi', 'Épicerie'], ['boi', 'Boissons'], ['hyg', 'Hygiène'], ['ent', 'Entretien'], ['emb', 'Emballages']];
+    const chips = chipDefs.map(([id, label]) => {
+      const on = id === cat;
+      return { label, bg: on ? '#111827' : '#FFFFFF', fg: on ? '#FFFFFF' : '#111827', bd: on ? '#111827' : '#D1D5DB', pick: () => this.setState({ cat: id }) };
+    });
+    const packOf = (p) => p.packs.find((k) => k.id === this.state.sel[p.ref]) || p.packs[p.packs.length - 1];
+    const plural = (p, n) => fmtInt(n) + ' ' + (n > 1 ? p.base[1] : p.base[0]);
+    let count = 0, units = 0, total = 0;
+    const eff = (k) => (k.special != null ? k.special : k.price);
+    all.forEach((p) => { const q = this.state.qty[p.ref] || 0; const k = packOf(p); if (q > 0 && !k.out) { count++; units += q; total += q * eff(k); } });
+    const shown = all.filter((p) => cat === 'all' || (cat === 'usual' ? p.usual : p.cat === cat));
+    const rows = shown.map((p) => {
+      const q = this.state.qty[p.ref] || 0;
+      const pk = packOf(p);
+      const on = q > 0 && !pk.out;
+      const isOpen = this.state.open === p.ref;
+      const only = p.packs.length === 1;
+      return {
+        ref: p.ref, name: p.name,
+        multi: !only, single: only,
+        onlyLabel: p.packs[0].label.charAt(0).toLowerCase() + p.packs[0].label.slice(1),
+        packList: p.packs.map((k) => {
+          const chosen = k.id === pk.id;
+          return {
+            label: k.label, btnLabel: k.out ? k.label + ' · rupture' : k.label, checked: chosen ? 'true' : 'false',
+            contains: plural(p, k.n),
+            priceShown: k.out ? 'Rupture de stock' : (loggedIn ? fmt(eff(k)) + ' DA' : 'Prix après connexion'),
+            bg: chosen ? '#0B5CAD' : '#FFFFFF', fg: chosen ? '#FFFFFF' : '#111827', bd: chosen ? '#0B5CAD' : '#D1D5DB',
+            pick: () => this.setState({ sel: Object.assign({}, this.state.sel, { [p.ref]: k.id }) })
+          };
+        }),
+        priceText: fmt(eff(pk)), per: pk.short, hasSpecial: pk.special != null, baseText: fmt(pk.price),
+        available: !pk.out, out: !!pk.out,
+        qtyText: on ? String(q) : '',
+        subText: on ? fmt(q * eff(pk)) + ' DA' : '—',
+        eqText: on && pk.n > 1 ? '= ' + plural(p, q * pk.n) : '',
+        subColor: on ? '#111827' : '#9CA3AF',
+        bg: on ? '#EEF5FD' : '#FFFFFF',
+        mark: on ? '#0B5CAD' : 'transparent',
+        qbd: on ? '#0B5CAD' : '#9CA3AF',
+        inc: () => this.setQty(p.ref, q + 1),
+        dec: () => this.setQty(p.ref, q - 1),
+        change: (e) => this.setQty(p.ref, e.target.value),
+        open: isOpen, openText: isOpen ? 'true' : 'false',
+        detailLabel: isOpen ? 'Masquer' : 'Détails',
+        catLabel: catNames[p.cat],
+        toggle: () => this.setState({ open: isOpen ? null : p.ref })
+      };
+    });
+    return {
+      loggedIn, loggedOut: !loggedIn, chips, rows, count, units,
+      totalText: fmt(total),
+      selectAll: (e) => e.target.select(),
+      clear: () => this.setState({ qty: {} })
+    };
+  }
+}
+</script>
+</body>
+</html>

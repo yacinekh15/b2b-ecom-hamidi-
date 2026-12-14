@@ -1,0 +1,6 @@
+﻿reference;categorie;nom_fr;nom_ar;description_fr;description_ar;unite_fr;unite_ar;format_fr;format_ar;contient;prix;visible
+JV-01L;Entretien;Javel 1 L;ماء جافيل 1 ل;Eau de javel concentrée;ماء جافيل مركز;bouteille;قارورة;À l'unité;بالوحدة;1;120,00;oui
+JV-01L;;;;;;;;Carton de 12;كرتونة من 12;12;1 380,00;oui
+EM-15L;Boissons;Eau minérale 1,5 L;مياه معدنية 1.5 ل;;;bouteille;قارورة;Pack de 6;حزمة من 6;6;210;oui
+HT-05L;Épicerie;Huile de tournesol 5 L;زيت عباد الشمس 5 ل;;;bidon;دلو;À l'unité;بالوحدة;1;1250;oui
+HT-05L;;;;;;;;Carton de 4;كرتونة من 4;4;4850;oui

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>طلبياتي</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5CAD}a:hover{color:#084A8C}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</helmet>
+<div dir="rtl" style="background: #F4F5F7; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; color: #111827; font-size: 19px; line-height: 1.6; min-height: 100%">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #D1D5DB">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<a href="Main.dc.html" style="font-size: 23px; font-weight: 700; color: #111827; text-decoration: none">[اسم علامتك]</a>
+<div style="flex: 1 1 200px"></div>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<a href="Main.dc.html" style="height: 52px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; color: #111827; text-decoration: none">الكتالوج</a>
+<a href="Cart.dc.html" style="height: 52px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; color: #111827; text-decoration: none; border: 2px solid #D1D5DB; border-radius: 10px">طلبيتي</a>
+<a href="OrdersAr.dc.html" aria-current="page" style="height: 52px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; color: #0B5CAD; text-decoration: none; border: 2px solid #0B5CAD; border-radius: 10px; background: #E8F1FB">طلبياتي</a>
+<a href="Orders.dc.html" lang="fr" style="padding: 10px 12px; font-family: Inter, sans-serif; font-weight: 600; text-decoration: none">Français</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 1000px; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-direction: column; gap: 20px">
+<div role="status" style="display: flex; gap: 14px; align-items: center; background: #DCFCE7; border: 1px solid #86EFAC; border-radius: 14px; padding: 18px 20px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>
+<div><strong style="color: #14532D; font-size: 21px">تم إرسال الطلبية رقم CMD-000124.</strong><br><span style="color: #14532D">سيراجعها فريقنا. يمكنك تعديلها ما دامت قيد الانتظار.</span></div>
+</div>
+
+<h1 style="margin: 8px 0 0; font-size: 34px; line-height: 1.3">طلبياتي</h1>
+
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" role="tab" aria-selected="true" style="height: 48px; padding: 0 20px; font: inherit; font-weight: 600; color: #FFFFFF; background: #111827; border: 0; border-radius: 24px">الكل</button>
+<button type="button" role="tab" style="height: 48px; padding: 0 20px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 24px">قيد الانتظار</button>
+<button type="button" role="tab" style="height: 48px; padding: 0 20px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 24px">قيد التنفيذ</button>
+<button type="button" role="tab" style="height: 48px; padding: 0 20px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 24px">تم تسليمها</button>
+</div>
+
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="4">
+<article style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<div>
+<div style="font-size: 22px; font-weight: 700">الطلبية رقم <span dir="ltr">{{o.num}}</span></div>
+<div style="color: #4B5563">{{o.date}} · {{o.count}}</div>
+</div>
+<span style="padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 18px; background: {{o.bg}}; color: {{o.fg}}">{{o.status}}</span>
+</div>
+<p style="margin: 0; color: #374151">{{o.help}}</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #E5E7EB; padding-top: 14px">
+<div><span style="color: #4B5563">المجموع</span> <strong style="font-size: 23px">{{o.total}} دج</strong></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-if value="{{o.editable}}" hint-placeholder-val="{{ false }}">
+<a href="Cart.dc.html" style="height: 48px; padding: 0 20px; display: flex; align-items: center; font-weight: 600; color: #FFFFFF; background: #0B5CAD; border-radius: 10px; text-decoration: none">تعديل</a>
+<button type="button" style="height: 48px; padding: 0 20px; font: inherit; font-weight: 600; color: #B91C1C; background: #FFFFFF; border: 2px solid #FCA5A5; border-radius: 10px">إلغاء</button>
+</sc-if>
+<a href="Main.dc.html" style="height: 48px; padding: 0 18px; display: flex; align-items: center; gap: 8px; font-weight: 600; color: #0B5CAD; border: 2px solid #0B5CAD; border-radius: 10px; text-decoration: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>
+اطلب مرة أخرى</a>
+<button type="button" style="height: 48px; padding: 0 18px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 10px; display: flex; align-items: center; gap: 8px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+وصل الطلبية (PDF)</button>
+<a href="Cart.dc.html" style="height: 48px; padding: 0 18px; display: flex; align-items: center; font-weight: 600; color: #111827; border: 2px solid #D1D5DB; border-radius: 10px; text-decoration: none">عرض التفاصيل</a>
+</div>
+</div>
+</article>
+</sc-for>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      orders: [
+        { num: 'CMD-000124', date: '14/12/2026', count: '3 منتجات', total: '13 780,00', status: 'قيد الانتظار', bg: '#FEF3C7', fg: '#92400E', editable: true,
+          help: 'لم تُؤكَّد بعد: يمكنك تعديلها أو إلغاؤها.' },
+        { num: 'CMD-000118', date: '09/12/2026', count: '7 منتجات', total: '38 210,00', status: 'قيد التحضير', bg: '#DBEAFE', fg: '#1E3A8A', editable: false,
+          help: 'أكّدها فريقنا، وهي الآن قيد التحضير.' },
+        { num: 'CMD-000102', date: '28/11/2026', count: '5 منتجات', total: '22 900,00', status: 'تم التسليم', bg: '#DCFCE7', fg: '#166534', editable: false,
+          help: 'سُلّمت يوم 30/11/2026.' },
+        { num: 'CMD-000097', date: '21/11/2026', count: 'منتجان', total: '6 020,00', status: 'ملغاة', bg: '#E5E7EB', fg: '#374151', editable: false,
+          help: 'أُلغيت بطلب منك.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Administration – permissions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5CAD}a:hover{color:#084A8C}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #111827; font-size: 17px; line-height: 1.5; min-height: 100%">
+<header style="background: #111827; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">[VOTRE MARQUE] <span style="font-weight: 400; color: #D1D5DB">· Administration</span></div>
+<div style="display: flex; align-items: center; gap: 14px">
+<a href="AdminOrders.dc.html" aria-label="Notifications : 3 nouvelles" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; border: 2px solid #4B5563; border-radius: 10px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>
+<span style="position: absolute; top: -8px; right: -8px; min-width: 22px; height: 22px; border-radius: 11px; background: #C2410C; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span></a>
+<span style="color: #E5E7EB">admin <span style="padding: 2px 10px; border-radius: 12px; background: #374151; font-size: 14px">Super admin</span></span>
+<button type="button" style="height: 44px; padding: 0 14px; font: inherit; font-weight: 600; color: #FFFFFF; background: transparent; border: 2px solid #4B5563; border-radius: 10px">Déconnexion</button>
+</div>
+</div>
+</header>
+<div style="max-width: 1280px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav aria-label="Administration" style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<a href="AdminDashboard.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Tableau de bord</a>
+<a href="AdminOrders.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Commandes <span style="float: right; min-width: 26px; text-align: center; border-radius: 13px; background: #FEF3C7; color: #92400E; font-size: 14px; padding: 0 6px">5</span></a>
+<a href="AdminProduct.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Produits</a>
+<a href="AdminImport.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Import CSV</a>
+<a href="AdminClients.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Clients et employés</a>
+<div style="border-top: 1px solid #E5E7EB; margin: 8px 0 0; padding: 10px 14px 2px; font-size: 14px; color: #4B5563">Super admin uniquement</div>
+<a href="AdminPermissions.dc.html" aria-current="page" style="padding: 12px 14px; border-radius: 8px; background: #0B5CAD; color: #FFFFFF; text-decoration: none; font-weight: 600">Permissions</a>
+<a href="AdminSettings.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Paramètres</a>
+</nav>
+<main style="flex: 999 1 680px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<div>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">Permissions</h1>
+<p style="margin: 6px 0 0; color: #4B5563">Choisissez ce que chaque rôle peut faire. Les changements s'appliquent immédiatement. Le super admin a toujours tous les droits.</p>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; overflow-x: auto">
+<table style="width: 100%; min-width: 680px; border-collapse: collapse">
+<thead><tr style="text-align: left; background: #F9FAFB; color: #374151">
+<th style="padding: 14px 18px">Permission</th><th style="padding: 14px 10px; text-align: center; width: 130px">Clients</th><th style="padding: 14px 10px; text-align: center; width: 130px">Employés</th><th style="padding: 14px 10px; text-align: center; width: 120px">Super admin</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr style="border-top: 1px solid #E5E7EB">
+<td style="padding: 14px 18px"><strong>{{r.label}}</strong><br><span style="font-size: 15px; color: #4B5563">{{r.help}}</span></td>
+<td style="padding: 10px; text-align: center">
+<sc-if value="{{r.forClient}}" hint-placeholder-val="{{ true }}">
+<button type="button" role="switch" aria-checked="{{r.cOn}}" aria-label="Clients : {{r.label}}" onClick="{{r.cToggle}}" style="width: 64px; height: 36px; border-radius: 18px; border: 0; padding: 3px; background: {{r.cBg}}; display: inline-flex; justify-content: {{r.cJust}}"><span style="width: 30px; height: 30px; border-radius: 15px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.3)"></span></button>
+<div style="font-size: 13px; font-weight: 600; color: {{r.cText}}">{{r.cWord}}</div>
+</sc-if>
+<sc-if value="{{r.notClient}}" hint-placeholder-val="{{ false }}"><span style="color: #9CA3AF">—</span></sc-if>
+</td>
+<td style="padding: 10px; text-align: center">
+<sc-if value="{{r.forWorker}}" hint-placeholder-val="{{ true }}">
+<button type="button" role="switch" aria-checked="{{r.wOn}}" aria-label="Employés : {{r.label}}" onClick="{{r.wToggle}}" style="width: 64px; height: 36px; border-radius: 18px; border: 0; padding: 3px; background: {{r.wBg}}; display: inline-flex; justify-content: {{r.wJust}}"><span style="width: 30px; height: 30px; border-radius: 15px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.3)"></span></button>
+<div style="font-size: 13px; font-weight: 600; color: {{r.wText}}">{{r.wWord}}</div>
+</sc-if>
+<sc-if value="{{r.notWorker}}" hint-placeholder-val="{{ false }}"><span style="color: #9CA3AF">—</span></sc-if>
+</td>
+<td style="padding: 10px; text-align: center; color: #166534; font-weight: 700">Toujours</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 22px">Exceptions pour un employé</h2>
+<p style="margin: 0; color: #4B5563">Donnez ou retirez un droit à un seul employé, sans changer les autres.</p>
+<label style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-weight: 600">Employé
+<select style="height: 48px; min-width: 240px; font: inherit; font-weight: 400; padding: 0 12px; border: 2px solid #9CA3AF; border-radius: 10px; background: #FFFFFF"><option>worker1 — Karim</option><option>worker2 — Sofiane</option><option>worker3 — Lina</option></select></label>
+<sc-for list="{{overrides}}" as="o" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 10px; background: {{o.bg}}">
+<span style="flex: 1 1 260px"><strong>{{o.label}}</strong><br><span style="font-size: 15px; color: #4B5563">Rôle Employé : {{o.roleWord}}</span></span>
+<select aria-label="Exception : {{o.label}}" style="height: 46px; font: inherit; padding: 0 12px; border: 2px solid {{o.bd}}; border-radius: 10px; background: #FFFFFF; font-weight: 600"><option>{{o.choice}}</option><option>Comme le rôle</option><option>Autorisé</option><option>Refusé</option></select>
+</div>
+</sc-for>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 1560}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { c: { 'prices.view': true, 'orders.create': true, 'orders.edit_own_pending': true },
+                   w: { 'prices.view': true, 'orders.manage': true, 'users.view': true, 'products.manage': true, 'reports.view': true } };
+  }
+  renderVals() {
+    const P = [
+      ['prices.view', 'Voir les prix de gros', 'Sans ce droit, le catalogue s’affiche sans prix.', true, true],
+      ['orders.create', 'Passer des commandes', 'Commander depuis le catalogue.', true, false],
+      ['orders.edit_own_pending', 'Modifier ou annuler ses commandes', 'Seulement tant qu’elles sont en attente.', true, false],
+      ['orders.manage', 'Gérer toutes les commandes', 'Confirmer, préparer, livrer, modifier, commander pour un client.', false, true],
+      ['products.manage', 'Gérer les produits', 'Produits, photos, formats, prix, import CSV.', false, true],
+      ['users.view', 'Voir la liste des clients', 'Noms, téléphones, adresses.', false, true],
+      ['users.create_client', 'Gérer les comptes clients', 'Créer, réinitialiser le mot de passe, désactiver.', false, true],
+      ['prices.clients', 'Gérer les remises et prix spéciaux', 'Prix différents pour un client.', false, true],
+      ['reports.view', 'Voir le tableau de bord', 'Chiffres de la semaine, meilleurs produits.', false, true],
+      ['settings.manage', 'Modifier les paramètres', 'Minimum de commande, informations du bon.', false, true]
+    ];
+    const sw = (on) => ({ bg: on ? '#0B5CAD' : '#9CA3AF', just: on ? 'flex-end' : 'flex-start', word: on ? 'Oui' : 'Non', text: on ? '#0B5CAD' : '#4B5563' });
+    const flip = (who, key) => this.setState({ [who]: Object.assign({}, this.state[who], { [key]: !this.state[who][key] }) });
+    const rows = P.map(([key, label, help, fc, fw]) => {
+      const c = sw(!!this.state.c[key]), w = sw(!!this.state.w[key]);
+      return { label, help, forClient: fc, notClient: !fc, forWorker: fw, notWorker: !fw,
+        cOn: String(!!this.state.c[key]), cBg: c.bg, cJust: c.just, cWord: c.word, cText: c.text, cToggle: () => flip('c', key),
+        wOn: String(!!this.state.w[key]), wBg: w.bg, wJust: w.just, wWord: w.word, wText: w.text, wToggle: () => flip('w', key) };
+    });
+    const ov = (key, label, choice) => {
+      const roleOn = !!this.state.w[key];
+      return { label, roleWord: roleOn ? 'autorisé' : 'refusé', choice,
+        bg: choice === 'Comme le rôle' ? '#FFFFFF' : '#FFFBEB', bd: choice === 'Comme le rôle' ? '#9CA3AF' : '#D97706' };
+    };
+    return { rows, overrides: [
+      ov('users.create_client', 'Gérer les comptes clients', 'Autorisé'),
+      ov('products.manage', 'Gérer les produits', 'Comme le rôle'),
+      ov('prices.clients', 'Gérer les remises et prix spéciaux', 'Comme le rôle')
+    ] };
+  }
+}
+</script>
+</body>
+</html>

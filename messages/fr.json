@@ -1,0 +1,70 @@
+{
+  "common": {
+    "brandFallback": "Grossiste",
+    "currency": "DA",
+    "loading": "…",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "back": "Retour",
+    "yes": "Oui",
+    "no": "Non",
+    "errorGeneric": "Une erreur est survenue. Réessayez ou appelez-nous."
+  },
+  "lang": {
+    "switchTo": "العربية",
+    "switchLabel": "Afficher le site en arabe"
+  },
+  "header": {
+    "search": "Rechercher",
+    "searchPlaceholder": "Rechercher un produit ou une référence…",
+    "catalog": "Catalogue",
+    "myCart": "Ma commande",
+    "myOrders": "Mes commandes",
+    "login": "Se connecter",
+    "logout": "Déconnexion",
+    "admin": "Administration",
+    "cartCount": "{count, plural, =0 {aucun produit} one {# produit} other {# produits}}",
+    "newInfo": "{count, plural, one {# nouvelle information} other {# nouvelles informations}}"
+  },
+  "visitor": {
+    "banner": "Les prix de gros sont réservés à nos clients professionnels. Pas encore de compte ? Appelez-nous au <strong>{phone}</strong>.",
+    "bannerNoPhone": "Les prix de gros sont réservés à nos clients professionnels. Pas encore de compte ? Appelez-nous."
+  },
+  "footer": {
+    "help": "Besoin d'aide ? Appelez le <strong>{phone}</strong>"
+  },
+  "roles": {
+    "super_admin": "Super admin",
+    "worker": "Employé",
+    "client": "Client"
+  },
+  "status": {
+    "pending": "En attente",
+    "confirmed": "Confirmée",
+    "preparing": "En préparation",
+    "ready": "Prête",
+    "delivered": "Livrée",
+    "cancelled": "Annulée"
+  },
+  "admin": {
+    "title": "Administration",
+    "notifications": "Notifications : {count, plural, =0 {aucune nouvelle} one {# nouvelle} other {# nouvelles}}",
+    "nav": {
+      "label": "Administration",
+      "dashboard": "Tableau de bord",
+      "orders": "Commandes",
+      "products": "Produits",
+      "import": "Import CSV",
+      "clients": "Clients et employés",
+      "superOnly": "Super admin uniquement",
+      "permissions": "Permissions",
+      "settings": "Paramètres",
+      "viewShop": "Voir le site"
+    }
+  },
+  "placeholder": {
+    "soon": "Cet écran arrive dans une prochaine étape."
+  }
+}

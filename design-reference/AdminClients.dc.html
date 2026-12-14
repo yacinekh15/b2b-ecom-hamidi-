@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Administration – clients</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5CAD}a:hover{color:#084A8C}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #111827; font-size: 17px; line-height: 1.5; min-height: 100%">
+<header style="background: #111827; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">[VOTRE MARQUE] <span style="font-weight: 400; color: #D1D5DB">· Administration</span></div>
+<div style="display: flex; align-items: center; gap: 14px">
+<a href="AdminOrders.dc.html" aria-label="Notifications : 3 nouvelles" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; border: 2px solid #4B5563; border-radius: 10px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>
+<span style="position: absolute; top: -8px; right: -8px; min-width: 22px; height: 22px; border-radius: 11px; background: #C2410C; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span></a>
+<span style="color: #E5E7EB">admin <span style="padding: 2px 10px; border-radius: 12px; background: #374151; font-size: 14px">Super admin</span></span>
+<button type="button" style="height: 44px; padding: 0 14px; font: inherit; font-weight: 600; color: #FFFFFF; background: transparent; border: 2px solid #4B5563; border-radius: 10px">Déconnexion</button>
+</div>
+</div>
+</header>
+<div style="max-width: 1280px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav aria-label="Administration" style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<a href="AdminDashboard.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Tableau de bord</a>
+<a href="AdminOrders.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Commandes <span style="float: right; min-width: 26px; text-align: center; border-radius: 13px; background: #FEF3C7; color: #92400E; font-size: 14px; padding: 0 6px">5</span></a>
+<a href="AdminProduct.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Produits</a>
+<a href="AdminImport.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Import CSV</a>
+<a href="AdminClients.dc.html" aria-current="page" style="padding: 12px 14px; border-radius: 8px; background: #0B5CAD; color: #FFFFFF; text-decoration: none; font-weight: 600">Clients et employés</a>
+<div style="border-top: 1px solid #E5E7EB; margin: 8px 0 0; padding: 10px 14px 2px; font-size: 14px; color: #4B5563">Super admin uniquement</div>
+<a href="AdminPermissions.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Permissions</a>
+<a href="AdminSettings.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Paramètres</a>
+</nav>
+<main style="flex: 999 1 680px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">Clients et employés</h1>
+<button type="button" style="height: 52px; padding: 0 18px; font: inherit; font-weight: 700; color: #FFFFFF; background: #0B5CAD; border: 0; border-radius: 10px">+ Nouveau client</button>
+</div>
+<div role="tablist" style="display: flex; gap: 8px">
+<button type="button" role="tab" aria-selected="true" style="height: 46px; padding: 0 18px; font: inherit; font-weight: 600; color: #FFFFFF; background: #111827; border: 0; border-radius: 23px">Clients (41)</button>
+<button type="button" role="tab" style="height: 46px; padding: 0 18px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 23px">Employés (3) <span style="font-size: 13px; color: #4B5563">· super admin</span></button>
+</div>
+
+<div role="status" style="background: #F0FDF4; border: 2px solid #86EFAC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<strong style="font-size: 20px; color: #14532D">Compte créé pour « Boulangerie Yasmine »</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #BBF7D0; border-radius: 10px; padding: 12px 16px"><div style="font-size: 14px; color: #4B5563">Nom d'utilisateur</div><div style="font-family: ui-monospace, Menlo, monospace; font-size: 22px; font-weight: 700">boulangerie.yasmine</div></div>
+<div style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #BBF7D0; border-radius: 10px; padding: 12px 16px"><div style="font-size: 14px; color: #4B5563">Mot de passe provisoire</div><div style="font-family: ui-monospace, Menlo, monospace; font-size: 22px; font-weight: 700; letter-spacing: 1px">k7Rm4pXa2w</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" style="height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #FFFFFF; background: #166534; border: 0; border-radius: 10px">Copier les identifiants</button>
+<button type="button" style="height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #166534; background: #FFFFFF; border: 2px solid #166534; border-radius: 10px">Envoyer par WhatsApp</button>
+<span style="color: #14532D; font-size: 15px">Ce mot de passe ne sera plus affiché. Le client choisira le sien à sa première connexion.</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label for="cs" style="position: absolute; left: -9999px">Rechercher un client</label>
+<input id="cs" type="search" placeholder="Nom, identifiant ou téléphone…" style="flex: 1 1 280px; height: 48px; font: inherit; padding: 0 12px; border: 2px solid #9CA3AF; border-radius: 10px; min-width: 0">
+<select aria-label="Statut" style="height: 48px; font: inherit; padding: 0 12px; border: 2px solid #9CA3AF; border-radius: 10px; min-width: 0; background: #FFFFFF"><option>Tous les statuts</option><option>Actifs</option><option>Désactivés</option></select>
+</div>
+
+<div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px">
+<table style="width: 100%; min-width: 820px; border-collapse: collapse">
+<thead><tr style="text-align: left; background: #F9FAFB; color: #374151; font-size: 15px">
+<th style="padding: 12px 14px">Client</th><th style="padding: 12px 14px">Téléphone</th><th style="padding: 12px 14px">Dernière commande</th><th style="padding: 12px 14px">Remise</th><th style="padding: 12px 14px">Statut</th><th style="padding: 12px 14px"></th>
+</tr></thead>
+<tbody>
+<sc-for list="{{clients}}" as="c" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #E5E7EB; background: {{c.bg}}">
+<td style="padding: 12px 14px"><strong>{{c.name}}</strong><br><span style="color: #4B5563; font-size: 15px; font-family: ui-monospace, Menlo, monospace">{{c.user}}</span></td>
+<td style="padding: 12px 14px">{{c.phone}}</td>
+<td style="padding: 12px 14px">{{c.last}}</td>
+<td style="padding: 12px 14px">{{c.discount}}</td>
+<td style="padding: 12px 14px"><span style="padding: 3px 10px; border-radius: 12px; font-size: 14px; font-weight: 700; background: {{c.sbg}}; color: {{c.sfg}}">{{c.status}}</span></td>
+<td style="padding: 12px 14px; text-align: right"><button type="button" style="height: 44px; padding: 0 14px; font: inherit; font-weight: 600; color: #0B5CAD; background: #FFFFFF; border: 2px solid #B9D3F0; border-radius: 10px">Gérer</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<section style="background: #FFFFFF; border: 2px solid #0B5CAD; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 22px">Gérer : Épicerie Amine</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 700">Coordonnées</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 600">Nom du commerce<input value="Épicerie Amine" style="height: 48px; font: inherit; padding: 0 12px; border: 2px solid #9CA3AF; border-radius: 10px; min-width: 0; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 600">Personne à contacter<input value="Amine" style="height: 48px; font: inherit; padding: 0 12px; border: 2px solid #9CA3AF; border-radius: 10px; min-width: 0; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 600">Téléphone<input value="[TÉLÉPHONE]" style="height: 48px; font: inherit; padding: 0 12px; border: 2px solid #9CA3AF; border-radius: 10px; min-width: 0; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 600">Adresse de livraison<textarea rows="2" style="font: inherit; font-weight: 400; padding: 10px 12px; border: 2px solid #9CA3AF; border-radius: 10px">12 rue [ADRESSE], Alger</textarea></label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
+<button type="button" style="height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 10px">Réinitialiser le mot de passe</button>
+<button type="button" style="height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #B91C1C; background: #FFFFFF; border: 2px solid #FCA5A5; border-radius: 10px">Désactiver le compte</button>
+</div>
+</div>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 700">Prix pour ce client</div>
+<label style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">Remise sur tout le catalogue
+<span style="display: flex; align-items: center; border: 2px solid #9CA3AF; border-radius: 10px; overflow: hidden"><input value="5" inputMode="decimal" style="width: 64px; height: 44px; font: inherit; font-weight: 700; text-align: center; border: 0"><span style="padding: 0 12px; background: #F3F4F6; height: 44px; display: flex; align-items: center">%</span></span></label>
+<div style="font-size: 15px; color: #4B5563">Prix spéciaux (remplacent la remise pour ces formats) :</div>
+<sc-for list="{{special}}" as="p" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 10px">
+<span style="flex: 1 1 180px"><strong>{{p.name}}</strong><br><span style="font-size: 15px; color: #4B5563">{{p.fmt}} · normal : <s>{{p.base}} DA</s></span></span>
+<span style="display: flex; align-items: center; border: 2px solid #0B5CAD; border-radius: 10px; overflow: hidden"><input value="{{p.price}}" aria-label="Prix spécial" style="width: 100px; height: 44px; font: inherit; font-weight: 700; text-align: right; padding: 0 8px; border: 0"><span style="padding: 0 10px; color: #4B5563">DA</span></span>
+<button type="button" aria-label="Supprimer ce prix spécial" style="height: 44px; padding: 0 12px; font: inherit; font-size: 15px; color: #B91C1C; background: #FFFFFF; border: 2px solid #FCA5A5; border-radius: 10px">Retirer</button>
+</div>
+</sc-for>
+<button type="button" style="align-self: flex-start; height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #0B5CAD; background: #FFFFFF; border: 2px solid #0B5CAD; border-radius: 10px">+ Ajouter un prix spécial</button>
+</div>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #E5E7EB; padding-top: 14px">
+<button type="button" style="height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 10px">Fermer</button>
+<button type="button" style="height: 52px; padding: 0 22px; font: inherit; font-weight: 700; color: #FFFFFF; background: #0B5CAD; border: 0; border-radius: 10px">Enregistrer</button>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 1720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const on = { status: 'Actif', sbg: '#DCFCE7', sfg: '#166534', bg: '#FFFFFF' };
+    const off = { status: 'Désactivé', sbg: '#E5E7EB', sfg: '#374151', bg: '#F9FAFB' };
+    return {
+      clients: [
+        Object.assign({ name: 'Boulangerie Yasmine', user: 'boulangerie.yasmine', phone: '[TÉLÉPHONE]', last: 'Jamais', discount: '—' }, on),
+        Object.assign({ name: 'Épicerie Amine', user: 'epicerie.amine', phone: '[TÉLÉPHONE]', last: 'Aujourd’hui', discount: '5 %' }, on),
+        Object.assign({ name: 'Supérette El Baraka', user: 'elbaraka', phone: '[TÉLÉPHONE]', last: 'Hier', discount: '—' }, on),
+        Object.assign({ name: 'Alimentation Nour', user: 'alim.nour', phone: '[TÉLÉPHONE]', last: '09/12/2026', discount: '3 %' }, on),
+        Object.assign({ name: 'Mini-market Riad', user: 'riad.market', phone: '[TÉLÉPHONE]', last: '02/10/2026', discount: '—' }, off)
+      ],
+      special: [
+        { name: 'Huile de tournesol 5 L', fmt: 'Carton de 4', base: '4 850,00', price: '4 600,00' },
+        { name: 'Eau minérale 1,5 L', fmt: 'Pack de 6', base: '210,00', price: '195,00' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

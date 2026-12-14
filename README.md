@@ -1,0 +1,100 @@
+# Boutique de gros (B2B) — Next.js + Supabase
+
+Private wholesale ordering site: public catalog without prices, approved
+clients see their wholesale prices and order; staff process orders, manage
+products and clients. French (default) and Arabic (RTL).
+
+The full product brief is in [`PROMPT.md`](PROMPT.md). Approved screen
+designs are in [`design-reference/`](design-reference).
+
+## Stack
+
+- Next.js 16 (App Router, TypeScript, Server Components + Server Actions)
+- Tailwind CSS v4 with the design tokens in `src/app/globals.css`
+- Supabase: Postgres + RLS, Auth, Storage, Realtime, Edge Functions (`@supabase/ssr` for cookie sessions)
+- next-intl (FR/AR, `dir="rtl"`), zod, Papa Parse, browser-image-compression, @react-pdf/renderer
+- Playwright for end-to-end tests
+
+## Project layout
+
+| Path | What |
+|---|---|
+| `supabase/migrations/0001…0007_*.sql` | Database (tables, RLS, triggers, RPCs). **Do not edit** — add `0008_*.sql` for changes. |
+| `supabase/functions/admin-users/` | Edge Function for account management (uses the service_role key, server side only) |
+| `src/proxy.ts` | Next.js proxy (formerly "middleware"): refreshes the Supabase session, protects `/commande`, `/mes-commandes`, `/admin/**`, `/premiere-connexion` |
+| `src/lib/supabase/` | Supabase clients: `client.ts` (browser), `server.ts` (server), `proxy.ts` (session refresh) |
+| `src/lib/auth.ts` | Current user + permissions (`getViewer`, `requirePermission`, `checkPermission` for server actions) |
+| `src/lib/database.types.ts` | Generated DB types (see step 6) |
+| `messages/fr.json`, `messages/ar.json` | Translations |
+| `src/app/(shop)` | Client side: catalog, product, cart, my orders |
+| `src/app/(auth)` | Login, first login |
+| `src/app/admin` | Staff side |
+
+## Setup (production)
+
+1. **Create the Supabase project.** In **Authentication → Sign In / Providers**, turn **off** "Allow new users to sign up".
+2. **Apply the migrations** `0001` → `0007` in order:
+   ```bash
+   pnpm exec supabase link --project-ref YOUR_PROJECT_REF
+   ```
+   ```bash
+   pnpm exec supabase db push
+   ```
+   (or paste each file into the SQL editor, one by one, in order).
+3. **Edge Function secret and deploy** (`USER_EMAIL_DOMAIN` is a hidden domain used only to build login emails, e.g. `users.your-domain.dz`):
+   ```bash
+   pnpm exec supabase secrets set USER_EMAIL_DOMAIN=users.your-domain.dz
+   ```
+   ```bash
+   pnpm exec supabase functions deploy admin-users
+   ```
+4. **Environment variables.** Copy `.env.example` to `.env.local` (and set the same three in Vercel):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (anon / publishable key)
+   - `NEXT_PUBLIC_USER_EMAIL_DOMAIN` (same value as the secret in step 3)
+
+   **Never** put the service_role key in the Next.js app or in any `NEXT_PUBLIC_*` variable.
+5. **Create the first super admin**, once, by hand: Supabase → Authentication → Users → Add user, email `admin@<USER_EMAIL_DOMAIN>`, a strong password, "Auto confirm" on. Then in the SQL editor:
+   ```sql
+   insert into public.profiles (id, username, role, must_change_password)
+   select id, 'admin', 'super_admin', false from auth.users where email = 'admin@<USER_EMAIL_DOMAIN>';
+   ```
+   Log in on the site with username `admin`.
+6. **Regenerate TypeScript types** after any schema change:
+   ```bash
+   pnpm exec supabase gen types typescript --project-id YOUR_PROJECT_REF > src/lib/database.types.ts
+   ```
+
+## Local development
+
+Needs Docker and Node 20+ with pnpm.
+
+```bash
+pnpm install
+```
+```bash
+pnpm exec supabase start
+```
+This applies all migrations to a local database. `pnpm exec supabase status -o env` prints the local URL and keys; put `API_URL` and `ANON_KEY` into `.env.local` (see `.env.example`) with `NEXT_PUBLIC_USER_EMAIL_DOMAIN=users.boutique.local`, and create `supabase/functions/.env` containing `USER_EMAIL_DOMAIN=users.boutique.local` for the local Edge Function.
+
+```bash
+pnpm dev
+```
+Open http://localhost:3000. Create the first super admin as in step 5 (local Studio, or the Auth admin API with the local service key).
+
+Regenerate local types:
+```bash
+pnpm exec supabase gen types typescript --local > src/lib/database.types.ts
+```
+
+## Decisions and notes
+
+- **Cache Components is off** (`cacheComponents: false` in `next.config.ts`). Nearly every page depends on the session or the language cookie (prices, permissions, `<html dir>`), so the classic dynamic rendering model is simpler and safer here.
+- **`proxy.ts` instead of `middleware.ts`**: Next.js 16 renamed the convention. The proxy only refreshes the session and checks "logged in"; role, permission, inactive-account and first-login checks run on the server in every layout, page and server action (`src/lib/auth.ts`), never only in the UI.
+- **Language** is not in the URL: the same French routes serve both languages; the choice is kept in the `NEXT_LOCALE` cookie and saved to `profiles.preferred_lang` for logged-in users.
+- **UI components** (`src/components/ui`) follow shadcn/ui's API style but are written in the repo and styled to the design tokens.
+- Money is formatted `1 380,00 DA` (Arabic: `1 380,00 دج`, Western digits); numbers are wrapped in an LTR-isolated span inside Arabic text.
+
+## Out of scope for now (TODO)
+
+Sending email/WhatsApp notifications, invoices (factures), online payment, delivery rounds.

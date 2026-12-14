@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Administration – import CSV</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5CAD}a:hover{color:#084A8C}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #111827; font-size: 17px; line-height: 1.5; min-height: 100%">
+
+<header style="background: #111827; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">[VOTRE MARQUE] <span style="font-weight: 400; color: #D1D5DB">· Administration</span></div>
+<span style="color: #E5E7EB">worker1 <span style="padding: 2px 10px; border-radius: 12px; background: #374151; font-size: 14px">Employé</span></span>
+</div>
+</header>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<nav aria-label="Administration" style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<a href="AdminDashboard.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Tableau de bord</a>
+<a href="AdminOrders.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Commandes <span style="float: right; min-width: 26px; text-align: center; border-radius: 13px; background: #FEF3C7; color: #92400E; font-size: 14px; padding: 0 6px">5</span></a>
+<a href="AdminProduct.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Produits</a>
+<a href="AdminImport.dc.html" aria-current="page" style="padding: 12px 14px; border-radius: 8px; background: #0B5CAD; color: #FFFFFF; text-decoration: none; font-weight: 600">Import CSV</a>
+<a href="AdminClients.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Clients et employés</a>
+<div style="border-top: 1px solid #E5E7EB; margin: 8px 0 0; padding: 10px 14px 2px; font-size: 14px; color: #4B5563">Super admin uniquement</div>
+<span style="padding: 12px 14px; color: #6B7280; font-weight: 600">Permissions</span>
+<span style="padding: 12px 14px; color: #6B7280; font-weight: 600">Paramètres</span>
+</nav>
+
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">Importer des produits (CSV)</h1>
+<p style="margin: 6px 0 0; color: #4B5563">Ajoutez ou modifiez beaucoup de produits, formats et prix en une fois. Rien n'est enregistré avant votre confirmation.</p>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 21px">1. Préparer le fichier</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="height: 52px; padding: 0 18px; display: flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; color: #FFFFFF; background: #0B5CAD; border: 0; border-radius: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger le modèle vide</button>
+<button type="button" style="height: 52px; padding: 0 18px; display: flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger le catalogue actuel</button>
+</div>
+<ul style="margin: 0; padding-left: 22px; color: #374151; display: flex; flex-direction: column; gap: 4px">
+<li><strong>Une ligne = un format</strong> (ex. : « À l'unité », « Carton de 12 »). Même référence = même produit.</li>
+<li>Nom, catégorie et description se lisent sur la <strong>première ligne</strong> de chaque référence.</li>
+<li>Une <strong>cellule vide</strong> garde la valeur actuelle du produit.</li>
+<li>Dans Excel : <strong>Enregistrer sous › CSV UTF-8</strong>, pour garder l'arabe.</li>
+</ul>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 21px">2. Choisir le fichier</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px; border: 2px dashed #9CA3AF; border-radius: 12px; background: #F9FAFB">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B5CAD" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+<div style="flex: 1 1 240px"><strong>catalogue_decembre.csv</strong><br><span style="color: #4B5563">64 lignes · séparateur « ; » détecté</span></div>
+<button type="button" style="height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #0B5CAD; background: #FFFFFF; border: 2px solid #0B5CAD; border-radius: 10px">Changer de fichier</button>
+</div>
+<label style="display: flex; align-items: flex-start; gap: 12px; min-height: 44px">
+<input type="checkbox" style="width: 24px; height: 24px; margin: 2px 0 0">
+<span><strong>Masquer les formats absents du fichier</strong><br><span style="color: #4B5563; font-size: 15px">Pour les produits du fichier seulement. Utile si vous ne vendez plus un format.</span></span>
+</label>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 21px">3. Vérification</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div style="padding: 14px 16px; border-radius: 12px; background: #DCFCE7"><div style="font-size: 28px; font-weight: 700; color: #166534">12</div><div style="color: #14532D">nouveaux produits</div></div>
+<div style="padding: 14px 16px; border-radius: 12px; background: #DBEAFE"><div style="font-size: 28px; font-weight: 700; color: #1E3A8A">26</div><div style="color: #1E3A8A">produits mis à jour</div></div>
+<div style="padding: 14px 16px; border-radius: 12px; background: #F3F4F6"><div style="font-size: 28px; font-weight: 700">64</div><div style="color: #374151">formats et prix</div></div>
+<div style="padding: 14px 16px; border-radius: 12px; background: #F3F4F6"><div style="font-size: 28px; font-weight: 700">2</div><div style="color: #374151">nouvelles catégories</div></div>
+</div>
+
+<sc-if value="{{hasErrors}}" hint-placeholder-val="{{ true }}">
+<div role="alert" style="border: 2px solid #FCA5A5; background: #FEF2F2; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<strong style="color: #991B1B; font-size: 19px">2 erreurs à corriger. Rien n'a été enregistré.</strong>
+<div style="display: flex; gap: 12px; align-items: baseline"><span style="flex: none; padding: 2px 10px; border-radius: 6px; background: #991B1B; color: #FFFFFF; font-size: 15px; font-weight: 700">Ligne 14</span><span>Prix invalide (ex. : 1380 ou 1380,50). Valeur lue : « 1.380,00 ».</span></div>
+<div style="display: flex; gap: 12px; align-items: baseline"><span style="flex: none; padding: 2px 10px; border-radius: 6px; background: #991B1B; color: #FFFFFF; font-size: 15px; font-weight: 700">Ligne 31</span><span>Nouveau produit CF-500 : nom_fr et nom_ar sont obligatoires sur sa première ligne.</span></div>
+</div>
+</sc-if>
+<sc-if value="{{noErrors}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="border: 2px solid #86EFAC; background: #F0FDF4; border-radius: 12px; padding: 16px 18px; color: #14532D"><strong style="font-size: 19px">Tout est correct.</strong> Vérifiez l'aperçu, puis cliquez sur « Importer ».</div>
+</sc-if>
+
+<div style="overflow-x: auto; border: 1px solid #E5E7EB; border-radius: 12px">
+<table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 16px">
+<thead><tr style="background: #F9FAFB; text-align: left; color: #374151">
+<th style="padding: 12px 14px">Ligne</th><th style="padding: 12px 14px">Référence</th><th style="padding: 12px 14px">Produit</th><th style="padding: 12px 14px">Format</th><th style="padding: 12px 14px; text-align: right">Prix</th><th style="padding: 12px 14px">Résultat</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #E5E7EB; background: {{r.bg}}">
+<td style="padding: 12px 14px; color: #4B5563">{{r.line}}</td>
+<td style="padding: 12px 14px; font-weight: 600">{{r.ref}}</td>
+<td style="padding: 12px 14px">{{r.name}}</td>
+<td style="padding: 12px 14px">{{r.fmt}}</td>
+<td style="padding: 12px 14px; text-align: right; font-weight: 600">{{r.price}}</td>
+<td style="padding: 12px 14px"><span style="padding: 4px 10px; border-radius: 12px; font-weight: 700; font-size: 14px; background: {{r.sbg}}; color: {{r.sfg}}">{{r.status}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; color: #4B5563; font-size: 15px">Aperçu des premières lignes. Les 64 lignes sont vérifiées.</p>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 21px">Photos en lot <span style="font-weight: 400; color: #4B5563; font-size: 17px">(facultatif)</span></h2>
+<p style="margin: 0; color: #374151">Nommez chaque photo avec la référence du produit : <strong>JV-01L.jpg</strong>, <strong>JV-01L-2.jpg</strong>… puis déposez-les ici. Elles sont rattachées automatiquement et réduites avant l'envoi.</p>
+<button type="button" style="height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: inherit; font-weight: 600; color: #0B5CAD; background: #F8FAFF; border: 2px dashed #0B5CAD; border-radius: 12px">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+Déposer les photos ou cliquer pour choisir</button>
+</section>
+
+<div style="position: sticky; bottom: 0; padding-bottom: 16px">
+<div style="background: #FFFFFF; border: 2px solid #0B5CAD; border-radius: 14px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span style="flex: 1 1 280px; color: #374151">{{barText}}</span>
+<button type="button" style="height: 52px; padding: 0 18px; font: inherit; font-weight: 600; color: #374151; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 10px">Annuler</button>
+<button type="button" disabled="{{hasErrors}}" style="height: 56px; padding: 0 24px; font: inherit; font-size: 18px; font-weight: 700; color: {{btnFg}}; background: {{btnBg}}; border: 0; border-radius: 12px">Importer 38 produits</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"hasErrors":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":1980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const hasErrors = this.props.hasErrors ?? true;
+    const S = {
+      neu: { status: 'Nouveau', sbg: '#DCFCE7', sfg: '#166534', bg: '#FFFFFF' },
+      upd: { status: 'Mis à jour', sbg: '#DBEAFE', sfg: '#1E3A8A', bg: '#FFFFFF' },
+      err: { status: 'Erreur', sbg: '#991B1B', sfg: '#FFFFFF', bg: '#FEF2F2' }
+    };
+    const rows = [
+      Object.assign({ line: 2, ref: 'JV-01L', name: 'Javel 1 L', fmt: 'À l’unité', price: '120,00' }, S.upd),
+      Object.assign({ line: 3, ref: 'JV-01L', name: 'Javel 1 L', fmt: 'Carton de 12', price: '1 380,00' }, S.upd),
+      Object.assign({ line: 4, ref: 'EM-15L', name: 'Eau minérale 1,5 L', fmt: 'Pack de 6', price: '210,00' }, S.upd),
+      Object.assign({ line: 5, ref: 'TH-100', name: 'Thé vert 100 g', fmt: 'Carton de 24', price: '3 900,00' }, S.neu),
+      Object.assign({ line: 14, ref: 'SV-90G', name: 'Savon de toilette 90 g', fmt: 'Carton de 48', price: '1.380,00' }, hasErrors ? S.err : S.upd),
+      Object.assign({ line: 31, ref: 'CF-500', name: '(vide)', fmt: 'Carton de 10', price: '5 200,00' }, hasErrors ? S.err : S.neu)
+    ];
+    return {
+      hasErrors, noErrors: !hasErrors, rows,
+      barText: hasErrors ? 'Corrigez les 2 lignes dans votre fichier, puis choisissez-le à nouveau.' : '64 lignes prêtes. Vous pouvez encore annuler.',
+      btnBg: hasErrors ? '#E5E7EB' : '#0B5CAD',
+      btnFg: hasErrors ? '#6B7280' : '#FFFFFF'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Commande rapide – téléphone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #111827; font-size: 17px; line-height: 1.4; overflow: hidden">
+
+<header style="flex: none; background: #FFFFFF; border-bottom: 1px solid #D1D5DB; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 18px; font-weight: 700">[VOTRE MARQUE]</span>
+<div style="display: flex; gap: 6px">
+<a href="OrdersAr.dc.html" style="height: 44px; padding: 0 10px; display: flex; align-items: center; font-weight: 600; color: #0B5CAD; text-decoration: none">العربية</a>
+<a href="Orders.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 6px; font-weight: 600; color: #111827; border: 2px solid #D1D5DB; border-radius: 10px; text-decoration: none; font-size: 15px">Mes commandes</a>
+</div>
+</header>
+
+<div style="flex: none; padding: 10px 14px 6px; background: #FFFFFF">
+<label for="pq" style="position: absolute; left: -9999px">Rechercher</label>
+<input id="pq" type="search" placeholder="Rechercher un produit…" style="width: 100%; box-sizing: border-box; height: 50px; font: inherit; padding: 0 14px; border: 2px solid #9CA3AF; border-radius: 10px">
+</div>
+<div style="flex: none; display: flex; gap: 8px; padding: 8px 14px 12px; background: #FFFFFF; border-bottom: 1px solid #D1D5DB; overflow-x: auto; white-space: nowrap">
+<button type="button" style="flex: none; height: 42px; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #111827; border: 0; border-radius: 21px">Déjà commandés</button>
+<button type="button" style="flex: none; height: 42px; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 600; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 21px">Tous</button>
+<button type="button" style="flex: none; height: 42px; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 600; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 21px">Épicerie</button>
+<button type="button" style="flex: none; height: 42px; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 600; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 21px">Boissons</button>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+<sc-for list="{{rows}}" as="p" hint-placeholder-count="4">
+<div style="background: {{p.bg}}; border-bottom: 1px solid #E5E7EB; box-shadow: inset 4px 0 0 {{p.mark}}; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 12px">
+<div style="width: 56px; height: 56px; flex: none; border-radius: 8px; background: #E5E7EB"></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-weight: 700; font-size: 17px">{{p.name}}</div>
+<div style="font-size: 14px; color: #4B5563">{{p.fmt}} · <strong style="color: #111827">{{p.price}} DA</strong></div>
+</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-size: 16px; font-weight: 700; color: {{p.subColor}}">{{p.sub}}</span>
+<div style="display: flex; border: 2px solid {{p.bd}}; border-radius: 10px; overflow: hidden; background: #FFFFFF">
+<button type="button" aria-label="Diminuer" style="width: 52px; height: 50px; font-size: 26px; background: #F3F4F6; border: 0">−</button>
+<input aria-label="Quantité" inputMode="numeric" value="{{p.qty}}" placeholder="0" style="width: 56px; text-align: center; font: inherit; font-size: 20px; font-weight: 700; border: 0">
+<button type="button" aria-label="Augmenter" style="width: 52px; height: 50px; font-size: 26px; background: #F3F4F6; border: 0">+</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="flex: none; background: #FFFFFF; border-top: 2px solid #0B5CAD; padding: 10px 14px 14px; display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; min-width: 0"><div style="font-size: 14px; color: #4B5563">3 produits</div><div style="font-size: 20px; font-weight: 700">13 780,00 DA</div></div>
+<a href="Cart.dc.html" style="height: 56px; padding: 0 18px; display: flex; align-items: center; background: #0B5CAD; color: #FFFFFF; font-size: 18px; font-weight: 700; border-radius: 12px; text-decoration: none">Ajouter →</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const on = { bg: '#EEF5FD', mark: '#0B5CAD', bd: '#0B5CAD', subColor: '#111827' };
+    const off = { bg: '#FFFFFF', mark: 'transparent', bd: '#9CA3AF', subColor: '#9CA3AF', sub: '—', qty: '' };
+    return {
+      rows: [
+        Object.assign({ name: 'Huile de tournesol 5 L', fmt: 'Carton de 4', price: '4 850,00', qty: '2', sub: '9 700,00 DA' }, on),
+        Object.assign({ name: 'Sucre blanc 1 kg', fmt: 'Sac de 10', price: '1 120,00', qty: '3', sub: '3 360,00 DA' }, on),
+        Object.assign({ name: 'Café moulu 250 g', fmt: 'Carton de 20', price: '5 600,00' }, off),
+        Object.assign({ name: 'Javel 1 L', fmt: 'À l’unité', price: '120,00', qty: '6', sub: '720,00 DA' }, on),
+        Object.assign({ name: 'Eau minérale 1,5 L', fmt: 'Pack de 6', price: '195,00' }, off)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Administration – modifier un produit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5CAD}a:hover{color:#084A8C}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #111827; font-size: 17px; line-height: 1.5; min-height: 100%">
+
+<header style="background: #111827; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">[VOTRE MARQUE] <span style="font-weight: 400; color: #D1D5DB">· Administration</span></div>
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="color: #E5E7EB">worker1 <span style="padding: 2px 10px; border-radius: 12px; background: #374151; font-size: 14px">Employé</span></span>
+<button type="button" style="height: 44px; padding: 0 16px; font: inherit; font-weight: 600; color: #FFFFFF; background: transparent; border: 2px solid #4B5563; border-radius: 10px">Déconnexion</button>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<nav aria-label="Administration" style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<a href="AdminDashboard.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Tableau de bord</a>
+<a href="AdminOrders.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Commandes <span style="float: right; min-width: 26px; text-align: center; border-radius: 13px; background: #FEF3C7; color: #92400E; font-size: 14px; padding: 0 6px">5</span></a>
+<a href="AdminProduct.dc.html" aria-current="page" style="padding: 12px 14px; border-radius: 8px; background: #0B5CAD; color: #FFFFFF; text-decoration: none; font-weight: 600">Produits</a>
+<a href="AdminImport.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Import CSV</a>
+<a href="AdminClients.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Clients et employés</a>
+<div style="border-top: 1px solid #E5E7EB; margin: 8px 0 0; padding: 10px 14px 2px; font-size: 14px; color: #4B5563">Super admin uniquement</div>
+<span style="padding: 12px 14px; color: #6B7280; font-weight: 600">Permissions</span>
+<span style="padding: 12px 14px; color: #6B7280; font-weight: 600">Paramètres</span>
+</nav>
+
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<a href="AdminProduct.dc.html" style="font-weight: 600; text-decoration: none">← Retour à la liste des produits</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">Modifier : Javel 1 L</h1>
+<a href="Main.dc.html" style="height: 48px; padding: 0 16px; display: flex; align-items: center; font-weight: 600; border: 2px solid #D1D5DB; border-radius: 10px; background: #FFFFFF; color: #111827; text-decoration: none">Voir dans le catalogue</a>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 21px">1. Informations</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ref" style="font-weight: 600">Référence</label><input id="ref" value="JV-01L" style="height: 52px; font: inherit; padding: 0 14px; border: 2px solid #9CA3AF; border-radius: 10px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="cat" style="font-weight: 600">Catégorie</label><select id="cat" style="height: 52px; font: inherit; padding: 0 12px; border: 2px solid #9CA3AF; border-radius: 10px; background: #FFFFFF"><option>Entretien</option><option>Épicerie</option><option>Boissons</option><option>Hygiène</option><option>Emballages</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="bu" style="font-weight: 600">Nom d'une unité</label><input id="bu" value="bouteille" style="height: 52px; font: inherit; padding: 0 14px; border: 2px solid #9CA3AF; border-radius: 10px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="bua" style="font-weight: 600">Nom d'une unité (arabe)</label><input id="bua" dir="rtl" lang="ar" value="قارورة" style="height: 52px; font: inherit; font-family: 'IBM Plex Sans Arabic', sans-serif; padding: 0 14px; border: 2px solid #9CA3AF; border-radius: 10px"></div>
+</div>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600"><input type="checkbox" checked style="width: 24px; height: 24px; margin: 0">Visible dans le catalogue</label>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 21px">2. Nom et description</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 700; color: #4B5563">Français</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="nf" style="font-weight: 600">Nom</label><input id="nf" value="Javel 1 L" style="height: 52px; font: inherit; padding: 0 14px; border: 2px solid #9CA3AF; border-radius: 10px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="df" style="font-weight: 600">Description</label><textarea id="df" rows="5" placeholder="[DESCRIPTION DU PRODUIT]" style="font: inherit; padding: 12px 14px; border: 2px solid #9CA3AF; border-radius: 10px; resize: vertical"></textarea></div>
+</div>
+<div dir="rtl" lang="ar" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; font-family: 'IBM Plex Sans Arabic', sans-serif">
+<div style="font-weight: 600; color: #4B5563">العربية</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="na" style="font-weight: 600">الاسم</label><input id="na" value="ماء جافيل 1 ل" style="height: 52px; font: inherit; padding: 0 14px; border: 2px solid #9CA3AF; border-radius: 10px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="da" style="font-weight: 600">الوصف</label><textarea id="da" rows="5" placeholder="[وصف المنتج]" style="font: inherit; padding: 12px 14px; border: 2px solid #9CA3AF; border-radius: 10px; resize: vertical"></textarea></div>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-size: 21px">3. Photos</h2>
+<span style="color: #4B5563; font-size: 15px">La première photo est la photo principale. Glissez pour changer l'ordre.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; aspect-ratio: 1; background: #E5E7EB; border: 3px solid #0B5CAD; border-radius: 10px"><span style="position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 6px; background: #0B5CAD; color: #FFFFFF; font-size: 13px; font-weight: 600">Principale</span></div>
+<button type="button" style="height: 40px; font: inherit; font-size: 15px; color: #B91C1C; background: #FFFFFF; border: 2px solid #FCA5A5; border-radius: 8px">Supprimer</button>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="aspect-ratio: 1; background: #E5E7EB; border: 2px solid #D1D5DB; border-radius: 10px"></div>
+<button type="button" style="height: 40px; font: inherit; font-size: 15px; color: #B91C1C; background: #FFFFFF; border: 2px solid #FCA5A5; border-radius: 8px">Supprimer</button>
+</figure>
+<button type="button" style="aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: inherit; font-weight: 600; color: #0B5CAD; background: #F8FAFF; border: 2px dashed #0B5CAD; border-radius: 10px; padding: 10px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+Ajouter des photos</button>
+</div>
+<p style="margin: 0; font-size: 15px; color: #4B5563">JPG ou PNG. Les photos sont réduites automatiquement avant l'envoi.</p>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 21px">4. Formats de vente et prix</h2>
+<p style="margin: 0; color: #374151"><strong>Rupture</strong> = le produit reste visible mais ne peut pas être commandé dans ce format. Ajoutez « À l'unité » si le produit peut se vendre à la pièce. <strong>Un seul format</strong> = le client ne peut acheter que dans ce format (ex. : pack de 6 uniquement).</p>
+<div style="overflow-x: auto">
+<div style="min-width: 860px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: 1.3fr 1.3fr 1fr 1.1fr 80px 100px 110px; gap: 12px; font-size: 15px; font-weight: 600; color: #4B5563; padding: 0 4px">
+<span>Nom du format</span><span>Nom (arabe)</span><span>Contient</span><span>Prix de gros</span><span>Visible</span><span>En stock</span><span></span>
+</div>
+<sc-for list="{{formats}}" as="f" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: 1.3fr 1.3fr 1fr 1.1fr 80px 100px 110px; gap: 12px; align-items: start; padding: 12px 4px; border-top: 1px solid #E5E7EB">
+<input aria-label="Nom du format" value="{{f.fr}}" style="height: 48px; min-width: 0; font: inherit; padding: 0 12px; border: 2px solid #9CA3AF; border-radius: 10px">
+<input aria-label="Nom du format en arabe" dir="rtl" value="{{f.ar}}" style="height: 48px; min-width: 0; font: inherit; font-family: 'IBM Plex Sans Arabic', sans-serif; padding: 0 12px; border: 2px solid #9CA3AF; border-radius: 10px">
+<div style="display: flex; align-items: center; gap: 8px"><input aria-label="Nombre d'unités" inputMode="numeric" value="{{f.n}}" style="width: 72px; height: 48px; font: inherit; text-align: center; border: 2px solid #9CA3AF; border-radius: 10px"><span style="color: #4B5563">{{f.unit}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; border: 2px solid #9CA3AF; border-radius: 10px; overflow: hidden"><input aria-label="Prix de gros" inputMode="decimal" value="{{f.price}}" style="flex: 1; min-width: 0; height: 44px; font: inherit; font-weight: 700; text-align: right; padding: 0 10px; border: 0"><span style="padding: 0 10px; color: #4B5563">DA</span></div>
+<span style="font-size: 14px; color: #4B5563">{{f.hint}}</span>
+</div>
+<label style="display: flex; align-items: center; justify-content: center; height: 48px"><input type="checkbox" checked aria-label="Visible" style="width: 24px; height: 24px; margin: 0"></label>
+<button type="button" role="switch" aria-checked="{{f.stockOn}}" aria-label="En stock" style="height: 48px; font: inherit; font-size: 15px; font-weight: 700; border-radius: 10px; border: 2px solid {{f.stockBd}}; background: {{f.stockBg}}; color: {{f.stockFg}}">{{f.stockWord}}</button>
+<button type="button" style="height: 48px; font: inherit; font-size: 15px; font-weight: 600; color: #B91C1C; background: #FFFFFF; border: 2px solid #FCA5A5; border-radius: 10px">Supprimer</button>
+</div>
+</sc-for>
+</div>
+</div>
+<button type="button" style="align-self: flex-start; height: 48px; padding: 0 18px; font: inherit; font-weight: 600; color: #0B5CAD; background: #FFFFFF; border: 2px solid #0B5CAD; border-radius: 10px">+ Ajouter un format</button>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-size: 21px">5. Historique des prix</h2>
+<span style="color: #4B5563; font-size: 15px">Enregistré automatiquement à chaque changement.</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px">
+<thead><tr style="text-align: left; color: #4B5563; font-size: 15px"><th style="padding: 8px 10px">Date</th><th style="padding: 8px 10px">Format</th><th style="padding: 8px 10px; text-align: right">Ancien prix</th><th style="padding: 8px 10px; text-align: right">Nouveau prix</th><th style="padding: 8px 10px">Par</th></tr></thead>
+<tbody>
+<sc-for list="{{history}}" as="h" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #E5E7EB"><td style="padding: 10px">{{h.date}}</td><td style="padding: 10px">{{h.fmt}}</td><td style="padding: 10px; text-align: right; color: #4B5563">{{h.old}}</td><td style="padding: 10px; text-align: right; font-weight: 700">{{h.new}} <span style="font-weight: 600; font-size: 14px; color: {{h.trendColor}}">{{h.trend}}</span></td><td style="padding: 10px">{{h.by}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; color: #4B5563; font-size: 15px">Les prix spéciaux des clients ont leur propre historique, visible dans la fiche du client.</p>
+</section>
+
+<div style="position: sticky; bottom: 0; padding-bottom: 16px">
+<div style="background: #FFFFFF; border: 2px solid #0B5CAD; border-radius: 14px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span style="flex: 1 1 260px; color: #4B5563; font-size: 15px">Dernière modification par <strong style="color: #111827">worker1</strong> le 14/12/2026 à 00:50</span>
+<button type="button" style="height: 52px; padding: 0 18px; font: inherit; font-weight: 600; color: #374151; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 10px">Annuler</button>
+<button type="button" style="height: 56px; padding: 0 24px; font: inherit; font-size: 18px; font-weight: 700; color: #FFFFFF; background: #0B5CAD; border: 0; border-radius: 12px">Enregistrer les modifications</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      history: [
+        { date: '14/12/2026 00:50', fmt: 'Carton de 12', old: '1 350,00', new: '1 380,00', trend: '+2,2 %', trendColor: '#B45309', by: 'worker1' },
+        { date: '02/11/2026 09:14', fmt: 'À l\u2019unité', old: '115,00', new: '120,00', trend: '+4,3 %', trendColor: '#B45309', by: 'admin' },
+        { date: '02/11/2026 09:14', fmt: 'Carton de 12', old: '1 380,00', new: '1 350,00', trend: '−2,2 %', trendColor: '#166534', by: 'admin' },
+        { date: '15/09/2026 11:30', fmt: 'Carton de 12', old: '—', new: '1 380,00', trend: 'création', trendColor: '#4B5563', by: 'admin' }
+      ],
+      formats: [
+        { fr: 'À l’unité', ar: 'بالوحدة', n: 1, unit: 'bouteille', price: '120,00', hint: 'Prix d’une bouteille', stockOn: 'true', stockWord: 'En stock', stockBg: '#F0FDF4', stockFg: '#166534', stockBd: '#86EFAC' },
+        { fr: 'Carton de 12', ar: 'كرتونة من 12', n: 12, unit: 'bouteilles', price: '1 380,00', hint: 'soit 115,00 DA la bouteille', stockOn: 'false', stockWord: 'Rupture', stockBg: '#FEF2F2', stockFg: '#991B1B', stockBd: '#FCA5A5' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

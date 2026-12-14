@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Administration – commandes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5CAD}a:hover{color:#084A8C}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #111827; font-size: 17px; line-height: 1.5; min-height: 100%">
+<header style="background: #111827; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">[VOTRE MARQUE] <span style="font-weight: 400; color: #D1D5DB">· Administration</span></div>
+<div style="display: flex; align-items: center; gap: 14px">
+<a href="AdminOrders.dc.html" aria-label="Notifications : 3 nouvelles" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; border: 2px solid #4B5563; border-radius: 10px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>
+<span style="position: absolute; top: -8px; right: -8px; min-width: 22px; height: 22px; border-radius: 11px; background: #C2410C; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span></a>
+<span style="color: #E5E7EB">worker1 <span style="padding: 2px 10px; border-radius: 12px; background: #374151; font-size: 14px">Employé</span></span>
+<button type="button" style="height: 44px; padding: 0 14px; font: inherit; font-weight: 600; color: #FFFFFF; background: transparent; border: 2px solid #4B5563; border-radius: 10px">Déconnexion</button>
+</div>
+</div>
+</header>
+<div style="max-width: 1280px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav aria-label="Administration" style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<a href="AdminDashboard.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Tableau de bord</a>
+<a href="AdminOrders.dc.html" aria-current="page" style="padding: 12px 14px; border-radius: 8px; background: #0B5CAD; color: #FFFFFF; text-decoration: none; font-weight: 600">Commandes <span style="float: right; min-width: 26px; text-align: center; border-radius: 13px; background: #FEF3C7; color: #92400E; font-size: 14px; padding: 0 6px">5</span></a>
+<a href="AdminProduct.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Produits</a>
+<a href="AdminImport.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Import CSV</a>
+<a href="AdminClients.dc.html" style="padding: 12px 14px; border-radius: 8px; color: #111827; text-decoration: none; font-weight: 600">Clients et employés</a>
+<div style="border-top: 1px solid #E5E7EB; margin: 8px 0 0; padding: 10px 14px 2px; font-size: 14px; color: #4B5563">Super admin uniquement</div>
+<span style="padding: 12px 14px; color: #6B7280; font-weight: 600">Permissions</span>
+<span style="padding: 12px 14px; color: #6B7280; font-weight: 600">Paramètres</span>
+</nav>
+<main style="flex: 999 1 680px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">Commandes</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label for="qs" style="position: absolute; left: -9999px">Rechercher</label>
+<input id="qs" type="search" placeholder="Client ou n° de commande…" style="width: 260px; height: 48px; font: inherit; padding: 0 14px; border: 2px solid #9CA3AF; border-radius: 10px">
+<button type="button" style="height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #FFFFFF; background: #0B5CAD; border: 0; border-radius: 10px">+ Commande par téléphone</button>
+</div>
+</div>
+
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" role="tab" onClick="{{t.pick}}" style="height: 46px; padding: 0 16px; font: inherit; font-weight: 600; border-radius: 23px; background: {{t.bg}}; color: {{t.fg}}; border: 2px solid {{t.bd}}">{{t.label}} <span style="opacity: .8">({{t.count}})</span></button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{list}}" as="o" hint-placeholder-count="5">
+<button type="button" onClick="{{o.pick}}" style="text-align: left; font: inherit; color: #111827; background: {{o.bg}}; border: 2px solid {{o.bd}}; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><strong>{{o.num}}</strong><span style="padding: 2px 10px; border-radius: 12px; font-size: 14px; font-weight: 700; background: {{o.sbg}}; color: {{o.sfg}}">{{o.statusLabel}}</span></span>
+<span style="font-weight: 600">{{o.client}}</span>
+<span style="display: flex; justify-content: space-between; width: 100%; color: #4B5563; font-size: 15px"><span>{{o.when}}</span><strong style="color: #111827">{{o.total}} DA</strong></span>
+</button>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 20px; text-align: center; color: #4B5563; background: #FFFFFF; border-radius: 12px">Aucune commande ici.</p>
+</sc-if>
+</div>
+
+<section style="flex: 999 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px">
+<div>
+<h2 style="margin: 0; font-size: 24px">{{sel.num}}</h2>
+<div style="color: #4B5563">Reçue {{sel.when}}</div>
+</div>
+<span style="padding: 6px 14px; border-radius: 16px; font-weight: 700; background: {{sel.sbg}}; color: {{sel.sfg}}">{{sel.statusLabel}}</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; background: #F9FAFB; border-radius: 12px; padding: 14px 16px">
+<div><div style="font-size: 14px; color: #4B5563">Client</div><strong>{{sel.client}}</strong><br><a href="AdminOrders.dc.html" style="font-weight: 600">Appeler {{sel.phone}}</a></div>
+<div><div style="font-size: 14px; color: #4B5563">Livraison</div><strong>{{sel.date}}</strong><br><span>{{sel.address}}</span></div>
+</div>
+<div style="padding: 12px 14px; border-radius: 10px; background: #FFFBEB; border: 1px solid #FDE68A"><strong>Remarque du client :</strong> {{sel.note}}</div>
+
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 480px; border-collapse: collapse">
+<thead><tr style="text-align: left; color: #4B5563; font-size: 15px"><th style="padding: 8px 6px">Produit</th><th style="padding: 8px 6px">Format</th><th style="padding: 8px 6px; text-align: right">Qté</th><th style="padding: 8px 6px; text-align: right">Total</th></tr></thead>
+<tbody>
+<sc-for list="{{sel.lines}}" as="l" hint-placeholder-count="3">
+<tr style="border-top: 1px solid #E5E7EB"><td style="padding: 10px 6px; font-weight: 600">{{l.name}}</td><td style="padding: 10px 6px">{{l.fmt}}</td><td style="padding: 10px 6px; text-align: right; font-weight: 700; font-size: 19px">{{l.qty}}</td><td style="padding: 10px 6px; text-align: right">{{l.total}} DA</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 12px; align-items: baseline; border-top: 2px solid #111827; padding-top: 10px"><span style="font-weight: 600">Total</span><strong style="font-size: 26px">{{sel.total}} DA</strong></div>
+
+<sc-if value="{{sel.hasNext}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{advance}}" style="height: 60px; font: inherit; font-size: 20px; font-weight: 700; color: #FFFFFF; background: #0B5CAD; border: 0; border-radius: 12px">{{sel.nextLabel}} →</button>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 10px">Modifier les produits</button>
+<button type="button" style="height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #111827; background: #FFFFFF; border: 2px solid #D1D5DB; border-radius: 10px">Imprimer le bon (PDF)</button>
+<sc-if value="{{sel.canCancel}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{cancel}}" style="height: 48px; padding: 0 16px; font: inherit; font-weight: 600; color: #B91C1C; background: #FFFFFF; border: 2px solid #FCA5A5; border-radius: 10px">Annuler la commande</button>
+</sc-if>
+</div>
+
+<div>
+<div style="font-weight: 700; margin-bottom: 6px">Historique</div>
+<sc-for list="{{sel.history}}" as="h" hint-placeholder-count="2">
+<div style="display: flex; gap: 10px; font-size: 15px; color: #374151; padding: 4px 0"><span style="width: 10px; height: 10px; margin-top: 7px; border-radius: 5px; background: #0B5CAD; flex: none"></span><span>{{h}}</span></div>
+</sc-for>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'pending', sel: 0, status: {} };
+  }
+  renderVals() {
+    const FLOW = ['pending', 'confirmed', 'preparing', 'ready', 'delivered'];
+    const ST = {
+      pending:   { label: 'Nouvelle', bg: '#FEF3C7', fg: '#92400E', next: 'Confirmer la commande' },
+      confirmed: { label: 'Confirmée', bg: '#DBEAFE', fg: '#1E3A8A', next: 'Commencer la préparation' },
+      preparing: { label: 'En préparation', bg: '#DBEAFE', fg: '#1E3A8A', next: 'Marquer comme prête' },
+      ready:     { label: 'Prête', bg: '#E0E7FF', fg: '#3730A3', next: 'Marquer comme livrée' },
+      delivered: { label: 'Livrée', bg: '#DCFCE7', fg: '#166534', next: null },
+      cancelled: { label: 'Annulée', bg: '#E5E7EB', fg: '#374151', next: null }
+    };
+    const orders = [
+      { num: 'CMD-000124', client: 'Épicerie Amine', phone: '[TÉLÉPHONE]', when: 'aujourd’hui à 00:12', date: 'Samedi 19/12', address: '12 rue [ADRESSE], Alger', note: 'Livrer le matin si possible.', total: '13 780,00', status: 'pending',
+        lines: [{ name: 'Huile de tournesol 5 L', fmt: 'Carton de 4', qty: 2, total: '9 700,00' }, { name: 'Sucre blanc 1 kg', fmt: 'Sac de 10', qty: 3, total: '3 360,00' }, { name: 'Javel 1 L', fmt: 'À l’unité', qty: 6, total: '720,00' }] },
+      { num: 'CMD-000123', client: 'Supérette El Baraka', phone: '[TÉLÉPHONE]', when: 'hier à 18:40', date: 'Vendredi 18/12', address: '[ADRESSE]', note: '—', total: '24 150,00', status: 'pending',
+        lines: [{ name: 'Eau minérale 1,5 L', fmt: 'Pack de 6', qty: 40, total: '8 400,00' }, { name: 'Café moulu 250 g', fmt: 'Carton de 20', qty: 2, total: '11 200,00' }, { name: 'Gobelets 20 cl', fmt: 'Carton de 1 000', qty: 2, total: '3 400,00' }] },
+      { num: 'CMD-000118', client: 'Alimentation Nour', phone: '[TÉLÉPHONE]', when: '09/12 à 10:05', date: 'Mardi 15/12', address: '[ADRESSE]', note: '—', total: '38 210,00', status: 'preparing',
+        lines: [{ name: 'Farine 25 kg', fmt: 'Sac de 25 kg', qty: 10, total: '23 000,00' }, { name: 'Lessive poudre 4 kg', fmt: 'Carton de 3', qty: 4, total: '12 600,00' }] },
+      { num: 'CMD-000115', client: 'Épicerie Amine', phone: '[TÉLÉPHONE]', when: '07/12 à 16:22', date: 'Lundi 14/12', address: '[ADRESSE]', note: '—', total: '9 450,00', status: 'ready',
+        lines: [{ name: 'Savon de toilette 90 g', fmt: 'Carton de 48', qty: 3, total: '7 920,00' }, { name: 'Javel 1 L', fmt: 'Carton de 12', qty: 1, total: '1 380,00' }] }
+    ];
+    orders.forEach((o, i) => { if (this.state.status[i]) o.status = this.state.status[i]; o.i = i; });
+    const groups = [['pending', 'Nouvelles'], ['active', 'En cours'], ['ready', 'Prêtes'], ['delivered', 'Livrées'], ['all', 'Toutes']];
+    const inTab = (o, t) => t === 'all' || (t === 'active' ? ['confirmed', 'preparing'].includes(o.status) : o.status === t);
+    const tabs = groups.map(([id, label]) => {
+      const on = this.state.tab === id;
+      return { label, count: orders.filter((o) => inTab(o, id)).length, bg: on ? '#111827' : '#FFFFFF', fg: on ? '#FFFFFF' : '#111827', bd: on ? '#111827' : '#D1D5DB',
+        pick: () => this.setState({ tab: id }) };
+    });
+    const shown = orders.filter((o) => inTab(o, this.state.tab));
+    const s = orders[this.state.sel];
+    const st = ST[s.status];
+    const list = shown.map((o) => {
+      const on = o.i === this.state.sel;
+      return { num: o.num, client: o.client, when: o.when, total: o.total, statusLabel: ST[o.status].label, sbg: ST[o.status].bg, sfg: ST[o.status].fg,
+        bg: on ? '#EEF5FD' : '#FFFFFF', bd: on ? '#0B5CAD' : '#D1D5DB', pick: () => this.setState({ sel: o.i }) };
+    });
+    const history = ['Reçue ' + s.when + ' (par le client)'];
+    const idx = FLOW.indexOf(s.status);
+    for (let k = 1; k <= idx; k++) history.push(ST[FLOW[k]].label + ' par worker1');
+    if (s.status === 'cancelled') history.push('Annulée par worker1');
+    return {
+      tabs, list, empty: list.length === 0,
+      sel: Object.assign({}, s, { statusLabel: st.label, sbg: st.bg, sfg: st.fg, nextLabel: st.next, hasNext: !!st.next,
+        canCancel: ['pending', 'confirmed'].includes(s.status), history }),
+      advance: () => { const n = FLOW[FLOW.indexOf(s.status) + 1]; if (n) this.setState({ status: Object.assign({}, this.state.status, { [s.i]: n }) }); },
+      cancel: () => this.setState({ status: Object.assign({}, this.state.status, { [s.i]: 'cancelled' }) })
+    };
+  }
+}
+</script>
+</body>
+</html>

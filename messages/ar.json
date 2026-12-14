@@ -1,0 +1,70 @@
+{
+  "common": {
+    "brandFallback": "تاجر الجملة",
+    "currency": "دج",
+    "loading": "…",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "close": "إغلاق",
+    "save": "حفظ",
+    "back": "رجوع",
+    "yes": "نعم",
+    "no": "لا",
+    "errorGeneric": "حدث خطأ. أعد المحاولة أو اتصل بنا."
+  },
+  "lang": {
+    "switchTo": "Français",
+    "switchLabel": "Afficher le site en français"
+  },
+  "header": {
+    "search": "بحث",
+    "searchPlaceholder": "ابحث عن منتج أو مرجع…",
+    "catalog": "الكتالوج",
+    "myCart": "طلبيتي",
+    "myOrders": "طلبياتي",
+    "login": "تسجيل الدخول",
+    "logout": "خروج",
+    "admin": "الإدارة",
+    "cartCount": "{count, plural, =0 {لا منتج} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+    "newInfo": "{count, plural, one {معلومة جديدة} other {# معلومات جديدة}}"
+  },
+  "visitor": {
+    "banner": "أسعار الجملة مخصصة لزبائننا المهنيين. ليس لديك حساب بعد؟ اتصل بنا على <strong>{phone}</strong>.",
+    "bannerNoPhone": "أسعار الجملة مخصصة لزبائننا المهنيين. ليس لديك حساب بعد؟ اتصل بنا."
+  },
+  "footer": {
+    "help": "تحتاج مساعدة؟ اتصل على <strong>{phone}</strong>"
+  },
+  "roles": {
+    "super_admin": "المدير العام",
+    "worker": "موظف",
+    "client": "زبون"
+  },
+  "status": {
+    "pending": "قيد الانتظار",
+    "confirmed": "مؤكدة",
+    "preparing": "قيد التحضير",
+    "ready": "جاهزة",
+    "delivered": "تم التسليم",
+    "cancelled": "ملغاة"
+  },
+  "admin": {
+    "title": "الإدارة",
+    "notifications": "الإشعارات: {count, plural, =0 {لا جديد} other {# جديدة}}",
+    "nav": {
+      "label": "الإدارة",
+      "dashboard": "لوحة المتابعة",
+      "orders": "الطلبيات",
+      "products": "المنتجات",
+      "import": "استيراد CSV",
+      "clients": "الزبائن والموظفون",
+      "superOnly": "للمدير العام فقط",
+      "permissions": "الصلاحيات",
+      "settings": "الإعدادات",
+      "viewShop": "عرض الموقع"
+    }
+  },
+  "placeholder": {
+    "soon": "هذه الشاشة ستأتي في مرحلة لاحقة."
+  }
+}

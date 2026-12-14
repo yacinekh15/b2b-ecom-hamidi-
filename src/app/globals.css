@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens (from design-reference/*.dc.html)
+   The designs use exact hex values; Tailwind v4's default palette is
+   OKLCH and slightly different, so the shades we use are pinned here.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: var(--font-inter), var(--font-arabic), system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), Tahoma, sans-serif;
+
+  /* Semantic colors */
+  --color-page: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-line: #d1d5db;
+  --color-line-strong: #9ca3af;
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-primary: #0b5cad;
+  --color-primary-hover: #084a8c;
+  --color-primary-tint: #eef5fd;
+  --color-primary-tint-2: #e8f1fb;
+  --color-primary-border: #b9d3f0;
+  --color-badge: #c2410c;
+  --color-adminbar: #111827;
+  --color-focus: #f59e0b;
+
+  /* Pinned neutral + status shades used by the designs */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-800: #92400e;
+  --color-red-50: #fef2f2;
+  --color-red-300: #fca5a5;
+  --color-red-800: #991b1b;
+  --color-green-100: #dcfce7;
+  --color-green-300: #86efac;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-blue-100: #dbeafe;
+  --color-blue-900: #1e3a8a;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-800: #3730a3;
+  --color-orange-700: #c2410c;
+
+  --radius-btn: 10px;
+  --radius-card: 14px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  html[lang="ar"] body {
+    font-family: var(--font-arabic), var(--font-inter), system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  a {
+    color: var(--color-primary);
+  }
+  a:hover {
+    color: var(--color-primary-hover);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Numbers stay Western digits and left-to-right inside Arabic text */
+  .num {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+/* Client side: 18px base (19px in Arabic), admin: 17px */
+.shop-root {
+  font-size: 18px;
+}
+html[lang="ar"] .shop-root {
+  font-size: 19px;
+}
+.admin-root {
+  font-size: 17px;
+}
+
+dialog::backdrop {
+  background: rgb(17 24 39 / 0.55);
+}
