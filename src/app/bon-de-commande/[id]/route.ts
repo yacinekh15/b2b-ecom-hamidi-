@@ -2,7 +2,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getViewer } from "@/lib/auth";
 import { renderOrderReceipt } from "@/lib/pdf/order-receipt";
 
-/** GET /bon-de-commande/:id → the order's bon de commande as a PDF download. */
+/**
+ * GET /bon-de-commande/:id → the order's bon de commande as a PDF download.
+ * ?apercu=1 opens it in the browser instead (staff "Imprimer le bon").
+ */
 export async function GET(request: NextRequest, ctx: RouteContext<"/bon-de-commande/[id]">) {
   const { id } = await ctx.params;
   const viewer = await getViewer();
@@ -17,7 +20,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/bon-de-comma
   return new NextResponse(new Uint8Array(result.buffer), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="bon-de-commande-${result.number}.pdf"`,
+      "Content-Disposition": `${request.nextUrl.searchParams.get("apercu") === "1" ? "inline" : "attachment"}; filename="bon-de-commande-${result.number}.pdf"`,
       "Cache-Control": "private, no-store",
     },
   });

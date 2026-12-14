@@ -367,7 +367,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "dashboard_stats":
+            "client_prices_for":
+{ Args: { "p_client": string }; Returns: {
+              "base_price": number,"packaging_id": number,"price": number
+            }[]
+                           },
+"dashboard_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "effective_price":

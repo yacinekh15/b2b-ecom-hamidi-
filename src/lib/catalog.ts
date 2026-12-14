@@ -44,11 +44,22 @@ type ProductRow = {
 
 export type PriceMap = Map<number, { price: number; base: number }>;
 
-/** Prices for some formats, only if the viewer may see prices. */
-export async function getPrices(supabase: Db, viewer: Viewer | null, packagingIds: number[]): Promise<PriceMap> {
+/**
+ * Prices for some formats, only if the viewer may see prices.
+ * `pricesFor`: a client's prices, for staff taking a phone order (orders.manage).
+ */
+export async function getPrices(
+  supabase: Db,
+  viewer: Viewer | null,
+  packagingIds: number[],
+  pricesFor?: string,
+): Promise<PriceMap> {
   const map: PriceMap = new Map();
-  if (!can(viewer, "prices.view") || packagingIds.length === 0) return map;
-  const { data, error } = await supabase.rpc("my_prices").in("packaging_id", packagingIds);
+  if (packagingIds.length === 0) return map;
+  if (pricesFor ? !can(viewer, "orders.manage") : !can(viewer, "prices.view")) return map;
+  const { data, error } = pricesFor
+    ? await supabase.rpc("client_prices_for", { p_client: pricesFor }).in("packaging_id", packagingIds)
+    : await supabase.rpc("my_prices").in("packaging_id", packagingIds);
   if (error) throw error;
   for (const p of data ?? []) map.set(p.packaging_id, { price: Number(p.price), base: Number(p.base_price) });
   return map;
@@ -86,9 +97,9 @@ function toProduct(row: ProductRow, locale: Locale, prices: PriceMap): CatalogPr
   };
 }
 
-async function hydrate(supabase: Db, viewer: Viewer | null, rows: ProductRow[], locale: Locale) {
+async function hydrate(supabase: Db, viewer: Viewer | null, rows: ProductRow[], locale: Locale, pricesFor?: string) {
   const ids = rows.flatMap((r) => r.product_packagings.filter((k) => k.is_active).map((k) => k.id));
-  const prices = await getPrices(supabase, viewer, ids);
+  const prices = await getPrices(supabase, viewer, ids, pricesFor);
   return rows.map((r) => toProduct(r, locale, prices));
 }
 
@@ -108,11 +119,11 @@ export const getCategories = cache(async (locale: Locale): Promise<CatalogCatego
 });
 
 /** Products this client already ordered, most ordered first (units). */
-export async function getOrderedProductIds(supabase: Db, viewer: Viewer): Promise<number[]> {
+export async function getOrderedProductIds(supabase: Db, clientId: string): Promise<number[]> {
   const { data } = await supabase
     .from("order_items")
     .select("product_id, qty, units_per_pack, orders!inner(client_id, status)")
-    .eq("orders.client_id", viewer.id)
+    .eq("orders.client_id", clientId)
     .neq("orders.status", "cancelled")
     .limit(5000);
   const score = new Map<number, number>();
@@ -128,6 +139,8 @@ export type CatalogQuery = {
   q: string;
   sort: CatalogSort;
   page: number;
+  /** staff phone order: show this client's prices and "Déjà commandés" */
+  pricesFor?: string;
 };
 
 export async function getCatalogPage(viewer: Viewer | null, locale: Locale, query: CatalogQuery) {
@@ -156,7 +169,9 @@ export async function getCatalogPage(viewer: Viewer | null, locale: Locale, quer
     ids = (data ?? []).map((r) => r.product_id);
   }
   const ordered =
-    viewer && (query.mine || query.sort === "populaires") ? await getOrderedProductIds(supabase, viewer) : null;
+    viewer && (query.mine || query.sort === "populaires")
+      ? await getOrderedProductIds(supabase, query.pricesFor ?? viewer.id)
+      : null;
   if (query.mine) ids = ids ? ids.filter((id) => ordered!.includes(id)) : ordered!;
   if (ids && query.sort === "populaires" && ordered) {
     const rank = new Map(ordered.map((id, i) => [id, i]));
@@ -191,7 +206,11 @@ export async function getCatalogPage(viewer: Viewer | null, locale: Locale, quer
     const byId = new Map((rows as unknown as ProductRow[]).map((r) => [r.id, r]));
     const sorted = pageIds.map((id) => byId.get(id)).filter((r): r is ProductRow => !!r);
     if (query.sort === "ref") sorted.sort((a, b) => (a.sku ?? "").localeCompare(b.sku ?? ""));
-    return { products: await hydrate(supabase, viewer, sorted, locale), total: filtered.length, categories };
+    return {
+      products: await hydrate(supabase, viewer, sorted, locale, query.pricesFor),
+      total: filtered.length,
+      categories,
+    };
   }
 
   const nameCol = locale === "ar" ? "name_ar" : "name_fr";
@@ -200,7 +219,7 @@ export async function getCatalogPage(viewer: Viewer | null, locale: Locale, quer
   const { data, error, count } = await q.order("id").range(from, from + PAGE_SIZE - 1);
   if (error) throw error;
   return {
-    products: await hydrate(supabase, viewer, (data ?? []) as unknown as ProductRow[], locale),
+    products: await hydrate(supabase, viewer, (data ?? []) as unknown as ProductRow[], locale, query.pricesFor),
     total: count ?? 0,
     categories,
   };

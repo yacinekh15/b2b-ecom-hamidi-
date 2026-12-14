@@ -42,10 +42,19 @@ function LockIcon({ size = 20 }: { size?: number }) {
   );
 }
 
-export function QuickOrderList({ products, mode }: { products: CatalogProduct[]; mode: QuickOrderMode }) {
+export function QuickOrderList({
+  products,
+  mode,
+  scope = "",
+}: {
+  products: CatalogProduct[];
+  mode: QuickOrderMode;
+  /** separate draft, e.g. "phone:<client id>" for a staff phone order */
+  scope?: string;
+}) {
   const t = useTranslations("catalog");
   const [open, setOpen] = useState<number | null>(null);
-  const { draft, setQty, setFormat } = useDraft();
+  const { draft, setQty, setFormat } = useDraft(scope);
 
   return (
     <>

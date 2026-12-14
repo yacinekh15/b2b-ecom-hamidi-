@@ -8,6 +8,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { Brand } from "./brand";
 import { CartLink } from "./cart-link";
 import { HeaderSearch } from "./header-search";
+import { MyOrdersLink } from "./my-orders-link";
 
 export async function SiteHeader({ viewer, settings }: { viewer: Viewer | null; settings: ShopSettings }) {
   const t = await getTranslations("header");
@@ -28,12 +29,7 @@ export async function SiteHeader({ viewer, settings }: { viewer: Viewer | null; 
                 </Link>
               ) : null}
               {viewer.permissions.includes("orders.create") ? <CartLink /> : null}
-              <Link
-                href="/mes-commandes"
-                className="flex min-h-11 items-center px-2 font-semibold text-ink no-underline hover:text-primary sm:min-h-[52px] sm:px-4"
-              >
-                {t("myOrders")}
-              </Link>
+              <MyOrdersLink />
             </>
           ) : (
             <Link href="/connexion" className={buttonClasses("primary", "lg", "text-white hover:text-white")}>

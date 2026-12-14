@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { StatusPill } from "@/components/ui/status-pill";
 import { Pagination } from "@/components/catalog/pagination";
 import { OrderActions } from "./order-actions";
+import { ClientNotices } from "@/components/notifications/client-notices";
 
 const NUMBER_RE = /^CMD-\d{1,12}$/;
 
@@ -68,6 +69,7 @@ export default async function MyOrdersPage({ searchParams }: PageProps<"/mes-com
         </div>
       ) : null}
 
+      <ClientNotices />
       <h1 className="m-0 text-[30px] leading-tight font-bold md:text-[32px]">{t("title")}</h1>
 
       <nav aria-label={t("tabsLabel")} className="mt-4 mb-5 flex gap-2 overflow-x-auto pb-1">
