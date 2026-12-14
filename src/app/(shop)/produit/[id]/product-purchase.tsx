@@ -66,7 +66,7 @@ export function ProductPurchase({ product: p, canOrder }: { product: CatalogProd
                   <strong className="num text-[20px]">{formatMoney(f.price, locale)}</strong>
                   {f.basePrice != null ? (
                     <span className="block text-[14px]">
-                      <s className="num text-gray-500">{formatMoney(f.basePrice, locale)}</s>{" "}
+                      <s className="num text-gray-600">{formatMoney(f.basePrice, locale)}</s>{" "}
                       <span className="font-bold text-green-800">{tc("yourPrice")}</span>
                     </span>
                   ) : null}

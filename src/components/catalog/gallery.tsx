@@ -15,7 +15,7 @@ export function Gallery({ images, name, large }: { images: string[]; name: strin
     <div className="flex flex-col gap-2.5">
       <div
         className={cn(
-          "relative flex aspect-[4/3] flex-col items-center justify-center gap-1.5 overflow-hidden bg-gray-200 text-gray-500",
+          "relative flex aspect-[4/3] flex-col items-center justify-center gap-1.5 overflow-hidden bg-gray-200 text-gray-700",
           large ? "rounded-[14px]" : "rounded-xl",
         )}
       >

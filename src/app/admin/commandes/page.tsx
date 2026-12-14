@@ -57,8 +57,8 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
       <LiveRefresh />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="m-0 text-[30px] leading-tight font-bold">{t("title")}</h1>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <form role="search" action="/admin/commandes" className="flex gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
+          <form role="search" action="/admin/commandes" className="flex w-full gap-2 sm:w-auto">
             {tab !== "nouvelles" ? <input type="hidden" name="onglet" value={tab} /> : null}
             <label htmlFor="qs" className="sr-only">
               {t("search")}
@@ -69,7 +69,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
               type="search"
               defaultValue={q}
               placeholder={t("searchPlaceholder")}
-              className="h-12 w-[250px] max-w-full rounded-[10px] border-2 border-line-strong bg-surface px-3.5"
+              className="h-12 min-w-0 flex-1 rounded-[10px] border-2 border-line-strong bg-surface px-3.5 sm:w-[250px] sm:flex-none"
             />
             <button type="submit" className={buttonClasses("secondary", "md", "h-12")}>
               {t("search")}
@@ -215,7 +215,8 @@ async function OrderPanel({
         </div>
       ) : null}
 
-      <div className="overflow-x-auto">
+      {/* focusable so the table can be scrolled with the keyboard on a phone */}
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("colProduct")}>
         <table className="w-full border-collapse text-start">
           <thead>
             <tr className="border-b border-line text-[15px] text-muted">

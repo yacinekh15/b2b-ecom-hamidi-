@@ -264,7 +264,7 @@ function QuickOrderRow({
                 {format.basePrice != null ? (
                   <>
                     {" "}
-                    <s className="num text-gray-500">{formatAmount(format.basePrice)}</s>{" "}
+                    <s className="num text-gray-600">{formatAmount(format.basePrice)}</s>{" "}
                     <span className="font-bold text-green-800">{t("yourPrice")}</span>
                   </>
                 ) : null}

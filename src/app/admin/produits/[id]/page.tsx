@@ -88,7 +88,7 @@ async function PriceHistory({
       {product.history.length === 0 ? (
         <p className="m-0 text-muted">{t("empty")}</p>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("title")}>
           <table className="w-full border-collapse text-[16px]">
             <thead>
               <tr className="border-b border-line text-start text-[15px] text-muted">

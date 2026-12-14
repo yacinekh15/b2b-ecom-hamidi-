@@ -17,18 +17,20 @@ designs are in [`design-reference/`](design-reference).
 
 ## Project layout
 
-| Path                                   | What                                                                                                                                              |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `supabase/migrations/0001…0007_*.sql`  | Database (tables, RLS, triggers, RPCs). **Do not edit** — add `0008_*.sql` for changes.                                                           |
-| `supabase/functions/admin-users/`      | Edge Function for account management (uses the service_role key, server side only)                                                                |
-| `src/proxy.ts`                         | Next.js proxy (formerly "middleware"): refreshes the Supabase session, protects `/commande`, `/mes-commandes`, `/admin/**`, `/premiere-connexion` |
-| `src/lib/supabase/`                    | Supabase clients: `client.ts` (browser), `server.ts` (server), `proxy.ts` (session refresh)                                                       |
-| `src/lib/auth.ts`                      | Current user + permissions (`getViewer`, `requirePermission`, `checkPermission` for server actions)                                               |
-| `src/lib/database.types.ts`            | Generated DB types (see step 6)                                                                                                                   |
-| `messages/fr.json`, `messages/ar.json` | Translations                                                                                                                                      |
-| `src/app/(shop)`                       | Client side: catalog, product, cart, my orders                                                                                                    |
-| `src/app/(auth)`                       | Login, first login                                                                                                                                |
-| `src/app/admin`                        | Staff side                                                                                                                                        |
+| Path                                          | What                                                                                                                                                                        |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `supabase/migrations/0001…0010_*.sql`         | Database (tables, RLS, triggers, RPCs). `0001`–`0007` came with the brief and are **never edited**; `0008`–`0010` were added here. Changes go in a new file (`0011_*.sql`). |
+| `supabase/functions/admin-users/`             | Edge Function for account management (uses the service_role key, server side only)                                                                                          |
+| `src/proxy.ts`                                | Next.js proxy (formerly "middleware"): refreshes the Supabase session, protects `/commande`, `/mes-commandes`, `/admin/**`, `/premiere-connexion`                           |
+| `src/lib/supabase/`                           | Supabase clients: `client.ts` (browser), `server.ts` (server), `proxy.ts` (session refresh)                                                                                 |
+| `src/lib/auth.ts`                             | Current user + permissions (`getViewer`, `requirePermission`, `checkPermission` for server actions)                                                                         |
+| `src/lib/database.types.ts`                   | Generated DB types (see step 6)                                                                                                                                             |
+| `messages/fr.json`, `messages/ar.json`        | Translations                                                                                                                                                                |
+| `src/app/(shop)`                              | Client side: catalog, product, cart, my orders                                                                                                                              |
+| `src/app/(auth)`                              | Login, first login                                                                                                                                                          |
+| `src/app/admin`                               | Staff side                                                                                                                                                                  |
+| `supabase/seed.sql`, `scripts/seed-users.mts` | Demo data (catalog; accounts through the Edge Function) — local / staging only                                                                                              |
+| `tests/e2e/`                                  | Playwright end-to-end tests                                                                                                                                                 |
 
 ## Setup (production)
 
@@ -66,6 +68,28 @@ designs are in [`design-reference/`](design-reference).
    pnpm exec supabase gen types typescript --project-id YOUR_PROJECT_REF > src/lib/database.types.ts
    ```
 
+## Deploy to Vercel
+
+Do the Supabase steps above first (migrations, Edge Function, first super admin).
+
+1. Push this repository to GitHub, then on vercel.com: **Add New → Project → Import** the repository. Vercel detects Next.js and pnpm; keep the default build command (`pnpm build`) and output settings. In **Settings → Build and Deployment → Node.js Version**, choose 22.x (20.x or later works).
+2. **Settings → Environment Variables**, for Production (and Preview if you use preview deployments):
+   - `NEXT_PUBLIC_SUPABASE_URL` = Supabase → Project Settings → API → Project URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = the **anon / publishable** key (never the service_role / secret key)
+   - `NEXT_PUBLIC_USER_EMAIL_DOMAIN` = the same value as the Edge Function secret `USER_EMAIL_DOMAIN`
+   - optional: `LOGIN_RATE_LIMIT_PER_IP` (default 10 attempts per 15 minutes)
+3. **Settings → Functions → Function Region**: pick the region closest to your Supabase project (e.g. Frankfurt `fra1` for a Supabase project in `eu-central-1`); every page talks to the database, so this matters more than anything else for speed.
+4. **Deploy.** Then add your domain in **Settings → Domains** and, in Supabase → Authentication → URL Configuration, set the **Site URL** to that address.
+5. Recommended: **Firewall → Rules → Rate limit** on `POST` requests to `/connexion` (e.g. 20 per minute per IP). The app's own limiter runs per server instance; the firewall rule covers all of them.
+6. **First steps on the live site** (as the super admin):
+   1. Paramètres: company name, phone, address, legal mentions, logo, minimum order; open "Voir un exemple de bon de commande".
+   2. Import the catalog (`/admin/import`, template `public/modele_import_produits.csv`), then the photos ("Photos en lot").
+   3. Permissions: check the switches for Clients and Employés.
+   4. Clients et employés: create the employees, then the clients; send each one their identifiers ("Envoyer par WhatsApp").
+   5. Place one test order with a test client, follow it to "Livrée", print its bon de commande, then deactivate the test client.
+
+Each push to the main branch redeploys. A database change is a new migration: apply it (`supabase db push`) **before** deploying the code that needs it.
+
 ## Local development
 
 Needs Docker and Node 20+ with pnpm.
@@ -92,6 +116,12 @@ Demo catalog (3 categories, 15 products, special cases such as a single-format p
 psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -f supabase/seed.sql
 ```
 
+Demo accounts (after creating the local super admin): 2 employees (`worker2` has the "Gérer les comptes clients" exception), 3 clients (`epicerie.amine` has a 5 % discount and a special price on "Eau minérale 1,5 L — Pack de 6"). Temporary passwords are printed once; the script can be run again safely.
+
+```bash
+SEED_ADMIN_PASSWORD='your-local-admin-password' pnpm seed:users
+```
+
 Regenerate local types:
 
 ```bash
@@ -111,6 +141,8 @@ pnpm exec playwright test --trace off
 - `admin-orders.spec.ts` (needs `supabase/seed.sql`): a new order appears live for the staff (list and bell), every status step with the client's notice and badge, staff product edit and cancel, phone order with the client's own prices, search, no access without `orders.manage`.
 - `products.spec.ts` (needs `supabase/seed.sql`): CSV check with errors and line numbers (nothing saved), clean import, catalogue export (BOM, `;`), list filters, product editor (create, price history, stock switch, duplicate reference refused, format used in orders cannot be deleted), photos (WebP, 1600 px, reorder, delete), bulk photos, no access without `products.manage`.
 - `admin-users.spec.ts` (needs `supabase/seed.sql`): new client with one-time credentials that work, taken username, password reset / deactivate / reactivate behind confirmations, discount and special price reflected in the client's catalog, a worker without `users.create_client` cannot create (screen and Edge Function) until given an exception, turning `prices.view` off for clients removes every price, settings and logo (headers, wrong file type, removal), dashboard numbers, no dashboard without `reports.view`.
+- `journey.spec.ts` (needs `supabase/seed.sql`): the whole story in one run — visitor without prices, client first login, quick order with Tab, below-minimum blocked, order sent, appears live for an employee who confirms it, the client sees the status and the notice and can no longer edit, PDF downloaded with the logo inside.
+- `a11y.spec.ts`: axe-core WCAG 2.1 A/AA checks (contrast included) and no horizontal scrolling at 360 px on every visitor, client and staff screen, in French and Arabic; 3 px amber focus outline.
 - `catalog.spec.ts` (needs `supabase/seed.sql`): visitors never receive prices, Tab between quantities, bottom bar and "Ajouter", out of stock, special prices, details panel, search, product page.
 
 They log in as the super admin from setup step 5 (`E2E_ADMIN_USERNAME` / `E2E_ADMIN_PASSWORD`, default `admin` / `AdminTest2026!` for local only) and create their own accounts through the `admin-users` Edge Function. All tests come from one IP, so run the dev server with `LOGIN_RATE_LIMIT_PER_IP=1000` when you start it yourself.
@@ -149,6 +181,7 @@ They log in as the super admin from setup step 5 (`E2E_ADMIN_USERNAME` / `E2E_AD
 - **Tableau de bord** (`/admin/tableau-de-bord`, `reports.view`): one call to `dashboard_stats()` (migration `0010_dashboard_stats.sql`): orders to confirm, orders and amount over the last 7 days, active clients, top 5 products over 30 days, and up to 10 active clients without an order for 30 days with an "Appeler" (`tel:`) button. Cancelled orders are excluded. Amounts are hidden from staff without `prices.view`.
 - **"Les plus commandés"** sorts by the client's own past orders (most units first); "Déjà commandés" shows only products the client has ordered.
 - **Search** uses the `search_products` RPC (accents and case ignored, typo-tolerant). When the best match is a near spelling, the suggestions say "Vous vouliez dire « … » ?".
+- **Phones and accessibility**: every screen works at 360 px wide (wide tables scroll inside a focusable region); real buttons, links and labels; 3 px amber focus outline; icon-only buttons have an `aria-label` that starts with the visible word; contrast ≥ 4.5:1. `a11y.spec.ts` keeps it that way.
 - Money is formatted `1 380,00 DA` (Arabic: `1 380,00 دج`, Western digits); numbers are wrapped in an LTR-isolated span inside Arabic text.
 
 ## Out of scope for now (TODO)

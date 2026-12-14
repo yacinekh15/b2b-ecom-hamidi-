@@ -900,7 +900,7 @@
     "lastOrder": "آخر طلبية: {date}",
     "neverOrdered": "لا توجد طلبية بعد",
     "call": "اتصال",
-    "callName": "الاتصال بـ {name}",
+    "callName": "اتصال بـ {name}",
     "noPhone": "لا يوجد هاتف"
   }
 }

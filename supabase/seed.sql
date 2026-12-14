@@ -1,7 +1,7 @@
 -- =====================================================================
 --  Demo catalog for local development and end-to-end tests.
 --  Runs automatically after migrations on `supabase db reset`.
---  Accounts (admin, workers, clients) are created by scripts/seed-users.ts
+--  Accounts (admin, workers, clients) are created by scripts/seed-users.mts
 --  through the admin-users Edge Function, not here.
 -- =====================================================================
 

@@ -370,7 +370,7 @@ export function ProductEditor({
                     maxLength={80}
                   />
                 </MiniField>
-                <MiniField label={t("fUnits")}>
+                <MiniField label={t("fUnits")} className="max-md:col-span-2">
                   <div className="flex items-center gap-2">
                     <input
                       value={f.units}
@@ -383,7 +383,7 @@ export function ProductEditor({
                     <span className="min-w-0 text-[15px] break-words text-muted">{unit(f.units.trim())}</span>
                   </div>
                 </MiniField>
-                <MiniField label={t("fPrice")}>
+                <MiniField label={t("fPrice")} className="max-md:col-span-2">
                   <div className="flex h-12 items-center rounded-[10px] border-2 border-line-strong bg-surface pe-3 focus-within:outline-3 focus-within:outline-offset-1 focus-within:outline-[#F59E0B]">
                     <input
                       value={f.price}
@@ -396,7 +396,7 @@ export function ProductEditor({
                     <span className="text-muted">{locale === "ar" ? "دج" : "DA"}</span>
                   </div>
                   {p != null && n > 1 ? (
-                    <span className="num text-[14px] text-muted">
+                    <span className="text-[14px] break-words text-muted">
                       {t("perUnit", { price: formatMoney(p / n, locale), unit: unitName })}
                     </span>
                   ) : null}

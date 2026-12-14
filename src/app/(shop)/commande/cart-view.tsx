@@ -212,7 +212,7 @@ function CartLineRow({
               {f.basePrice != null ? (
                 <>
                   {" "}
-                  <s className="num text-gray-500">{formatAmount(f.basePrice)}</s>{" "}
+                  <s className="num text-gray-600">{formatAmount(f.basePrice)}</s>{" "}
                   <span className="font-bold text-green-800">{tc("yourPrice")}</span>
                 </>
               ) : null}

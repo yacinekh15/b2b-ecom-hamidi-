@@ -114,7 +114,7 @@ export default async function Page() {
 
       <div className="grid items-start gap-5 lg:grid-cols-2">
         <section
-          className="flex flex-col gap-3 rounded-[14px] border border-line bg-surface p-5"
+          className="flex min-w-0 flex-col gap-3 rounded-[14px] border border-line bg-surface p-5"
           aria-labelledby="top-h"
         >
           <h2 id="top-h" className="m-0 text-[22px] font-bold">
@@ -145,7 +145,7 @@ export default async function Page() {
         </section>
 
         <section
-          className="flex flex-col gap-3 rounded-[14px] border border-line bg-surface p-5"
+          className="flex min-w-0 flex-col gap-3 rounded-[14px] border border-line bg-surface p-5"
           aria-labelledby="idle-h"
         >
           <h2 id="idle-h" className="m-0 text-[22px] font-bold">
