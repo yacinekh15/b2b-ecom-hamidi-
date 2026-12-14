@@ -412,6 +412,9 @@ isOneToOne: false
 "replace_order_items":
 { Args: { "p_items": Json,"p_order": number }; Returns: undefined
                            },
+"save_product":
+{ Args: { "p_formats": Json,"p_product": Json }; Returns: number
+                           },
 "search_products":
 { Args: { "p_limit"?: number,"p_query": string }; Returns: {
               "product_id": number,"score": number
