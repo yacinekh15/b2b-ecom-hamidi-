@@ -17,18 +17,18 @@ designs are in [`design-reference/`](design-reference).
 
 ## Project layout
 
-| Path | What |
-|---|---|
-| `supabase/migrations/0001…0007_*.sql` | Database (tables, RLS, triggers, RPCs). **Do not edit** — add `0008_*.sql` for changes. |
-| `supabase/functions/admin-users/` | Edge Function for account management (uses the service_role key, server side only) |
-| `src/proxy.ts` | Next.js proxy (formerly "middleware"): refreshes the Supabase session, protects `/commande`, `/mes-commandes`, `/admin/**`, `/premiere-connexion` |
-| `src/lib/supabase/` | Supabase clients: `client.ts` (browser), `server.ts` (server), `proxy.ts` (session refresh) |
-| `src/lib/auth.ts` | Current user + permissions (`getViewer`, `requirePermission`, `checkPermission` for server actions) |
-| `src/lib/database.types.ts` | Generated DB types (see step 6) |
-| `messages/fr.json`, `messages/ar.json` | Translations |
-| `src/app/(shop)` | Client side: catalog, product, cart, my orders |
-| `src/app/(auth)` | Login, first login |
-| `src/app/admin` | Staff side |
+| Path                                   | What                                                                                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `supabase/migrations/0001…0007_*.sql`  | Database (tables, RLS, triggers, RPCs). **Do not edit** — add `0008_*.sql` for changes.                                                           |
+| `supabase/functions/admin-users/`      | Edge Function for account management (uses the service_role key, server side only)                                                                |
+| `src/proxy.ts`                         | Next.js proxy (formerly "middleware"): refreshes the Supabase session, protects `/commande`, `/mes-commandes`, `/admin/**`, `/premiere-connexion` |
+| `src/lib/supabase/`                    | Supabase clients: `client.ts` (browser), `server.ts` (server), `proxy.ts` (session refresh)                                                       |
+| `src/lib/auth.ts`                      | Current user + permissions (`getViewer`, `requirePermission`, `checkPermission` for server actions)                                               |
+| `src/lib/database.types.ts`            | Generated DB types (see step 6)                                                                                                                   |
+| `messages/fr.json`, `messages/ar.json` | Translations                                                                                                                                      |
+| `src/app/(shop)`                       | Client side: catalog, product, cart, my orders                                                                                                    |
+| `src/app/(auth)`                       | Login, first login                                                                                                                                |
+| `src/app/admin`                        | Staff side                                                                                                                                        |
 
 ## Setup (production)
 
@@ -54,6 +54,7 @@ designs are in [`design-reference/`](design-reference).
    - `NEXT_PUBLIC_USER_EMAIL_DOMAIN` (same value as the secret in step 3)
 
    **Never** put the service_role key in the Next.js app or in any `NEXT_PUBLIC_*` variable.
+
 5. **Create the first super admin**, once, by hand: Supabase → Authentication → Users → Add user, email `admin@<USER_EMAIL_DOMAIN>`, a strong password, "Auto confirm" on. Then in the SQL editor:
    ```sql
    insert into public.profiles (id, username, role, must_change_password)
@@ -72,17 +73,27 @@ Needs Docker and Node 20+ with pnpm.
 ```bash
 pnpm install
 ```
+
 ```bash
 pnpm exec supabase start
 ```
+
 This applies all migrations to a local database. `pnpm exec supabase status -o env` prints the local URL and keys; put `API_URL` and `ANON_KEY` into `.env.local` (see `.env.example`) with `NEXT_PUBLIC_USER_EMAIL_DOMAIN=users.boutique.local` (the local Edge Function gets the same value from `edge_runtime.secrets` in `supabase/config.jsonc`).
 
 ```bash
 pnpm dev
 ```
+
 Open http://localhost:3000. Create the first super admin as in step 5 (local Studio, or the Auth admin API with the local service key).
 
+Demo catalog (3 categories, 15 products, special cases such as a single-format product and an out-of-stock carton). `supabase start` / `supabase db reset` load it automatically; it is for local use only, never run it on production:
+
+```bash
+psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -f supabase/seed.sql
+```
+
 Regenerate local types:
+
 ```bash
 pnpm exec supabase gen types typescript --local > src/lib/database.types.ts
 ```
@@ -95,15 +106,18 @@ End-to-end tests (Playwright) run against the local Supabase and a dev server on
 pnpm exec playwright test --trace off
 ```
 
+- `auth.spec.ts`: login, first-login password, inactive accounts, permissions, rate limit.
+- `catalog.spec.ts` (needs `supabase/seed.sql`): visitors never receive prices, Tab between quantities, bottom bar and "Ajouter", out of stock, special prices, details panel, search, product page.
+
 They log in as the super admin from setup step 5 (`E2E_ADMIN_USERNAME` / `E2E_ADMIN_PASSWORD`, default `admin` / `AdminTest2026!` for local only) and create their own accounts through the `admin-users` Edge Function. All tests come from one IP, so run the dev server with `LOGIN_RATE_LIMIT_PER_IP=1000` when you start it yourself.
 
 ## Configuration
 
-| Variable | Where | Purpose |
-|---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_USER_EMAIL_DOMAIN` | Next.js | See setup step 4 |
-| `LOGIN_RATE_LIMIT_PER_IP` | Next.js (optional) | Login attempts per IP per 15 minutes (default 10). Each username is also limited to 6. |
-| `USER_EMAIL_DOMAIN` | Edge Function secret | See setup step 3 |
+| Variable                                                                                     | Where                | Purpose                                                                                |
+| -------------------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_USER_EMAIL_DOMAIN` | Next.js              | See setup step 4                                                                       |
+| `LOGIN_RATE_LIMIT_PER_IP`                                                                    | Next.js (optional)   | Login attempts per IP per 15 minutes (default 10). Each username is also limited to 6. |
+| `USER_EMAIL_DOMAIN`                                                                          | Edge Function secret | See setup step 3                                                                       |
 
 ## Decisions and notes
 
@@ -113,6 +127,9 @@ They log in as the super admin from setup step 5 (`E2E_ADMIN_USERNAME` / `E2E_AD
 - **UI components** (`src/components/ui`) follow shadcn/ui's API style but are written in the repo and styled to the design tokens.
 - **Auth:** login is a server action (`src/app/(auth)/connexion/actions.ts`) so it can be rate-limited; every failure shows the same "Identifiant ou mot de passe incorrect". The limiter is in memory per server instance; for stronger protection add a Vercel Firewall rate-limit rule on `POST /connexion`. "Rester connecté" unchecked turns the auth cookies into browser-session cookies.
 - **Inactive accounts:** the Edge Function bans them in Auth (refresh fails) and sets `is_active = false`; every page load re-reads the profile, so an open session is signed out on the next request with a clear message.
+- **Catalog prices** are read with the `my_prices()` RPC, only when the viewer has `prices.view`; for anyone else the price query is not made at all, so no price ever reaches the browser. The cart and the quick-order draft keep only product/format ids and quantities in `localStorage` (per user); the prices shown there are display copies, and the order total is always recomputed by `place_order` in the database.
+- **"Les plus commandés"** sorts by the client's own past orders (most units first); "Déjà commandés" shows only products the client has ordered.
+- **Search** uses the `search_products` RPC (accents and case ignored, typo-tolerant). When the best match is a near spelling, the suggestions say "Vous vouliez dire « … » ?".
 - Money is formatted `1 380,00 DA` (Arabic: `1 380,00 دج`, Western digits); numbers are wrapped in an LTR-isolated span inside Arabic text.
 
 ## Out of scope for now (TODO)

@@ -3,3 +3,6 @@ supabase/migrations
 src/lib/database.types.ts
 pnpm-lock.yaml
 PROMPT.md
+supabase/functions
+supabase/config.jsonc
+tsconfig.json

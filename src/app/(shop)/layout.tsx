@@ -13,7 +13,7 @@ export default async function ShopLayout({ children }: LayoutProps<"/">) {
         <SiteHeader viewer={viewer} settings={settings} />
         {viewer ? null : <VisitorBanner phone={settings.companyPhone} />}
         <div className="flex-1">{children}</div>
-        <SiteFooter settings={settings} />
+        <SiteFooter settings={settings} viewer={viewer} />
       </div>
     </ViewerProvider>
   );

@@ -69,3 +69,21 @@ export async function loginAndSetPassword(page: Page, username: string, temp: st
   await expect(page).not.toHaveURL(/premiere-connexion/);
   return newPassword;
 }
+
+/** PostgREST call as the super admin (RLS applies as for any staff user). */
+export async function supabaseRest(
+  table: string,
+  opts: { method?: string; body?: unknown; prefer?: string; query?: string } = {},
+) {
+  const t = await tokenFor(ADMIN_USER, ADMIN_PASSWORD);
+  return fetch(`${SUPABASE_URL}/rest/v1/${table}${opts.query ?? ""}`, {
+    method: opts.method ?? "GET",
+    headers: {
+      Authorization: `Bearer ${t}`,
+      apikey: ANON,
+      "Content-Type": "application/json",
+      ...(opts.prefer ? { Prefer: opts.prefer } : {}),
+    },
+    body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+  });
+}
