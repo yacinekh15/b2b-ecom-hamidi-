@@ -4,7 +4,7 @@ import { updateSession } from "@/lib/supabase/proxy";
 // Pages that need a logged-in user. Role, permission, "inactive" and
 // "must change password" checks happen on the server in each layout,
 // page and action (the proxy only knows whether someone is logged in).
-const PROTECTED = ["/commande", "/mes-commandes", "/admin", "/premiere-connexion"];
+const PROTECTED = ["/commande", "/mes-commandes", "/bon-de-commande", "/admin", "/premiere-connexion"];
 
 export async function proxy(request: NextRequest) {
   const { response, userId } = await updateSession(request);

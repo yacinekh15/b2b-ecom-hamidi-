@@ -30,6 +30,8 @@ export function formatDate(
   const d = typeof value === "string" ? new Date(value) : value;
   return new Intl.DateTimeFormat(locale === "ar" ? "ar-DZ-u-nu-latn" : "fr-DZ", {
     timeZone: "Africa/Algiers",
+    // 24-hour clock ("14:05"), as is usual in Algeria
+    ...(opts.hour ? { hourCycle: "h23" as const } : {}),
     ...opts,
   }).format(d);
 }

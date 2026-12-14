@@ -8,13 +8,27 @@ import { useViewer } from "@/components/viewer-provider";
  *  - draft: the quick-order list being filled in (quantity + chosen format
  *    per product). Survives a page refresh.
  *  - cart:  "Ma commande", lines by sales format, sent with place_order().
+ *    While a pending order is being edited ("Modifier"), the cart holds that
+ *    order's lines and `editing` names it; the client's own cart is set
+ *    aside in `stash` and comes back when the edit is saved or abandoned.
  * Prices kept here are for display only: the database prices the order.
  */
 
 export type DraftItem = { packagingId: number; qty: number; price: number | null };
 export type DraftState = { items: Record<string, DraftItem>; formats: Record<string, number> };
 export type CartLine = { productId: number; qty: number };
-export type CartState = { lines: Record<string, CartLine> };
+export type EditingOrder = {
+  orderId: number;
+  number: string;
+  note: string;
+  address: string;
+  date: string;
+};
+export type CartState = {
+  lines: Record<string, CartLine>;
+  editing?: EditingOrder | null;
+  stash?: Record<string, CartLine> | null;
+};
 
 type Listener = () => void;
 
@@ -141,7 +155,7 @@ export function useCart() {
           const prev = lines[it.packagingId]?.qty ?? 0;
           lines[it.packagingId] = { productId: it.productId, qty: Math.min(9999, prev + it.qty) };
         }
-        return { lines };
+        return { ...s, lines };
       }),
     [store],
   );
@@ -153,13 +167,28 @@ export function useCart() {
         const n = Math.max(0, Math.min(9999, Math.trunc(qty) || 0));
         if (n === 0) delete lines[packagingId];
         else if (lines[packagingId]) lines[packagingId] = { ...lines[packagingId], qty: n };
-        return { lines };
+        return { ...s, lines };
       }),
     [store],
   );
 
   const remove = useCallback((packagingId: number) => setQty(packagingId, 0), [setQty]);
-  const clear = useCallback(() => store?.set({ lines: {} }), [store]);
+  /** Empties the cart; at the end of an edit, brings back the set-aside cart. */
+  const clear = useCallback(() => store?.set((s) => (s.editing ? { lines: s.stash ?? {} } : { lines: {} })), [store]);
+
+  /** "Modifier": load a pending order's lines (the current cart is set aside). */
+  const startEdit = useCallback(
+    (order: EditingOrder, lines: { packagingId: number; productId: number; qty: number }[]) =>
+      store?.set((s) => ({
+        editing: order,
+        stash: s.editing ? (s.stash ?? {}) : s.lines,
+        lines: Object.fromEntries(lines.map((l) => [l.packagingId, { productId: l.productId, qty: l.qty }])),
+      })),
+    [store],
+  );
+
+  /** Leaves edit mode without saving. */
+  const cancelEdit = useCallback(() => store?.set((s) => (s.editing ? { lines: s.stash ?? {} } : s)), [store]);
 
   return {
     cart: state,
@@ -168,6 +197,9 @@ export function useCart() {
     setQty,
     remove,
     clear,
+    startEdit,
+    cancelEdit,
+    editing: state.editing ?? null,
     ready: !!store,
   };
 }

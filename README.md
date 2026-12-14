@@ -107,6 +107,7 @@ pnpm exec playwright test --trace off
 ```
 
 - `auth.spec.ts`: login, first-login password, inactive accounts, permissions, rate limit.
+- `orders.spec.ts` (needs `supabase/seed.sql`): minimum order (screen and database), send / edit / reorder / cancel, editing refused once the staff confirmed, PDF download, no access to another client's order.
 - `catalog.spec.ts` (needs `supabase/seed.sql`): visitors never receive prices, Tab between quantities, bottom bar and "Ajouter", out of stock, special prices, details panel, search, product page.
 
 They log in as the super admin from setup step 5 (`E2E_ADMIN_USERNAME` / `E2E_ADMIN_PASSWORD`, default `admin` / `AdminTest2026!` for local only) and create their own accounts through the `admin-users` Edge Function. All tests come from one IP, so run the dev server with `LOGIN_RATE_LIMIT_PER_IP=1000` when you start it yourself.
@@ -128,6 +129,10 @@ They log in as the super admin from setup step 5 (`E2E_ADMIN_USERNAME` / `E2E_AD
 - **Auth:** login is a server action (`src/app/(auth)/connexion/actions.ts`) so it can be rate-limited; every failure shows the same "Identifiant ou mot de passe incorrect". The limiter is in memory per server instance; for stronger protection add a Vercel Firewall rate-limit rule on `POST /connexion`. "Rester connecté" unchecked turns the auth cookies into browser-session cookies.
 - **Inactive accounts:** the Edge Function bans them in Auth (refresh fails) and sets `is_active = false`; every page load re-reads the profile, so an open session is signed out on the next request with a clear message.
 - **Catalog prices** are read with the `my_prices()` RPC, only when the viewer has `prices.view`; for anyone else the price query is not made at all, so no price ever reaches the browser. The cart and the quick-order draft keep only product/format ids and quantities in `localStorage` (per user); the prices shown there are display copies, and the order total is always recomputed by `place_order` in the database.
+- **Orders** are created with `place_order` and edited with `replace_order_items` only (server actions in `src/app/actions/orders.ts`); the browser sends format ids and quantities, never prices. Database errors (minimum order, out of stock, order already confirmed…) are turned into plain sentences in `src/lib/orders.ts`.
+- **"Modifier"** loads a pending order into "Ma commande" (edit mode): the client can change quantities, remove lines or add products from the catalog, then "Enregistrer les modifications". The client's own cart is set aside meanwhile and comes back afterwards.
+- **Delivery day**: "Le plus tôt possible" or one of the next 10 days, Fridays excluded (`src/lib/delivery.ts`).
+- **Bon de commande PDF** (`/bon-de-commande/[id]`, `src/lib/pdf`): rendered on the server with @react-pdf/renderer, in French, with Inter and IBM Plex Sans Arabic embedded (files in `src/lib/pdf/fonts`, SIL OFL). The logo must be PNG or JPEG to appear in the PDF. A client gets the PDF of their own orders only; staff with `orders.manage` get any order.
 - **"Les plus commandés"** sorts by the client's own past orders (most units first); "Déjà commandés" shows only products the client has ordered.
 - **Search** uses the `search_products` RPC (accents and case ignored, typo-tolerant). When the best match is a near spelling, the suggestions say "Vous vouliez dire « … » ?".
 - Money is formatted `1 380,00 DA` (Arabic: `1 380,00 دج`, Western digits); numbers are wrapped in an LTR-isolated span inside Arabic text.
