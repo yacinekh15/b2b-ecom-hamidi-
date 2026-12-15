@@ -160,7 +160,9 @@ test.describe("Catalogue — client", () => {
   });
 
   test("an unknown product shows a not-found page", async ({ page }) => {
-    const res = await page.goto("/produit/999999");
-    expect(res?.status()).toBe(404);
+    // The page streams (loading.tsx), so the status may be 200; the content is the not-found page
+    await page.goto("/produit/999999");
+    await expect(page.getByRole("heading", { name: "Page introuvable" })).toBeVisible();
+    await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
   });
 });

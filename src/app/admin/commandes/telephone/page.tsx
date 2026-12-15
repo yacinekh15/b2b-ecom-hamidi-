@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
@@ -103,7 +104,7 @@ export default async function PhoneOrderPage({ searchParams }: PageProps<"/admin
         </Link>
       </div>
 
-      <form role="search" action="/admin/commandes/telephone" className="flex gap-2">
+      <Form role="search" action="/admin/commandes/telephone" className="flex gap-2">
         <input type="hidden" name="client" value={client.id} />
         <label htmlFor="pq" className="sr-only">
           {tsearch("label")}
@@ -119,7 +120,7 @@ export default async function PhoneOrderPage({ searchParams }: PageProps<"/admin
         <button type="submit" className="h-12 rounded-[10px] bg-primary px-4 font-semibold text-white">
           {tsearch("label")}
         </button>
-      </form>
+      </Form>
 
       <nav aria-label={tc("categories")} className="flex gap-2 overflow-x-auto pb-1">
         {chips.map((c) => (

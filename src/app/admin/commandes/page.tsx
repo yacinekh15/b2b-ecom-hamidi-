@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
@@ -58,7 +59,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="m-0 text-[30px] leading-tight font-bold">{t("title")}</h1>
         <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
-          <form role="search" action="/admin/commandes" className="flex w-full gap-2 sm:w-auto">
+          <Form role="search" action="/admin/commandes" className="flex w-full gap-2 sm:w-auto">
             {tab !== "nouvelles" ? <input type="hidden" name="onglet" value={tab} /> : null}
             <label htmlFor="qs" className="sr-only">
               {t("search")}
@@ -74,7 +75,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
             <button type="submit" className={buttonClasses("secondary", "md", "h-12")}>
               {t("search")}
             </button>
-          </form>
+          </Form>
           <Link
             href="/admin/commandes/telephone"
             className={buttonClasses("primary", "md", "h-12 text-white hover:text-white")}

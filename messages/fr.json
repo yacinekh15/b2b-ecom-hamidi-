@@ -10,7 +10,8 @@
     "back": "Retour",
     "yes": "Oui",
     "no": "Non",
-    "errorGeneric": "Une erreur est survenue. Réessayez ou appelez-nous."
+    "errorGeneric": "Une erreur est survenue. Réessayez ou appelez-nous.",
+    "loadingPage": "Chargement…"
   },
   "lang": {
     "switchTo": "العربية"
@@ -923,5 +924,10 @@
     "call": "Appeler",
     "callName": "Appeler {name}",
     "noPhone": "Pas de téléphone"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas, ou vous n'avez pas accès à ce que vous cherchez. Vérifiez l'adresse ou revenez au catalogue.",
+    "back": "Retour au catalogue"
   }
 }

@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
@@ -67,7 +68,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
         </div>
       </div>
 
-      <form
+      <Form
         role="search"
         action="/admin/produits"
         className="flex flex-wrap items-end gap-3 rounded-[14px] border border-line bg-surface p-4"
@@ -125,7 +126,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
             {t("reset")}
           </Link>
         ) : null}
-      </form>
+      </Form>
 
       <p className="m-0 text-muted" role="status">
         {t("count", { count: total, n: formatInt(total) })}

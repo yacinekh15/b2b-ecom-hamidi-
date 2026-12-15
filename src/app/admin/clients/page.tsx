@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
@@ -88,7 +89,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
 
       {canCreate ? <NewAccount key={tab} role={tab === "clients" ? "client" : "worker"} /> : null}
 
-      <form role="search" action="/admin/clients" className="flex flex-wrap gap-3">
+      <Form role="search" action="/admin/clients" className="flex flex-wrap gap-3">
         {tab !== "clients" ? <input type="hidden" name="onglet" value={tab} /> : null}
         <label htmlFor="uq" className="sr-only">
           {t("search")}
@@ -117,7 +118,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
         <button type="submit" className={buttonClasses("primary", "md", "h-12")}>
           {t("search")}
         </button>
-      </form>
+      </Form>
 
       {rows.length === 0 ? (
         <p className="m-0 rounded-[14px] border border-line bg-surface p-6 text-center text-muted">

@@ -198,6 +198,8 @@ test.describe("Produits — employé", () => {
   test("photos: compressed to WebP, reordered, deleted (file removed too)", async () => {
     const p = (await product(skuNew))!;
     await page.goto(`/admin/produits/${p.id}`);
+    // The upload handler only exists once the page's scripts have run.
+    await page.waitForLoadState("networkidle");
     const input = page.locator('input[type="file"]');
     await input.setInputFiles([
       { name: "rouge.png", mimeType: "image/png", buffer: makePng(2400, 1200, [200, 30, 30]) },

@@ -164,6 +164,7 @@ test.describe("Commandes — employé", () => {
     await workerPage.goto("/admin/commandes?onglet=toutes");
     await workerPage.getByPlaceholder("Client ou n° de commande…").fill("Client Suivi");
     await workerPage.getByRole("button", { name: "Rechercher" }).click();
+    await expect(workerPage).toHaveURL(/q=Client\+Suivi/);
     const rows = workerPage.locator("[data-admin-order]");
     await expect(rows.first()).toBeVisible();
     for (const t of await rows.allTextContents()) expect(t).toContain("Client Suivi");

@@ -200,8 +200,10 @@ test("another client cannot see someone else's order or its PDF", async ({ page 
   await page.context().clearCookies();
   const other = await createAccount("client", { company_name: "Curieux" });
   await loginAndSetPassword(page, other.username, other.password);
-  const detail = await page.goto(`/mes-commandes/${id}`);
-  expect(detail?.status()).toBe(404);
+  await page.goto(`/mes-commandes/${id}`);
+  await expect(page.getByRole("heading", { name: "Page introuvable" })).toBeVisible();
+  // nothing of the order reaches the browser
+  expect(await page.content()).not.toContain(number);
   const pdf = await page.request.get(`/bon-de-commande/${id}`);
   expect(pdf.status()).toBe(404);
   await page.goto("/mes-commandes");
