@@ -558,7 +558,11 @@
       "up": "ارتفاع",
       "down": "انخفاض",
       "clientNote": "للأسعار الخاصة بالزبائن سجلّها الخاص، في بطاقة الزبون."
-    }
+    },
+    "photoFilter": "الصور",
+    "photoAll": "الكل",
+    "photoNone": "بدون صورة",
+    "withoutPhoto": "{count, plural, one {منتج واحد بدون صورة} other {{n} منتج بدون صورة}}"
   },
   "adminImport": {
     "title": "استيراد المنتجات (CSV)",
@@ -645,13 +649,54 @@
     "photos": {
       "title": "صور بالجملة",
       "optional": "(اختياري)",
-      "help": "سمِّ كل صورة بمرجع المنتج: <b>JV-01L.jpg</b>، <b>JV-01L-2.jpg</b>… ثم اسحبها إلى هنا. تُربط تلقائيًا وتُصغَّر قبل الإرسال.",
-      "drop": "اسحب الصور أو اضغط للاختيار",
-      "matching": "البحث عن المنتجات…",
-      "uploading": "إرسال الصورة {n} من {total}…",
-      "added": "{count, plural, =0 {لم تُضف أي صورة.} other {أُضيفت # صورة إلى {products} منتج.}}",
-      "unmatched": "{count, plural, one {ملف غير معروف (لا يوجد منتج بهذا المرجع):} other {ملفات غير معروفة (لا توجد منتجات بهذه المراجع):}}",
-      "failed": "فشل الإرسال:"
+      "help": "سمِّ كل صورة بمرجع المنتج: <b>JV-01L.jpg</b> للصورة الرئيسية، و<b>JV-01L-2.jpg</b> و<b>JV-01L-3.jpg</b> للصور التالية. ضع صورًا أو مجلدًا كاملًا أو ملف ZIP.",
+      "helpMapping": "صور بأسماء أخرى (<b>IMG_4521.jpg</b>): أضف ملف CSV للمطابقة بعمودين <b>fichier;reference</b>.",
+      "drop": "ضع هنا الصور أو مجلدًا أو ملف ZIP",
+      "chooseFiles": "اختر صورًا أو ملف ZIP",
+      "chooseFolder": "اختر مجلدًا",
+      "reading": "قراءة الملفات والبحث عن المنتجات…",
+      "noPhotos": "لا توجد صور JPG أو PNG أو WebP أو HEIC فيما وضعته.",
+      "readFailed": "تعذّرت قراءة الملفات. أعد المحاولة.",
+      "matched": "<strong>{photos}</strong> صورة لـ <strong>{products}</strong> منتج. لا يُرسل أي شيء قبل تأكيدك.",
+      "alreadySent": "{count, plural, one {صورة واحدة موجودة مسبقًا (نفس اسم الملف): سيتم تجاهلها.} other {# صورة موجودة مسبقًا (نفس اسم الملف): سيتم تجاهلها.}}",
+      "unmatched": "{count, plural, one {ملف واحد بدون منتج مطابق} other {# ملف بدون منتج مطابق}}",
+      "existingQuestion": "{count, plural, one {منتج واحد لديه صور مسبقًا. ماذا نفعل؟} other {# منتج لديها صور مسبقًا. ماذا نفعل؟}}",
+      "choice": {
+        "append": "الإضافة بعد الصور الموجودة",
+        "replace": "استبدال الصور الموجودة",
+        "skip": "تجاهل هذه المنتجات"
+      },
+      "send": "{count, plural, =0 {لا شيء للإرسال} one {إرسال صورة واحدة} other {إرسال # صورة}}",
+      "cancel": "إلغاء",
+      "progress": "تم إرسال {sent} / {total} صورة",
+      "progressFailed": "{count, plural, one {فشل واحد} other {# فشل}}",
+      "progressLabel": "تقدّم الإرسال",
+      "pausedNote": "متوقف مؤقتًا",
+      "keepOpen": "اترك هذه الصفحة مفتوحة أثناء الإرسال. إذا أُغلقت، ضع نفس الملفات من جديد: سيتم تجاهل الصور المرسلة.",
+      "pause": "إيقاف مؤقت",
+      "resume": "استئناف",
+      "retry": "{count, plural, one {إعادة محاولة الصورة الفاشلة} other {إعادة محاولة # صورة فاشلة}}",
+      "downloadReport": "تحميل التقرير (CSV)",
+      "again": "إرسال صور أخرى",
+      "report": {
+        "sent": "أُرسلت",
+        "already": "موجودة مسبقًا",
+        "ignored": "تم تجاهلها (للمنتج صور)",
+        "failed": "فشل",
+        "unmatched": "لا يوجد منتج",
+        "notPhoto": "ليست صورة",
+        "unknown": "خطأ غير معروف",
+        "unreadable": "المتصفح لا يقرأ هذه الصورة",
+        "uploadError": "تعذّر الإرسال بعد 3 محاولات",
+        "sentLabel": "{count, plural, one {صورة مرسلة} other {صورة مرسلة}}",
+        "skippedLabel": "{count, plural, one {صورة متجاهلة (موجودة أو منتج متجاهل)} other {صورة متجاهلة (موجودة أو منتج متجاهل)}}",
+        "failedLabel": "{count, plural, one {صورة فاشلة} other {صورة فاشلة}}",
+        "unmatchedLabel": "{count, plural, one {ملف بدون منتج} other {ملف بدون منتج}}",
+        "colFile": "fichier",
+        "colRef": "reference",
+        "colResult": "resultat",
+        "colDetail": "detail"
+      }
     }
   },
   "adminUsers": {

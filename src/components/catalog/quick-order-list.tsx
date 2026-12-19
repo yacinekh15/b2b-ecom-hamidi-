@@ -204,7 +204,7 @@ function QuickOrderRow({
         {/* Product: photo, name, reference, formats */}
         <div className="flex min-w-0 flex-[1_1_320px] items-center gap-3.5">
           <Link href={href} tabIndex={-1} aria-hidden="true" className="flex-none">
-            <ProductThumb src={p.images[0]} alt="" size={64} className="max-md:size-14!" />
+            <ProductThumb src={p.thumbs[0]} alt="" size={64} className="max-md:size-14!" />
           </Link>
           <div className="min-w-0 flex-1">
             <Link
@@ -309,7 +309,7 @@ function QuickOrderRow({
       {open ? (
         <div id={panelId} className="flex flex-wrap items-start gap-6 border-t border-gray-200 bg-gray-50 p-4 md:p-5">
           <div className="min-w-0 flex-[0_1_340px]">
-            <Gallery images={p.images} name={p.name} />
+            <Gallery images={p.images} thumbs={p.thumbs} name={p.name} />
           </div>
           <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-3.5">
             <h3 className="m-0 text-[24px] leading-tight font-bold">{p.name}</h3>

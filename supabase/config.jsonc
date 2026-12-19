@@ -462,7 +462,15 @@
 
     // Local value only; in production use: supabase secrets set USER_EMAIL_DOMAIN=...
     "secrets": {
-      "USER_EMAIL_DOMAIN": "users.boutique.local"
+      "USER_EMAIL_DOMAIN": "users.boutique.local",
+      // Local S3 stand-in for Cloudflare R2 (SeaweedFS, see README "Photos on R2").
+      // Not real keys. In production: supabase secrets set R2_ACCOUNT_ID=… R2_ACCESS_KEY_ID=…
+      // R2_SECRET_ACCESS_KEY=… R2_BUCKET=shop-images (and no R2_ENDPOINT).
+      "R2_ENDPOINT": "http://localhost:9000",
+      "R2_INTERNAL_ENDPOINT": "http://r2:8333",
+      "R2_ACCESS_KEY_ID": "localr2key",
+      "R2_SECRET_ACCESS_KEY": "localr2secret-not-real",
+      "R2_BUCKET": "shop-images"
     },
   },
 

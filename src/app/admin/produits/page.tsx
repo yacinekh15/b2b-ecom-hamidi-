@@ -5,8 +5,10 @@ import type { Locale } from "@/i18n/config";
 import { requirePermission } from "@/lib/auth";
 import {
   ADMIN_PRODUCTS_PAGE_SIZE,
+  countProductsWithoutPhoto,
   getAdminCategories,
   listAdminProducts,
+  type PhotoFilter,
   type StockFilter,
   type VisibilityFilter,
 } from "@/lib/admin-products";
@@ -31,14 +33,16 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
   const cat = /^\d{1,12}$/.test(catParam) ? Number(catParam) : null;
   const vis = (["visibles", "masques"].includes(one(sp.statut)) ? one(sp.statut) : "") as VisibilityFilter;
   const stock = (one(sp.stock) === "rupture" ? "rupture" : "") as StockFilter;
+  const photo = (one(sp.photo) === "sans" ? "sans" : "") as PhotoFilter;
   const page = Math.max(1, Math.min(10_000, parseInt(one(sp.page), 10) || 1));
 
-  const [{ rows, total }, categories] = await Promise.all([
-    listAdminProducts(locale, { q, cat, vis, stock, page }),
+  const [{ rows, total }, categories, withoutPhoto] = await Promise.all([
+    listAdminProducts(locale, { q, cat, vis, stock, photo, page }),
     getAdminCategories(locale),
+    countProductsWithoutPhoto(),
   ]);
   const pages = Math.max(1, Math.ceil(total / ADMIN_PRODUCTS_PAGE_SIZE));
-  const filtered = !!(q || cat || vis || stock);
+  const filtered = !!(q || cat || vis || stock || photo);
 
   const href = (n: number) => {
     const params = new URLSearchParams();
@@ -46,6 +50,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
     if (cat) params.set("categorie", String(cat));
     if (vis) params.set("statut", vis);
     if (stock) params.set("stock", stock);
+    if (photo) params.set("photo", photo);
     if (n > 1) params.set("page", String(n));
     const s = params.toString();
     return `/admin/produits${s ? `?${s}` : ""}`;
@@ -118,6 +123,15 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
             <option value="rupture">{t("stockOut")}</option>
           </select>
         </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="pp" className="text-[15px] font-semibold">
+            {t("photoFilter")}
+          </label>
+          <select id="pp" name="photo" defaultValue={photo} className={select}>
+            <option value="">{t("photoAll")}</option>
+            <option value="sans">{t("photoNone")}</option>
+          </select>
+        </div>
         <button type="submit" className={buttonClasses("primary", "md", "h-12")}>
           {t("filter")}
         </button>
@@ -128,9 +142,20 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
         ) : null}
       </Form>
 
-      <p className="m-0 text-muted" role="status">
-        {t("count", { count: total, n: formatInt(total) })}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="m-0 text-muted" role="status">
+          {t("count", { count: total, n: formatInt(total) })}
+        </p>
+        {withoutPhoto ? (
+          <Link
+            href="/admin/produits?photo=sans"
+            className="rounded-3xl border border-amber-200 bg-amber-50 px-3.5 py-2 font-semibold text-amber-800 no-underline hover:text-amber-800"
+            data-testid="without-photo"
+          >
+            {t("withoutPhoto", { count: withoutPhoto, n: formatInt(withoutPhoto) })}
+          </Link>
+        ) : null}
+      </div>
 
       {rows.length === 0 ? (
         <p className="m-0 rounded-[14px] border border-line bg-surface p-6 text-center text-muted">

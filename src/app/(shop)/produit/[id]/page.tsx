@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: PageProps<"/produit/[id]">
 
       <div className="flex flex-wrap items-start gap-10">
         <div className="min-w-0 flex-[1_1_420px]">
-          <Gallery images={p.images} name={p.name} large />
+          <Gallery images={p.images} thumbs={p.thumbs} name={p.name} large />
         </div>
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
           <div>

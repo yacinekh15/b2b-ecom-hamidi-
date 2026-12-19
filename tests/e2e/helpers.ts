@@ -13,6 +13,7 @@ if (fs.existsSync(envFile)) {
 }
 
 export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+export const IMAGES_BASE_URL = (process.env.NEXT_PUBLIC_IMAGES_BASE_URL ?? "").replace(/\/+$/, "");
 const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 const DOMAIN = process.env.NEXT_PUBLIC_USER_EMAIL_DOMAIN!;
 export const ADMIN_USER = process.env.E2E_ADMIN_USERNAME ?? "admin";

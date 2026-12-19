@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Field, Input, Textarea } from "@/components/ui/input";
 import { LOGO_MAX_BYTES, LOGO_TYPES } from "@/lib/logo";
-import { createClient } from "@/lib/supabase/client";
+import { putFile, r2Sign } from "@/lib/photo-upload";
 
 /** Big logos are shrunk (same type) before upload; the result must be ≤ 1 MB. */
 async function prepareLogo(file: File): Promise<Blob> {
@@ -46,15 +46,10 @@ function LogoBox({ logoUrl }: { logoUrl: string | null }) {
         return;
       }
       const ext = file.type === "image/png" ? "png" : "jpg";
-      const path = `logo-${Date.now()}-${Math.random().toString(36).slice(2, 8).padEnd(4, "0")}.${ext}`;
-      const { error } = await createClient()
-        .storage.from("branding")
-        .upload(path, blob, { contentType: file.type, cacheControl: "31536000", upsert: false });
-      if (error) {
-        setMsg({ tone: "error", text: t("errors.logoUpload") });
-        return;
-      }
-      const res = await setLogo(path);
+      // Upload link from the r2-sign Edge Function, then straight to R2
+      const { key, url } = await r2Sign<{ key: string; url: string }>({ action: "sign_logo", ext });
+      await putFile(url, blob, file.type);
+      const res = await setLogo(key);
       if (!res.ok) {
         setMsg({ tone: "error", text: res.error });
         return;

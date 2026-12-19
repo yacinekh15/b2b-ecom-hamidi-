@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { createAccount, loginAndSetPassword, makePng, supabaseRest, SUPABASE_URL } from "./helpers";
+import { createAccount, IMAGES_BASE_URL, loginAndSetPassword, makePng, supabaseRest } from "./helpers";
 
 // Seed (supabase/seed.sql): JV-01L "Javel 1 L", its "Carton de 12" is out of stock.
 
@@ -9,13 +9,18 @@ const csv = (lines: string[]) => Buffer.from("\uFEFF" + [HEADER, ...lines].join(
 
 async function product(sku: string) {
   const res = await supabaseRest("products", {
-    query: `?select=id,sku,name_fr,is_active,product_images(storage_path,position),product_packagings(id,label_fr,in_stock,is_active,packaging_prices(wholesale_price))&sku=eq.${encodeURIComponent(sku)}`,
+    query: `?select=id,sku,name_fr,is_active,product_images(storage_path,thumb_path,original_name,position),product_packagings(id,label_fr,in_stock,is_active,packaging_prices(wholesale_price))&sku=eq.${encodeURIComponent(sku)}`,
   });
   const rows = (await res.json()) as {
     id: number;
     name_fr: string;
     is_active: boolean;
-    product_images: { storage_path: string; position: number }[];
+    product_images: {
+      storage_path: string;
+      thumb_path: string | null;
+      original_name: string | null;
+      position: number;
+    }[];
     product_packagings: {
       id: number;
       label_fr: string;
@@ -27,7 +32,7 @@ async function product(sku: string) {
   return rows[0] ?? null;
 }
 
-const publicUrl = (path: string) => `${SUPABASE_URL}/storage/v1/object/public/product-images/${path}`;
+const publicUrl = (path: string) => `${IMAGES_BASE_URL}/${path}`;
 
 test.describe("Produits — employé", () => {
   test.describe.configure({ mode: "serial" });
@@ -195,7 +200,7 @@ test.describe("Produits — employé", () => {
     expect((await product(skuNew))?.product_packagings.map((k) => k.label_fr)).toEqual(["À l'unité"]);
   });
 
-  test("photos: compressed to WebP, reordered, deleted (file removed too)", async () => {
+  test("photos: two WebP sizes on R2, reordered, deleted (files removed too)", async () => {
     const p = (await product(skuNew))!;
     await page.goto(`/admin/produits/${p.id}`);
     // The upload handler only exists once the page's scripts have run.
@@ -210,17 +215,21 @@ test.describe("Produits — employé", () => {
     await expect(photos.first().getByText("Principale", { exact: true })).toBeVisible();
 
     let imgs = (await product(skuNew))!.product_images.sort((a, b) => a.position - b.position);
-    expect(imgs.map((i) => i.storage_path)).toEqual([
-      expect.stringMatching(new RegExp(`^${p.id}/[0-9a-f-]{36}\\.webp$`)),
-      expect.stringMatching(new RegExp(`^${p.id}/[0-9a-f-]{36}\\.webp$`)),
-    ]);
+    const key = new RegExp(`^products/${p.id}/[0-9a-f-]{36}\\.webp$`);
+    expect(imgs.map((i) => i.storage_path)).toEqual([expect.stringMatching(key), expect.stringMatching(key)]);
+    for (const i of imgs) expect(i.thumb_path).toBe(i.storage_path.replace(".webp", "_thumb.webp"));
     const first = await page.request.get(publicUrl(imgs[0].storage_path));
     expect(first.headers()["content-type"]).toBe("image/webp");
-    const size = await page.evaluate(async (url) => {
-      const bmp = await createImageBitmap(await (await fetch(url)).blob());
-      return [bmp.width, bmp.height];
-    }, publicUrl(imgs[0].storage_path));
-    expect(size).toEqual([1600, 800]); // longest side reduced to 1600 px
+    expect(first.headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
+    const sizeOf = (url: string) =>
+      page.evaluate(async (u) => {
+        const bmp = await createImageBitmap(await (await fetch(u)).blob());
+        return [bmp.width, bmp.height];
+      }, url);
+    expect(await sizeOf(publicUrl(imgs[0].storage_path))).toEqual([1200, 600]); // large: 1200 px
+    expect(await sizeOf(publicUrl(imgs[0].thumb_path!))).toEqual([320, 160]); // thumbnail: 320 px
+    // The editor and the shop lists only load thumbnails
+    await expect(photos.first().locator("img")).toHaveAttribute("src", publicUrl(imgs[0].thumb_path!));
 
     // Second photo becomes the main one
     await photos.nth(1).getByRole("button", { name: "Mettre en premier" }).click();
@@ -238,19 +247,33 @@ test.describe("Produits — employé", () => {
     await expect(photos).toHaveCount(1);
     expect((await product(skuNew))!.product_images.map((i) => i.storage_path)).toEqual([imgs[1].storage_path]);
     await expect.poll(async () => (await page.request.get(publicUrl(imgs[0].storage_path))).status()).not.toBe(200);
+    expect((await page.request.get(publicUrl(imgs[0].thumb_path!))).status()).not.toBe(200);
+    // r2-sign refuses to delete a file that is still in use
+    expect((await page.request.get(publicUrl(imgs[1].storage_path))).status()).toBe(200);
   });
 
-  test("bulk photos are matched by reference; unknown names are reported", async () => {
+  test("bulk photos: summary first, then sent; unknown names are reported", async () => {
     await page.goto("/admin/import");
-    await page.locator('input[type="file"][multiple]').setInputFiles([
+    await page.waitForLoadState("networkidle");
+    await page.getByTestId("bulk-files").setInputFiles([
       { name: `${skuB.toLowerCase()}.png`, mimeType: "image/png", buffer: makePng(200, 200, [10, 150, 10]) },
       { name: `${skuB}-2.png`, mimeType: "image/png", buffer: makePng(200, 200, [10, 10, 150]) },
       { name: "INCONNU-999.png", mimeType: "image/png", buffer: makePng(50, 50, [0, 0, 0]) },
     ]);
-    await expect(page.getByText("2 photos ajoutées à 1 produit.")).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByText(/Fichier non reconnu .*INCONNU-999\.png/)).toBeVisible();
+    const summary = page.getByTestId("bulk-summary");
+    await expect(summary).toContainText(/2\s+photos pour\s+1\s+produit/);
+    await expect(summary).toContainText("INCONNU-999.png");
+    // Nothing is sent before confirming
+    expect((await product(skuB))!.product_images).toHaveLength(0);
+    await page.getByRole("button", { name: "Envoyer 2 photos" }).click();
+    const report = page.getByTestId("bulk-report");
+    await expect(report).toContainText("2 photos envoyées", { timeout: 30_000 });
+    await expect(report).toContainText("1 fichier sans produit");
     const b = (await product(skuB))!;
-    expect(b.product_images).toHaveLength(2);
+    expect(b.product_images.sort((x, y) => x.position - y.position).map((i) => i.original_name)).toEqual([
+      `${skuB.toLowerCase()}.png`,
+      `${skuB}-2.png`,
+    ]);
   });
 });
 

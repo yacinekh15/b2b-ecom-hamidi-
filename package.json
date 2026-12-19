@@ -19,6 +19,7 @@
     "browser-image-compression": "^2.0.2",
     "clsx": "^2.1.1",
     "cookie": "^2.0.2",
+    "jszip": "^3.10.2",
     "next": "16.5.1",
     "next-intl": "^4.17.2",
     "papaparse": "^5.7.1",

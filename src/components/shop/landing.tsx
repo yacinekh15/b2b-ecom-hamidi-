@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
@@ -164,7 +163,7 @@ export async function Landing({ settings, signedIn }: { settings: ShopSettings; 
 async function ProductCard({ product: p }: { product: CatalogProduct }) {
   const t = await getTranslations("landing");
   const tc = await getTranslations("catalog");
-  const img = p.images[0];
+  const img = p.thumbs[0];
   const allOut = p.formats.length > 0 && p.formats.every((f) => !f.inStock);
   return (
     <Link
@@ -173,12 +172,13 @@ async function ProductCard({ product: p }: { product: CatalogProduct }) {
     >
       <span className="relative flex aspect-square items-center justify-center bg-gray-100 text-gray-500">
         {img ? (
-          <Image
+          // eslint-disable-next-line @next/next/no-img-element -- thumbnail from R2, already resized
+          <img
             src={img}
             alt={tc("photoOf", { name: p.name })}
-            fill
-            sizes="(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw"
-            className="object-cover"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover"
           />
         ) : (
           <PhotoIcon size={40} />

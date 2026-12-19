@@ -579,7 +579,11 @@
       "up": "hausse",
       "down": "baisse",
       "clientNote": "Les prix spéciaux des clients ont leur propre historique, visible dans la fiche du client."
-    }
+    },
+    "photoFilter": "Photos",
+    "photoAll": "Toutes",
+    "photoNone": "Sans photo",
+    "withoutPhoto": "{count, plural, one {{n} produit sans photo} other {{n} produits sans photo}}"
   },
   "adminImport": {
     "title": "Importer des produits (CSV)",
@@ -666,13 +670,54 @@
     "photos": {
       "title": "Photos en lot",
       "optional": "(facultatif)",
-      "help": "Nommez chaque photo avec la référence du produit : <b>JV-01L.jpg</b>, <b>JV-01L-2.jpg</b>… puis déposez-les ici. Elles sont rattachées automatiquement et réduites avant l'envoi.",
-      "drop": "Déposer les photos ou cliquer pour choisir",
-      "matching": "Recherche des produits…",
-      "uploading": "Envoi de la photo {n} sur {total}…",
-      "added": "{count, plural, =0 {Aucune photo ajoutée.} one {# photo ajoutée} other {# photos ajoutées}}{count, plural, =0 {} other { à {products, plural, one {# produit} other {# produits}}.}}",
-      "unmatched": "{count, plural, one {Fichier non reconnu (aucun produit avec cette référence) :} other {Fichiers non reconnus (aucun produit avec ces références) :}}",
-      "failed": "{count, plural, one {Échec de l'envoi :} other {Échec de l'envoi :}}"
+      "help": "Nommez chaque photo avec la référence du produit : <b>JV-01L.jpg</b> pour la photo principale, <b>JV-01L-2.jpg</b>, <b>JV-01L-3.jpg</b> pour les suivantes. Déposez des photos, un dossier entier ou un fichier ZIP.",
+      "helpMapping": "Photos avec d'autres noms (<b>IMG_4521.jpg</b>) : ajoutez un fichier CSV de correspondance avec deux colonnes <b>fichier;reference</b>.",
+      "drop": "Déposez ici les photos, un dossier ou un ZIP",
+      "chooseFiles": "Choisir des photos ou un ZIP",
+      "chooseFolder": "Choisir un dossier",
+      "reading": "Lecture des fichiers et recherche des produits…",
+      "noPhotos": "Aucune photo JPG, PNG, WebP ou HEIC dans ce que vous avez déposé.",
+      "readFailed": "Les fichiers n'ont pas pu être lus. Réessayez.",
+      "matched": "<strong>{photos}</strong> {photos, plural, one {photo} other {photos}} pour <strong>{products}</strong> {products, plural, one {produit} other {produits}}. Rien n'est envoyé tant que vous n'avez pas confirmé.",
+      "alreadySent": "{count, plural, one {# photo est déjà en ligne (même nom de fichier) : elle sera ignorée.} other {# photos sont déjà en ligne (même nom de fichier) : elles seront ignorées.}}",
+      "unmatched": "{count, plural, one {# fichier sans produit correspondant} other {# fichiers sans produit correspondant}}",
+      "existingQuestion": "{count, plural, one {# produit a déjà des photos. Que faire ?} other {# produits ont déjà des photos. Que faire ?}}",
+      "choice": {
+        "append": "Ajouter après les photos existantes",
+        "replace": "Remplacer les photos existantes",
+        "skip": "Ignorer ces produits"
+      },
+      "send": "{count, plural, =0 {Rien à envoyer} one {Envoyer # photo} other {Envoyer # photos}}",
+      "cancel": "Annuler",
+      "progress": "{sent} / {total} photos envoyées",
+      "progressFailed": "{count, plural, one {# échec} other {# échecs}}",
+      "progressLabel": "Avancement de l'envoi",
+      "pausedNote": "en pause",
+      "keepOpen": "Laissez cette page ouverte pendant l'envoi. Si elle se ferme, redéposez les mêmes fichiers : les photos déjà envoyées seront ignorées.",
+      "pause": "Mettre en pause",
+      "resume": "Reprendre",
+      "retry": "{count, plural, one {Réessayer la photo en échec} other {Réessayer les # photos en échec}}",
+      "downloadReport": "Télécharger le rapport (CSV)",
+      "again": "Envoyer d'autres photos",
+      "report": {
+        "sent": "envoyée",
+        "already": "déjà en ligne",
+        "ignored": "ignorée (le produit a déjà des photos)",
+        "failed": "échec",
+        "unmatched": "aucun produit",
+        "notPhoto": "pas une photo",
+        "unknown": "Erreur inconnue",
+        "unreadable": "Photo illisible par ce navigateur",
+        "uploadError": "Envoi impossible après 3 essais",
+        "sentLabel": "{count, plural, one {photo envoyée} other {photos envoyées}}",
+        "skippedLabel": "{count, plural, one {photo ignorée (déjà en ligne ou produit ignoré)} other {photos ignorées (déjà en ligne ou produit ignoré)}}",
+        "failedLabel": "{count, plural, one {photo en échec} other {photos en échec}}",
+        "unmatchedLabel": "{count, plural, one {fichier sans produit} other {fichiers sans produit}}",
+        "colFile": "fichier",
+        "colRef": "reference",
+        "colResult": "resultat",
+        "colDetail": "detail"
+      }
     }
   },
   "adminUsers": {

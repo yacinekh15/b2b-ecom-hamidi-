@@ -39,7 +39,7 @@ export async function searchSuggestions(query: string): Promise<{ items: Suggest
       name: p.name,
       altName: p.altName,
       sku: p.sku,
-      image: p.images[0] ?? null,
+      image: p.thumbs[0] ?? null,
       fromPrice: prices.length ? Math.min(...prices) : null,
     };
   });

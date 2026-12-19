@@ -243,14 +243,14 @@ isOneToOne: false
                   ]
                 },"product_images": {
                   Row: {
-                    "id": number,"position": number,"product_id": number,"storage_path": string
+                    "id": number,"original_name": string | null,"position": number,"product_id": number,"storage_path": string,"thumb_path": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: never,"position"?: number,"product_id": number,"storage_path": string
+                    "id"?: never,"original_name"?: string | null,"position"?: number,"product_id": number,"storage_path": string,"thumb_path"?: string | null
                   }
                   Update: {
-                    "id"?: never,"position"?: number,"product_id"?: number,"storage_path"?: string
+                    "id"?: never,"original_name"?: string | null,"position"?: number,"product_id"?: number,"storage_path"?: string,"thumb_path"?: string | null
                   }
                   Relationships: [
                     {
@@ -403,6 +403,9 @@ isOneToOne: false
                            },
 "place_order":
 { Args: { "p_client"?: string,"p_delivery_address"?: string,"p_delivery_date"?: string,"p_items": Json,"p_note"?: string }; Returns: number
+                           },
+"products_without_photo_count":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "reorder_items":
 { Args: { "p_order": number }; Returns: {

@@ -21,7 +21,10 @@ export type CatalogProduct = {
   categoryName: string | null;
   /** name of one item: "bouteille" */
   unit: string;
+  /** large photos (product page, Détails) */
   images: string[];
+  /** thumbnails, same order (list rows, suggestions, cards) */
+  thumbs: string[];
   formats: CatalogFormat[];
 };
 

@@ -2,7 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
-import { publicStorageUrl } from "@/lib/env";
+import { imageUrl } from "@/lib/images";
 
 export type ShopSettings = {
   minOrderAmount: number;
@@ -27,6 +27,6 @@ export const getSettings = cache(async (): Promise<ShopSettings> => {
     companyLegal: data?.company_legal ?? null,
     receiptFooter: data?.receipt_footer ?? null,
     logoPath: data?.logo_path ?? null,
-    logoUrl: data?.logo_path ? publicStorageUrl("branding", data.logo_path) : null,
+    logoUrl: data?.logo_path ? imageUrl(data.logo_path) : null,
   };
 });

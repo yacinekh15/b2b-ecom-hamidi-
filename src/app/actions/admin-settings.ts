@@ -6,12 +6,14 @@ import { z } from "zod";
 import type { Locale } from "@/i18n/config";
 import { checkPermission } from "@/lib/auth";
 import { LOGO_MAX_BYTES, LOGO_PATH_RE } from "@/lib/logo";
+import { imageUrl, isR2Key } from "@/lib/images";
+import { deleteR2Files } from "@/lib/r2-server";
 import { createClient } from "@/lib/supabase/server";
 
 /*
  * Paramètres (settings.manage). app_settings is one row; RLS lets only
  * settings.manage update it. The logo file is uploaded from the browser
- * to the "branding" bucket with the user's session, then recorded here.
+ * to R2 (link from the r2-sign Edge Function), then recorded here.
  */
 
 type Result = { ok: true } | { ok: false; error: string; field?: string };
@@ -97,16 +99,24 @@ export async function setLogo(path: string | null): Promise<Result> {
     return { ok: false, error: g.t("generic") };
   }
   const supabase = await createClient();
-  const bucket = supabase.storage.from("branding");
+  const removeFile = async (p: string) => {
+    if (isR2Key(p)) await deleteR2Files([p]);
+    else await supabase.storage.from("branding").remove([p]);
+  };
 
   if (path) {
-    const { data: file, error } = await bucket.download(path);
-    if (error || !file) return { ok: false, error: g.t("logoUpload") };
+    // Read the uploaded file back from its public URL: PNG or JPEG, 1 MB max
+    let file: Blob | null = null;
+    try {
+      const res = await fetch(imageUrl(path), { cache: "no-store", signal: AbortSignal.timeout(10_000) });
+      if (res.ok) file = await res.blob();
+    } catch {}
+    if (!file) return { ok: false, error: g.t("logoUpload") };
     const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
     const png = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
     const jpg = head[0] === 0xff && head[1] === 0xd8;
     if (file.size > LOGO_MAX_BYTES || !(png || jpg)) {
-      await bucket.remove([path]);
+      await removeFile(path);
       return { ok: false, error: g.t(file.size > LOGO_MAX_BYTES ? "logoTooBig" : "logoType") };
     }
   }
@@ -119,11 +129,11 @@ export async function setLogo(path: string | null): Promise<Result> {
     .select("id");
   if (error || !data?.length) {
     if (error) console.error("app_settings logo", error);
-    if (path) await bucket.remove([path]);
+    if (path) await removeFile(path);
     return { ok: false, error: g.t("generic") };
   }
   const old = before?.logo_path;
-  if (old && old !== path) await bucket.remove([old]);
+  if (old && old !== path) await removeFile(old);
   revalidatePath("/", "layout");
   return { ok: true };
 }

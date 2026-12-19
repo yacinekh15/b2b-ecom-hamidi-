@@ -6,6 +6,8 @@ import { z } from "zod";
 import type { Locale } from "@/i18n/config";
 import { checkPermission } from "@/lib/auth";
 import { PRODUCT_BUCKET } from "@/lib/admin-products";
+import { isR2Key, thumbKeyOf } from "@/lib/images";
+import { deleteR2Files } from "@/lib/r2-server";
 import { MAX_IMPORT_ROWS } from "@/lib/import-format";
 import { createClient } from "@/lib/supabase/server";
 
@@ -123,7 +125,7 @@ export async function saveProduct(input: ProductInput): Promise<Result<{ id: num
 
 // ---------- Photos ------------------------------------------------------
 
-const PATH = /^(\d{1,12})\/[0-9a-f-]{36}\.(webp|jpg)$/;
+const PATH = /^products\/(\d{1,12})\/[0-9a-f-]{36}\.(webp|jpg)$/;
 
 async function renumber(supabase: Awaited<ReturnType<typeof createClient>>, productId: number, ids: number[]) {
   const results = await Promise.all(
@@ -134,10 +136,14 @@ async function renumber(supabase: Awaited<ReturnType<typeof createClient>>, prod
   return results.find((r) => r.error)?.error ?? null;
 }
 
-/** Records photos already uploaded to Storage by the browser (path `{product_id}/{uuid}.webp`). */
+/**
+ * Records photos the browser already uploaded to R2 (keys from r2-sign:
+ * `products/{product_id}/{uuid}.webp` and its `_thumb` twin).
+ * `name` (bulk photos) is the original file name, unique per product.
+ */
 export async function addProductImages(
   productId: number,
-  items: { path: string; position?: number }[],
+  items: { path: string; thumb: string; name?: string; position?: number }[],
 ): Promise<Result> {
   const g = await guard();
   if (!g.ok) return g;
@@ -146,7 +152,12 @@ export async function addProductImages(
   }
   for (const i of items) {
     const m = PATH.exec(i.path);
-    if (!m || Number(m[1]) !== productId) return { ok: false, error: await generic(g.loc) };
+    if (!m || Number(m[1]) !== productId || i.thumb !== thumbKeyOf(i.path)) {
+      return { ok: false, error: await generic(g.loc) };
+    }
+    if (i.name !== undefined && (typeof i.name !== "string" || !i.name || i.name.length > 200)) {
+      return { ok: false, error: await generic(g.loc) };
+    }
   }
   const supabase = await createClient();
   const { data: existing } = await supabase
@@ -162,6 +173,8 @@ export async function addProductImages(
       items.map((i, n) => ({
         product_id: productId,
         storage_path: i.path,
+        thumb_path: i.thumb,
+        original_name: i.name ?? null,
         position: i.position ?? base + n,
       })),
     )
@@ -204,7 +217,7 @@ export async function deleteProductImage(imageId: number): Promise<Result> {
   const supabase = await createClient();
   const { data: img } = await supabase
     .from("product_images")
-    .select("id, product_id, storage_path")
+    .select("id, product_id, storage_path, thumb_path")
     .eq("id", imageId)
     .maybeSingle();
   if (!img) return { ok: false, error: await generic(g.loc) };
@@ -212,8 +225,11 @@ export async function deleteProductImage(imageId: number): Promise<Result> {
   const { error } = await supabase.from("product_images").delete().eq("id", imageId);
   if (error) return { ok: false, error: await generic(g.loc) };
   // The row is gone; a file left behind is harmless, so this one is best effort
-  const { error: se } = await supabase.storage.from(PRODUCT_BUCKET).remove([img.storage_path]);
-  if (se) console.error("remove photo file", se);
+  if (isR2Key(img.storage_path)) await deleteR2Files([img.storage_path, img.thumb_path]);
+  else {
+    const { error: se } = await supabase.storage.from(PRODUCT_BUCKET).remove([img.storage_path]);
+    if (se) console.error("remove photo file", se);
+  }
 
   const { data: rest } = await supabase
     .from("product_images")
@@ -247,6 +263,56 @@ export async function productsBySku(skus: string[]): Promise<Result<{ map: Recor
     for (const p of data ?? []) if (p.sku) map[p.sku.toLowerCase()] = p.id;
   }
   return { ok: true, map };
+}
+
+/**
+ * Bulk photos: what each product already has (count, and the original file
+ * names, so a re-dropped folder skips photos already uploaded).
+ */
+export async function existingPhotos(
+  productIds: number[],
+): Promise<Result<{ byProduct: Record<number, { count: number; names: string[] }> }>> {
+  const g = await guard();
+  if (!g.ok) return g;
+  const ids = [...new Set(productIds)].filter((i) => Number.isInteger(i) && i > 0);
+  if (ids.length > 5000) return { ok: false, error: await generic(g.loc) };
+  const supabase = await createClient();
+  const byProduct: Record<number, { count: number; names: string[] }> = {};
+  for (let i = 0; i < ids.length; i += 300) {
+    const { data, error } = await supabase
+      .from("product_images")
+      .select("product_id, original_name")
+      .in("product_id", ids.slice(i, i + 300))
+      .limit(10000);
+    if (error) return { ok: false, error: await generic(g.loc) };
+    for (const r of data ?? []) {
+      const e = (byProduct[r.product_id] ??= { count: 0, names: [] });
+      e.count++;
+      if (r.original_name) e.names.push(r.original_name);
+    }
+  }
+  return { ok: true, byProduct };
+}
+
+/** Bulk photos, "Remplacer": removes every photo of these products (rows, then files). */
+export async function clearProductPhotos(productIds: number[]): Promise<Result> {
+  const g = await guard();
+  if (!g.ok) return g;
+  const ids = [...new Set(productIds)].filter((i) => Number.isInteger(i) && i > 0);
+  if (ids.length === 0 || ids.length > 50) return { ok: false, error: await generic(g.loc) };
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("product_images")
+    .delete()
+    .in("product_id", ids)
+    .select("storage_path, thumb_path");
+  if (error) return { ok: false, error: await generic(g.loc) };
+  const rows = data ?? [];
+  await deleteR2Files(rows.flatMap((r) => [r.storage_path, r.thumb_path]));
+  const legacy = rows.map((r) => r.storage_path).filter((p) => !isR2Key(p));
+  if (legacy.length) await supabase.storage.from(PRODUCT_BUCKET).remove(legacy);
+  for (const id of ids) revalidateProduct(id);
+  return { ok: true };
 }
 
 // ---------- CSV import --------------------------------------------------

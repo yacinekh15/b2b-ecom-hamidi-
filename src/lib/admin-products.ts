@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { Locale } from "@/i18n/config";
-import { publicStorageUrl } from "@/lib/env";
+import { imageUrl } from "@/lib/images";
 import { normalizeSearch } from "@/lib/normalize";
 import { createClient } from "@/lib/supabase/server";
 
@@ -15,6 +15,7 @@ export const PRODUCT_BUCKET = "product-images";
 
 export type VisibilityFilter = "" | "visibles" | "masques";
 export type StockFilter = "" | "rupture";
+export type PhotoFilter = "" | "sans";
 
 export type AdminProductRow = {
   id: number;
@@ -51,12 +52,14 @@ function likeEscape(s: string) {
 
 export async function listAdminProducts(
   locale: Locale,
-  f: { q: string; cat: number | null; vis: VisibilityFilter; stock: StockFilter; page: number },
+  f: { q: string; cat: number | null; vis: VisibilityFilter; stock: StockFilter; photo?: PhotoFilter; page: number },
 ) {
   const supabase = await createClient();
   const from = (f.page - 1) * ADMIN_PRODUCTS_PAGE_SIZE;
 
   const stockJoin = f.stock === "rupture" ? "rupture:product_packagings!inner ( id )," : "";
+  // "Sans photo": products with no product_images row (anti-join on an alias)
+  const photoJoin = f.photo === "sans" ? "nophoto:product_images ( id )," : "";
   let query = supabase
     .from("products")
     .select(
@@ -64,6 +67,7 @@ export async function listAdminProducts(
        categories ( name_fr, name_ar ),
        product_images ( storage_path, position ),
        ${stockJoin}
+       ${photoJoin}
        product_packagings ( id, in_stock, is_active, packaging_prices ( wholesale_price ) )`,
       { count: "exact" },
     )
@@ -77,6 +81,7 @@ export async function listAdminProducts(
   if (f.vis === "visibles") query = query.eq("is_active", true);
   if (f.vis === "masques") query = query.eq("is_active", false);
   if (f.stock === "rupture") query = query.eq("rupture.in_stock", false);
+  if (f.photo === "sans") query = query.is("nophoto", null);
 
   const { data, count, error } = await query;
   if (error) throw error;
@@ -92,7 +97,7 @@ export async function listAdminProducts(
       sku: p.sku,
       name: locale === "ar" ? p.name_ar : p.name_fr,
       category: p.categories ? (locale === "ar" ? p.categories.name_ar : p.categories.name_fr) : null,
-      image: img ? publicStorageUrl(PRODUCT_BUCKET, img.storage_path) : null,
+      image: img ? imageUrl(img.storage_path, "thumb") : null,
       formats: p.product_packagings.length,
       outOfStock: p.product_packagings.filter((k) => !k.in_stock).length,
       minPrice: prices.length ? Math.min(...prices) : null,
@@ -210,7 +215,7 @@ export async function getEditorProduct(locale: Locale, id: number): Promise<Edit
       .map((i) => ({
         id: i.id,
         path: i.storage_path,
-        url: publicStorageUrl(PRODUCT_BUCKET, i.storage_path),
+        url: imageUrl(i.storage_path, "thumb"),
         position: i.position,
       })),
     formats: formats.map((k) => ({
@@ -277,4 +282,12 @@ export async function catalogueRows(): Promise<string[][]> {
     if (!data || data.length < step) break;
   }
   return out;
+}
+
+/** "312 produits sans photo" on the products list. */
+export async function countProductsWithoutPhoto() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("products_without_photo_count");
+  if (error) return null;
+  return Number(data ?? 0);
 }

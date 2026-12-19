@@ -1,13 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { PhotoIcon } from "./product-thumb";
 
 /** Large photo + up to 4 thumbnails to switch. */
-export function Gallery({ images, name, large }: { images: string[]; name: string; large?: boolean }) {
+export function Gallery({
+  images,
+  thumbs,
+  name,
+  large,
+}: {
+  images: string[];
+  thumbs: string[];
+  name: string;
+  large?: boolean;
+}) {
   const t = useTranslations("catalog");
   const [i, setI] = useState(0);
   const current = images[i];
@@ -20,13 +29,13 @@ export function Gallery({ images, name, large }: { images: string[]; name: strin
         )}
       >
         {current ? (
-          <Image
+          // eslint-disable-next-line @next/next/no-img-element -- already resized (R2), no optimization quota spent
+          <img
             src={current}
             alt={t("photoOf", { name })}
-            fill
-            sizes={large ? "(min-width: 1024px) 560px, 100vw" : "340px"}
-            className="object-contain"
-            priority={large}
+            loading={large ? "eager" : "lazy"}
+            decoding="async"
+            className="absolute inset-0 size-full object-contain"
           />
         ) : (
           <>
@@ -49,7 +58,14 @@ export function Gallery({ images, name, large }: { images: string[]; name: strin
                 n === i ? "border-[3px] border-primary" : "border-2 border-line",
               )}
             >
-              <Image src={src} alt="" fill sizes="100px" className="object-cover" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- thumbnail from R2 */}
+              <img
+                src={thumbs[n] ?? src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover"
+              />
             </button>
           ))}
         </div>

@@ -183,7 +183,7 @@ function CartLineRow({
       <div className="flex min-w-0 flex-[1_1_300px] items-center gap-4">
         {p ? (
           <Link href={`/produit/${p.id}`} tabIndex={-1} aria-hidden="true" className="flex-none">
-            <ProductThumb src={p.images[0]} alt="" size={80} className="max-md:size-16!" />
+            <ProductThumb src={p.thumbs[0]} alt="" size={80} className="max-md:size-16!" />
           </Link>
         ) : (
           <ProductThumb alt="" size={80} className="max-md:size-16!" />

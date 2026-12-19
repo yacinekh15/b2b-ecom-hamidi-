@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { addProductImages, deleteProductImage, reorderProductImages } from "@/app/actions/admin-products";
 import type { EditorImage } from "@/lib/admin-products";
-import { PHOTO_TYPES, removeUploaded, uploadProductPhoto } from "@/lib/photo-upload";
+import { PHOTO_TYPES, removeUploaded, uploadProductPhotos } from "@/lib/photo-upload";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -51,23 +51,20 @@ export function PhotoManager({ productId, images }: { productId: number; images:
       setError(t("notPhoto", { names: bad.map((f) => f.name).join(", ") }));
       return;
     }
-    const paths: string[] = [];
+    let added: { path: string; thumb: string }[] = [];
+    const keys = () => added.flatMap((a) => [a.path, a.thumb]);
     try {
-      for (const [n, f] of files.entries()) {
-        setBusy(t("uploading", { n: n + 1, total: files.length }));
-        paths.push(await uploadProductPhoto(productId, f));
-      }
+      added = await uploadProductPhotos(productId, files, (n) => setBusy(t("uploading", { n, total: files.length })));
       const r = await addProductImages(
         productId,
-        paths.map((path) => ({ path })),
+        added.map(({ path, thumb }) => ({ path, thumb })),
       );
       if (!r.ok) {
-        await removeUploaded(paths);
+        await removeUploaded(keys());
         setError(r.error);
       } else router.refresh();
     } catch (e) {
       console.error(e);
-      await removeUploaded(paths).catch(() => {});
       setError(t("uploadFailed"));
     } finally {
       setBusy(null);

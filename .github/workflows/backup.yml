@@ -1,0 +1,59 @@
+# Nightly database backup to the private Cloudflare R2 bucket "shop-backups".
+# Keeps the last 30 dumps. Can also be started by hand: Actions → Backup → Run workflow.
+#
+# Repository secrets needed (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL              Supabase → Connect → Session pooler connection string (with the password)
+#   R2_ACCOUNT_ID                Cloudflare account id
+#   R2_BACKUP_ACCESS_KEY_ID      R2 API token limited to the shop-backups bucket
+#   R2_BACKUP_SECRET_ACCESS_KEY
+name: Backup
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # every night at 02:17 UTC (03:17 in Algeria)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the secrets
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_KEY: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
+          R2_SECRET: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
+        run: |
+          missing=""
+          [ -n "$SUPABASE_DB_URL" ] || missing="$missing SUPABASE_DB_URL"
+          [ -n "$R2_ACCOUNT_ID" ] || missing="$missing R2_ACCOUNT_ID"
+          [ -n "$R2_KEY" ] || missing="$missing R2_BACKUP_ACCESS_KEY_ID"
+          [ -n "$R2_SECRET" ] || missing="$missing R2_BACKUP_SECRET_ACCESS_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing (see README, section Backups)"
+            exit 1
+          fi
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Dump and upload
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
+          R2_BACKUP_BUCKET: shop-backups
+          KEEP: "30"
+        run: bash scripts/backup-db.sh

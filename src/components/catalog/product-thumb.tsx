@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export function PhotoIcon({ size = 26 }: { size?: number }) {
@@ -39,7 +38,12 @@ export function ProductThumb({
       )}
       style={{ width: size, height: size }}
     >
-      {src ? <Image src={src} alt={alt} fill sizes={`${size}px`} className="object-cover" /> : <PhotoIcon />}
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element -- thumbnail from R2, already 320 px
+        <img src={src} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+      ) : (
+        <PhotoIcon />
+      )}
     </span>
   );
 }

@@ -3,7 +3,7 @@ import "server-only";
 import { cache } from "react";
 import type { Locale } from "@/i18n/config";
 import { can, type Viewer } from "@/lib/auth";
-import { publicStorageUrl } from "@/lib/env";
+import { imageUrl } from "@/lib/images";
 import { createClient } from "@/lib/supabase/server";
 import type { CatalogCategory, CatalogFormat, CatalogProduct } from "./catalog-types";
 
@@ -65,6 +65,10 @@ export async function getPrices(
   return map;
 }
 
+function sortedImages(row: ProductRow) {
+  return [...row.product_images].sort((a, b) => a.position - b.position).map((i) => i.storage_path);
+}
+
 function toProduct(row: ProductRow, locale: Locale, prices: PriceMap): CatalogProduct {
   const ar = locale === "ar";
   const formats: CatalogFormat[] = row.product_packagings
@@ -90,9 +94,8 @@ function toProduct(row: ProductRow, locale: Locale, prices: PriceMap): CatalogPr
     categoryId: row.category_id,
     categoryName: row.categories ? (ar ? row.categories.name_ar : row.categories.name_fr) : null,
     unit: ar ? row.base_unit_ar : row.base_unit_fr,
-    images: [...row.product_images]
-      .sort((a, b) => a.position - b.position)
-      .map((i) => publicStorageUrl("product-images", i.storage_path)),
+    images: sortedImages(row).map((p) => imageUrl(p, "large")),
+    thumbs: sortedImages(row).map((p) => imageUrl(p, "thumb")),
     formats,
   };
 }
