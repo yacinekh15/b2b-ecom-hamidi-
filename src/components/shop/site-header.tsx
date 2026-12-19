@@ -8,7 +8,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { Brand } from "./brand";
 import { CartLink } from "./cart-link";
 import { HeaderSearch } from "./header-search";
-import { MyOrdersLink } from "./my-orders-link";
+import { MainNav } from "./main-nav";
 
 export async function SiteHeader({ viewer, settings }: { viewer: Viewer | null; settings: ShopSettings }) {
   const t = await getTranslations("header");
@@ -29,7 +29,6 @@ export async function SiteHeader({ viewer, settings }: { viewer: Viewer | null; 
                 </Link>
               ) : null}
               {viewer.permissions.includes("orders.create") ? <CartLink /> : null}
-              <MyOrdersLink />
             </>
           ) : (
             <Link href="/connexion" className={buttonClasses("primary", "lg", "text-white hover:text-white")}>
@@ -38,6 +37,9 @@ export async function SiteHeader({ viewer, settings }: { viewer: Viewer | null; 
           )}
         </nav>
       </div>
+      <Suspense fallback={<div className="h-[61px] border-t border-line bg-gray-50" />}>
+        <MainNav signedIn={!!viewer} />
+      </Suspense>
     </header>
   );
 }

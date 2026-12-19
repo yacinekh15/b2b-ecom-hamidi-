@@ -7,7 +7,17 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { changeFirstPassword, type FirstLoginState } from "./actions";
 import { passwordChecks } from "./rules";
 
-function Rule({ ok, label, okText, missingText }: { ok: boolean; label: string; okText: string; missingText: string }) {
+export function Rule({
+  ok,
+  label,
+  okText,
+  missingText,
+}: {
+  ok: boolean;
+  label: string;
+  okText: string;
+  missingText: string;
+}) {
   return (
     <li className={`flex items-center gap-2.5 ${ok ? "text-green-900" : "text-gray-700"}`}>
       {ok ? (

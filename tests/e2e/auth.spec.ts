@@ -52,7 +52,7 @@ test.describe("Connexion", () => {
     await expect(page.getByRole("link", { name: "Mes commandes" })).toBeVisible();
 
     // Log out, log in again with the new password: straight to the catalog
-    await page.getByRole("button", { name: "Déconnexion" }).click();
+    await page.getByRole("button", { name: "Déconnexion" }).first().click();
     await expect(page).toHaveURL(/\/connexion/);
     await loginUI(page, c.username, "Nouveau2026");
     await expect(page).toHaveURL(/localhost:\d+\/$/);
@@ -107,7 +107,7 @@ test.describe("Connexion", () => {
   test("password reset by staff forces a new first login", async ({ page }) => {
     const c = await createAccount("client");
     await loginAndSetPassword(page, c.username, c.password);
-    await page.getByRole("button", { name: "Déconnexion" }).click();
+    await page.getByRole("button", { name: "Déconnexion" }).first().click();
     const reset = await adminUsers({ action: "reset_password", user_id: c.id });
     expect(reset.json.ok).toBe(true);
     await loginAndSetPassword(page, c.username, String(reset.json.temp_password), "Encore2026x");
@@ -126,7 +126,7 @@ test.describe("Connexion", () => {
     const pw = await loginAndSetPassword(page, c.username, c.password);
     await page.getByRole("button", { name: "العربية" }).click();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-    await page.getByRole("button", { name: "خروج" }).click();
+    await page.getByRole("button", { name: "خروج" }).first().click();
     await page.context().clearCookies();
     await loginUI(page, c.username, pw);
     await expect(page.locator("html")).toHaveAttribute("lang", "ar");

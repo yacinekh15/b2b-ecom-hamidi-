@@ -19,5 +19,5 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const [sp, viewer, settings] = await Promise.all([searchParams, getViewerForPage(), getSettings()]);
   const filtered = ["q", "cat", "tri", "page"].some((k) => sp[k] !== undefined);
   if (viewer || filtered) return <CatalogView sp={sp} basePath="/" />;
-  return <Landing settings={settings} />;
+  return <Landing settings={settings} signedIn={false} />;
 }

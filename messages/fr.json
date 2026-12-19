@@ -27,7 +27,10 @@
     "admin": "Administration",
     "cartCount": "{count, plural, =0 {aucun produit} one {# produit} other {# produits}}",
     "newInfo": "{count, plural, one {# nouvelle information} other {# nouvelles informations}}",
-    "connectedAs": "Connecté : {name}"
+    "connectedAs": "Connecté : {name}",
+    "home": "Accueil",
+    "myAccount": "Mon compte",
+    "mainNav": "Menu principal"
   },
   "visitor": {
     "banner": "Les prix de gros sont réservés à nos clients professionnels. Pas encore de compte ? Appelez-nous au <strong>{phone}</strong>.",
@@ -948,6 +951,44 @@
     "step3Title": "Nous préparons et livrons",
     "step3Text": "Nous confirmons votre commande et vous suivez chaque étape depuis votre compte.",
     "contactTitle": "Une question ? Contactez-nous",
-    "call": "Appeler"
+    "call": "Appeler",
+    "orderNow": "Commander maintenant",
+    "myOrders": "Mes commandes"
+  },
+  "account": {
+    "title": "Mon compte",
+    "intro": "Vos informations, votre mot de passe et la déconnexion.",
+    "infoTitle": "Mes informations",
+    "username": "Nom d'utilisateur",
+    "company": "Entreprise",
+    "role": "Type de compte",
+    "fixedByUs": "Le nom d'utilisateur et le nom de l'entreprise sont modifiés par notre équipe : appelez-nous au <strong>{phone}</strong>.",
+    "fixedByUsNoPhone": "Le nom d'utilisateur et le nom de l'entreprise sont modifiés par notre équipe.",
+    "fullName": "Nom et prénom",
+    "phone": "Téléphone",
+    "address": "Adresse de livraison",
+    "addressHelp": "Elle est proposée automatiquement quand vous envoyez une commande.",
+    "language": "Langue du site",
+    "save": "Enregistrer mes informations",
+    "saved": "Vos informations sont enregistrées.",
+    "passwordTitle": "Changer mon mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "changePassword": "Changer le mot de passe",
+    "passwordChanged": "Votre mot de passe est changé. Les autres appareils ont été déconnectés.",
+    "logoutTitle": "Se déconnecter",
+    "logoutText": "Sur un ordinateur ou un téléphone partagé, pensez à vous déconnecter après votre commande.",
+    "errors": {
+      "phone": "Ce numéro de téléphone n'est pas valide. Exemple : 0550 12 34 56.",
+      "tooLong": "Un des champs est trop long.",
+      "session": "Votre session a expiré. Reconnectez-vous puis réessayez."
+    },
+    "passwordErrors": {
+      "current": "Le mot de passe actuel n'est pas le bon.",
+      "rules": "Le nouveau mot de passe ne respecte pas les règles ci-dessous.",
+      "same": "Le nouveau mot de passe doit être différent de l'ancien.",
+      "weak": "Ce mot de passe est trop facile à deviner. Choisissez-en un autre.",
+      "rate": "Trop d'essais. Attendez 15 minutes puis réessayez.",
+      "session": "Votre session a expiré. Reconnectez-vous puis réessayez."
+    }
   }
 }

@@ -13,7 +13,9 @@ function telHref(phone: string) {
 }
 
 /** Landing page for visitors: who we are, categories, a grid of products, how to order. */
-export async function Landing({ settings }: { settings: ShopSettings }) {
+export async function Landing({ settings, signedIn }: { settings: ShopSettings; signedIn: boolean }) {
+  // Signed-in users order from the catalogue on "/"
+  const catalog = signedIn ? "/" : "/catalogue";
   const locale = (await getLocale()) as Locale;
   const [t, tc, { products, total }, categories] = await Promise.all([
     getTranslations("landing"),
@@ -35,12 +37,18 @@ export async function Landing({ settings }: { settings: ShopSettings }) {
             <h1 className="mt-2 mb-0 text-[32px] leading-tight font-bold md:text-[44px]">{t("title")}</h1>
             <p className="mt-4 mb-0 max-w-[620px] text-[19px] text-gray-700">{t("subtitle")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/catalogue" className={buttonClasses("primary", "lg", "text-white hover:text-white")}>
-                {t("seeCatalog")}
+              <Link href={catalog} className={buttonClasses("primary", "lg", "text-white hover:text-white")}>
+                {signedIn ? t("orderNow") : t("seeCatalog")}
               </Link>
-              <Link href="/connexion" className={buttonClasses("secondary", "lg", "text-ink hover:text-ink")}>
-                {t("login")}
-              </Link>
+              {signedIn ? (
+                <Link href="/mes-commandes" className={buttonClasses("secondary", "lg", "text-ink hover:text-ink")}>
+                  {t("myOrders")}
+                </Link>
+              ) : (
+                <Link href="/connexion" className={buttonClasses("secondary", "lg", "text-ink hover:text-ink")}>
+                  {t("login")}
+                </Link>
+              )}
             </div>
           </div>
           {settings.logoUrl ? (
@@ -67,7 +75,7 @@ export async function Landing({ settings }: { settings: ShopSettings }) {
               {topCategories.map((c) => (
                 <li key={c.id}>
                   <Link
-                    href={`/catalogue?cat=${c.id}`}
+                    href={`${catalog}?cat=${c.id}`}
                     className="flex h-12 items-center rounded-3xl border-2 border-line bg-surface px-[18px] font-semibold text-ink no-underline hover:border-gray-400 hover:text-ink"
                   >
                     {c.name}
@@ -85,7 +93,7 @@ export async function Landing({ settings }: { settings: ShopSettings }) {
               {t("products")}
             </h2>
             {total > products.length ? (
-              <Link href="/catalogue" className="font-semibold">
+              <Link href={catalog} className="font-semibold">
                 {t("seeAll", { count: total })}
               </Link>
             ) : null}
@@ -107,7 +115,7 @@ export async function Landing({ settings }: { settings: ShopSettings }) {
             </ul>
           )}
           <div className="mt-6 flex justify-center">
-            <Link href="/catalogue" className={buttonClasses("primary", "lg", "text-white hover:text-white")}>
+            <Link href={catalog} className={buttonClasses("primary", "lg", "text-white hover:text-white")}>
               {t("seeCatalog")}
             </Link>
           </div>
