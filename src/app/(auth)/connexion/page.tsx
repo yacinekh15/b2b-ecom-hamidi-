@@ -51,7 +51,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/connexion"
             : t("helpNoPhone")}
         </span>
       </div>
-      <Link href="/" className="p-2.5 text-center font-semibold">
+      <Link href="/catalogue" className="p-2.5 text-center font-semibold">
         {t("browse")}
       </Link>
     </div>

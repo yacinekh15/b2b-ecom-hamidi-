@@ -929,5 +929,25 @@
     "title": "Page introuvable",
     "text": "Cette page n'existe pas, ou vous n'avez pas accès à ce que vous cherchez. Vérifiez l'adresse ou revenez au catalogue.",
     "back": "Retour au catalogue"
+  },
+  "landing": {
+    "title": "Votre fournisseur en gros, simple et rapide",
+    "subtitle": "Découvrez nos produits. Nos clients professionnels voient leurs prix et commandent en quelques clics, sans se déplacer.",
+    "seeCatalog": "Voir le catalogue",
+    "login": "Se connecter",
+    "categories": "Nos catégories",
+    "products": "Nos produits",
+    "seeAll": "Voir les {count} produits →",
+    "noProducts": "Les produits arrivent bientôt.",
+    "seeProduct": "Voir le produit",
+    "howTitle": "Comment commander ?",
+    "step1Title": "Demandez votre compte",
+    "step1Text": "Appelez-nous : nous créons votre compte professionnel et vous donnons votre identifiant.",
+    "step2Title": "Choisissez vos produits",
+    "step2Text": "Connectez-vous, voyez vos prix et tapez les quantités dans la liste.",
+    "step3Title": "Nous préparons et livrons",
+    "step3Text": "Nous confirmons votre commande et vous suivez chaque étape depuis votre compte.",
+    "contactTitle": "Une question ? Contactez-nous",
+    "call": "Appeler"
   }
 }

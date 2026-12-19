@@ -3,7 +3,15 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-export function SortSelect({ value, allowPopular }: { value: string; allowPopular: boolean }) {
+export function SortSelect({
+  value,
+  allowPopular,
+  basePath,
+}: {
+  value: string;
+  allowPopular: boolean;
+  basePath: string;
+}) {
   const t = useTranslations("catalog");
   const router = useRouter();
   const params = useSearchParams();
@@ -19,7 +27,7 @@ export function SortSelect({ value, allowPopular }: { value: string; allowPopula
           const next = new URLSearchParams(params);
           next.set("tri", e.target.value);
           next.delete("page");
-          router.push(`/?${next.toString()}`);
+          router.push(`${basePath}?${next.toString()}`);
         }}
         className="h-12 rounded-[10px] border-2 border-line-strong bg-surface px-3"
       >

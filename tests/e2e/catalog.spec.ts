@@ -10,8 +10,31 @@ import { createAccount, loginAndSetPassword, supabaseRest } from "./helpers";
 const row = (page: Page, sku: string) => page.locator(`[data-product-row="${sku}"]`);
 
 test.describe("Catalogue — visiteur", () => {
-  test("no price is shown or even sent to a visitor", async ({ page }) => {
+  test("landing page: products in a grid, no price, links to the catalogue", async ({ page }) => {
     await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Votre fournisseur en gros, simple et rapide");
+    const cards = page.getByTestId("landing-products").getByRole("listitem");
+    await expect(cards.first()).toBeVisible();
+    expect(await cards.count()).toBeGreaterThan(1);
+    expect(await cards.count()).toBeLessThanOrEqual(12);
+    const html = await page.content();
+    expect(html).not.toMatch(/"price":\d|wholesale_price/);
+    expect(await page.locator("main").innerText()).not.toMatch(/\d,\d\d\s?DA/);
+    await expect(page.getByRole("link", { name: "Se connecter", exact: true }).first()).toBeVisible();
+
+    // A card opens the product sheet
+    await cards.first().getByRole("link").click();
+    await expect(page).toHaveURL(/\/produit\/\d+/);
+
+    // "Voir le catalogue" opens the full list
+    await page.goto("/");
+    await page.getByRole("link", { name: "Voir le catalogue" }).first().click();
+    await expect(page).toHaveURL(/\/catalogue$/);
+    await expect(page.getByRole("heading", { name: "Commande rapide" })).toBeVisible();
+  });
+
+  test("no price is shown or even sent to a visitor", async ({ page }) => {
+    await page.goto("/catalogue");
     await expect(page.getByRole("heading", { name: "Commande rapide" })).toBeVisible();
     await expect(page.getByText("Les prix de gros sont réservés à nos clients professionnels.")).toBeVisible();
     await expect(
@@ -30,7 +53,7 @@ test.describe("Catalogue — visiteur", () => {
   });
 
   test("a visitor cannot choose 'Déjà commandés'", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/catalogue");
     await expect(page.getByRole("link", { name: "Tous" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Déjà commandés" })).toHaveCount(0);
   });

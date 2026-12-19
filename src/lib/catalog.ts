@@ -254,3 +254,28 @@ export async function getProductsByIds(viewer: Viewer | null, locale: Locale, id
   const rows = ids.map((id) => byId.get(id)).filter((r): r is ProductRow => !!r);
   return hydrate(supabase, viewer, rows, locale);
 }
+
+export const LANDING_PRODUCTS = 12;
+
+/**
+ * Products shown on the landing page: the newest ones, those with a photo
+ * first. Never with prices (the landing page is for visitors).
+ */
+export async function getLandingProducts(locale: Locale) {
+  const supabase = await createClient();
+  const { data, error, count } = await supabase
+    .from("products")
+    .select(PRODUCT_SELECT, { count: "exact" })
+    .eq("is_active", true)
+    .eq("product_packagings.is_active", true)
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(LANDING_PRODUCTS * 3);
+  if (error) throw error;
+  const rows = (data ?? []) as unknown as ProductRow[];
+  const picked = [
+    ...rows.filter((r) => r.product_images.length > 0),
+    ...rows.filter((r) => !r.product_images.length),
+  ].slice(0, LANDING_PRODUCTS);
+  return { products: picked.map((r) => toProduct(r, locale, new Map())), total: count ?? 0 };
+}

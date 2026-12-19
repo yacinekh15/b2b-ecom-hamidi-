@@ -163,6 +163,17 @@ test.describe("Commandes — client", () => {
     expect(download.suggestedFilename()).toBe(`bon-de-commande-${number}.pdf`);
     const file = await download.path();
     expect(fs.readFileSync(file).subarray(0, 5).toString()).toBe("%PDF-");
+
+    // The bon de commande stays in French, with real labels, when the site is in Arabic
+    const url = new URL(page.url());
+    await page.context().addCookies([{ name: "NEXT_LOCALE", value: "ar", url: url.origin }]);
+    const pdf = await page.request.get(`/bon-de-commande/${download.url().split("/bon-de-commande/")[1]}`);
+    expect(pdf.status()).toBe(200);
+    // The document title is stored as UTF-16 text: drop the zero bytes to read it
+    const text = (await pdf.body()).toString("latin1").replaceAll("\u0000", "");
+    expect(text).toContain(`BON DE COMMANDE N° ${number}`);
+    expect(text).not.toContain("receipt.");
+    await page.context().addCookies([{ name: "NEXT_LOCALE", value: "fr", url: url.origin }]);
   });
 
   test("unavailable products are listed when ordering again", async ({ page }) => {

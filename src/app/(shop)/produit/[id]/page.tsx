@@ -37,17 +37,17 @@ export default async function ProductPage({ params }: PageProps<"/produit/[id]">
 
   return (
     <main className="mx-auto max-w-[1200px] px-4 pt-6 pb-14 sm:px-6">
-      <Link href="/" className="inline-flex h-12 items-center gap-2 font-semibold no-underline">
+      <Link href="/catalogue" className="inline-flex h-12 items-center gap-2 font-semibold no-underline">
         {t("back")}
       </Link>
       <nav aria-label={t("breadcrumb")} className="mt-1 mb-6 text-[16px] text-muted">
-        <Link href="/" className="text-muted">
+        <Link href="/catalogue" className="text-muted">
           {t("catalog")}
         </Link>
         {p.categoryName && p.categoryId ? (
           <>
             {" › "}
-            <Link href={`/?cat=${p.categoryId}`} className="text-muted">
+            <Link href={`/catalogue?cat=${p.categoryId}`} className="text-muted">
               {p.categoryName}
             </Link>
           </>

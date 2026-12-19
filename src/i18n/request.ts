@@ -4,8 +4,10 @@ import { defaultLocale, isLocale, LOCALE_COOKIE } from "./config";
 
 // No locale in the URL: the same French routes serve both languages.
 // The choice lives in a cookie (and in profiles.preferred_lang for users).
-export default getRequestConfig(async () => {
-  const value = (await cookies()).get(LOCALE_COOKIE)?.value;
+// An explicit locale (getTranslations({ locale: "fr" }), e.g. the French
+// bon de commande) wins over the visitor's language.
+export default getRequestConfig(async ({ locale: explicit }) => {
+  const value = explicit ?? (await cookies()).get(LOCALE_COOKIE)?.value;
   const locale = isLocale(value) ? value : defaultLocale;
   return {
     locale,
